@@ -1,0 +1,39 @@
+# CLAUDE.md – bazaar-and-barter
+
+Shop module for Foundry v14 / Daggerheart. Concept: project doc `bazaar-and-barter/KONZEPT.md`.
+Conventions as in `daggerheart-currency` (vanilla ES modules, ApplicationV2, i18n en+de under `BAZAAR.*`,
+code and comments in English, discussion in German).
+
+## Architecture
+- One shop = one JournalEntry (ownership none) with flag `bazaar-and-barter.shop`, normalized by `ShopModel`.
+  Deviates from the concept's custom page type: same persistence, no page sheet needed.
+- Players never read shops. `trade/net.mjs` (module socket) asks the active GM, `TradeService` answers with a
+  filtered view and executes trades. All shop writes run through `ShopStore.serialize`.
+- `scripts/logic/` is pure (no Foundry globals) and unit tested: `npm test`.
+- System knowledge only in `integration/daggerheart-adapter.mjs`, tracker knowledge only in `integration/tracker-bridge.mjs`.
+- World settings: `priceList`, `ledger`, `lockedItems`, `hiddenRegions` (where a character is: actor flag `region`), `positiveBars`, `negativeBars`.
+
+## Status
+0.1.0 passes unit tests and was tested by the maintainer in a real v14 world (2026-12-26): smithy, buying with
+player and GM, selling, not-for-sale items, drag and drop. Not explicitly confirmed yet: attitude from NPC Trackers.
+
+Note: never name a template action `tab`, `close`, `toggleControls` or `copyUuid`; ApplicationV2 reserves them.
+
+## Known limits
+- Pending requests live in memory on the GM client; a reload drops them.
+- A trade writes actor, shop and ledger one after another; there is no rollback yet (undo comes with 0.2).
+- The sender id of a socket request is trusted when the server does not supply it.
+
+## Version 0.2
+- Ready-made shops: `scripts/shop/presets.mjs` (texts in `BAZAAR.Preset.*`, art in `assets/shops/<dir>/`).
+- Hours and restock: pure rules in `logic/hours.mjs` and `logic/restock.mjs`; `shop/shop-clock.mjs` runs on `updateWorldTime` (active GM).
+- `shop.cash` / `cashBase` in the smallest denomination, `null` = unlimited.
+- Ledger entries carry what `TradeService.undo` needs; older entries cannot be undone.
+
+## Version 0.3
+- Every trade is a deal `{take, give}` (`logic/deal.mjs`); `net` is what the customer pays, negative = the shop pays.
+- Haggling: request with `offer`, GM `approve(id, amount)` makes a counteroffer, player `answer`. Ledger entries of 0.2 are still undoable.
+
+## Version 0.4
+- `shop/library.mjs`: creating shops (`preset:`, `type:`, `own:`), templates (setting `templates`), export/import.
+- `logic/transfer.mjs`: export format `bazaar-and-barter` version 1; import validates and adds, never overwrites shops or prices.

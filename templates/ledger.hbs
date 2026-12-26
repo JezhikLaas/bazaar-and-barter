@@ -1,0 +1,12 @@
+<div class="bazaar-body">
+  <table>
+    <tbody>
+      {{#each entries}}
+      <tr><td><small>{{date}}</small></td><td>{{actorName}}</td><td>{{localize kindLabel}}</td><td>{{itemName}}</td><td>{{priceText}}</td><td><small>{{shopName}}</small></td>
+        <td>{{#if canUndo}}<button type="button" data-action="undo" data-id="{{id}}" data-tooltip="BAZAAR.Ledger.undo"><i class="fa-solid fa-rotate-left"></i></button>{{else}}{{#if undone}}<small>{{localize "BAZAAR.Ledger.undone"}}</small>{{/if}}{{/if}}</td></tr>
+      {{else}}
+      <tr><td class="bazaar-empty">{{localize "BAZAAR.Ledger.empty"}}</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

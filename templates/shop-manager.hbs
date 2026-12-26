@@ -1,0 +1,77 @@
+<div class="bazaar-body">
+  {{#if pending.length}}
+  <section class="bazaar-pending">
+    <h3>{{localize "BAZAAR.Manager.requests"}}</h3>
+    {{#each pending}}
+    <div class="bazaar-line bazaar-request">
+      <span><strong>{{actorName}}</strong> ({{userName}}) · {{localize kindLabel}}: {{itemName}} · <em>{{shopName}}</em><br>
+        {{#if haggle}}<i class="fa-solid fa-comments-dollar"></i> {{localize "BAZAAR.Manager.listPrice"}}: {{listText}} · {{localize "BAZAAR.Manager.offer"}}: <strong>{{text}}</strong>{{else}}<strong>{{text}}</strong>{{/if}}
+        {{#if waiting}}<br><i class="fa-solid fa-hourglass-half"></i> {{localize "BAZAAR.Manager.counterSent"}}: {{counterText}}{{/if}}</span>
+      {{#unless waiting}}
+      {{#if haggle}}<label data-tooltip="BAZAAR.Manager.counterHint">{{localize direction}} <input type="number" min="0" step="1" data-counter="{{id}}" value="{{amount}}"></label>{{/if}}
+      <button type="button" data-action="approve" data-id="{{id}}"><i class="fa-solid fa-check"></i> {{localize "BAZAAR.Manager.approve"}}</button>
+      {{/unless}}
+      <button type="button" data-action="reject" data-id="{{id}}"><i class="fa-solid fa-xmark"></i> {{localize "BAZAAR.Manager.reject"}}</button>
+    </div>
+    {{/each}}
+  </section>
+  {{/if}}
+  <div class="bazaar-toolbar">
+    <button type="button" data-action="create"><i class="fa-solid fa-plus"></i> {{localize "BAZAAR.Manager.create"}}</button>
+    <select data-preset>{{#each sources}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}">{{label}}</option>{{/each}}</optgroup>{{/each}}</select>
+    <button type="button" data-action="preset"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "BAZAAR.Manager.preset"}}</button>
+    {{#if hasTemplates}}<button type="button" data-action="removeTemplate"><i class="fa-solid fa-trash"></i> {{localize "BAZAAR.Library.removeTemplate"}}</button>{{/if}}
+    <button type="button" data-action="importFile"><i class="fa-solid fa-file-import"></i> {{localize "BAZAAR.Library.import"}}</button>
+    <button type="button" data-action="exportAll"><i class="fa-solid fa-file-export"></i> {{localize "BAZAAR.Library.exportAll"}}</button>
+    <button type="button" data-action="prices"><i class="fa-solid fa-coins"></i> {{localize "BAZAAR.Prices.title"}}</button>
+    <button type="button" data-action="locks"><i class="fa-solid fa-lock"></i> {{localize "BAZAAR.Locks.title"}}</button>
+    <button type="button" data-action="ledger"><i class="fa-solid fa-book"></i> {{localize "BAZAAR.Ledger.title"}}</button>
+  </div>
+  {{#if party.length}}
+  <section class="bazaar-party">
+    <h3>{{localize "BAZAAR.Place.title"}}</h3>
+    {{#each party}}
+    <label class="bazaar-place">
+      <span>{{name}}{{#if warning}} <i class="fa-solid fa-triangle-exclamation" data-tooltip="BAZAAR.Place.hiddenRegion"></i>{{/if}}</span>
+      <select data-place="{{id}}">
+        <option value="">{{localize "BAZAAR.Place.anywhere"}}</option>
+        {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
+      </select>
+    </label>
+    {{/each}}
+    <div class="bazaar-place">
+      <select data-gather>
+        <option value="">{{localize "BAZAAR.Place.anywhere"}}</option>
+        {{#each regions}}<option value="{{this}}">{{this}}</option>{{/each}}
+      </select>
+      <button type="button" data-action="gather"><i class="fa-solid fa-people-group"></i> {{localize "BAZAAR.Place.gather"}}</button>
+    </div>
+  </section>
+  {{/if}}
+  {{#each groups}}
+  <div class="bazaar-region {{#if hidden}}bazaar-hidden{{/if}}">
+    <h3>{{#if region}}{{region}}{{else}}{{localize "BAZAAR.Region.none"}}{{/if}}{{#if hidden}} <small>({{localize "BAZAAR.Region.hidden"}})</small>{{/if}}</h3>
+    {{#if region}}
+    <button type="button" data-action="region" data-region="{{region}}" data-tooltip="BAZAAR.Region.toggle">
+      <i class="fa-solid {{#if hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+    </button>
+    {{/if}}
+  </div>
+  {{#each shops}}
+  <div class="bazaar-line bazaar-shoprow {{#if ../hidden}}bazaar-hidden{{/if}}">
+    {{#if images.sign}}<img src="{{images.sign}}" alt="">{{else}}<i class="fa-solid fa-store"></i>{{/if}}
+    <span><strong>{{name}}</strong><br><small>{{location}}{{#if hours.auto}}{{#if location}} · {{/if}}<i class="fa-solid fa-clock"></i> {{hours.from}}–{{hours.to}}{{/if}}</small></span>
+    <button type="button" data-action="toggle" data-id="{{id}}" class="{{#if open}}bazaar-open{{/if}}">
+      {{#if open}}<i class="fa-solid fa-door-open"></i> {{localize "BAZAAR.open"}}{{else}}<i class="fa-solid fa-door-closed"></i> {{localize "BAZAAR.closed"}}{{/if}}
+    </button>
+    <button type="button" data-action="show" data-id="{{id}}" data-tooltip="BAZAAR.Manager.show" {{#if ../hidden}}disabled{{/if}}><i class="fa-solid fa-display"></i></button>
+    <button type="button" data-action="preview" data-id="{{id}}" data-tooltip="BAZAAR.Manager.preview"><i class="fa-solid fa-eye"></i></button>
+    <button type="button" data-action="edit" data-id="{{id}}" data-tooltip="BAZAAR.Manager.edit"><i class="fa-solid fa-pen"></i></button>
+    <button type="button" data-action="exportShop" data-id="{{id}}" data-tooltip="BAZAAR.Library.export"><i class="fa-solid fa-file-export"></i></button>
+    <button type="button" data-action="remove" data-id="{{id}}" data-tooltip="BAZAAR.Manager.delete"><i class="fa-solid fa-trash"></i></button>
+  </div>
+  {{/each}}
+  {{else}}
+  <p class="bazaar-empty">{{localize "BAZAAR.Manager.empty"}}</p>
+  {{/each}}
+</div>

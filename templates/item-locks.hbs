@@ -1,0 +1,9 @@
+<div class="bazaar-body">
+  <p class="hint">{{localize "BAZAAR.Locks.hint"}}</p>
+  <select>{{#each actors}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+  {{#each items}}
+  <label class="bazaar-line"><img src="{{img}}" alt=""><span>{{name}}</span><input type="checkbox" data-uuid="{{uuid}}" {{#if locked}}checked{{/if}}></label>
+  {{else}}
+  <p class="bazaar-empty">{{localize "BAZAAR.Locks.empty"}}</p>
+  {{/each}}
+</div>

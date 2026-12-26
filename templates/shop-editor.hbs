@@ -1,0 +1,90 @@
+<div class="bazaar-body">
+  <button type="button" data-action="saveTemplate"><i class="fa-solid fa-copy"></i> {{localize "BAZAAR.Library.saveTemplate"}}</button>
+  <fieldset>
+    <legend>{{localize "BAZAAR.Editor.identity"}}</legend>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.name"}}</label><input type="text" name="name" value="{{shop.name}}"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.region"}}</label><input type="text" name="region" value="{{shop.region}}" list="{{listId}}">
+      <datalist id="{{listId}}">{{#each regions}}<option value="{{this}}"></option>{{/each}}</datalist></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.location"}}</label><input type="text" name="location" value="{{shop.location}}"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.description"}}</label><textarea name="description" rows="3">{{shop.description}}</textarea></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.hours"}}</label><input type="text" name="hoursText" value="{{shop.hoursText}}"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.autoHours"}}</label><input type="checkbox" name="hours.auto" {{#if shop.hours.auto}}checked{{/if}}></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.openFrom"}}</label><input type="time" name="hours.from" value="{{shop.hours.from}}"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.openTo"}}</label><input type="time" name="hours.to" value="{{shop.hours.to}}"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.isOpen"}}</label><input type="checkbox" name="open" {{#if shop.open}}checked{{/if}}></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.confirm"}}</label><input type="checkbox" name="confirm" {{#if shop.confirm}}checked{{/if}}></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.exterior"}}</label><file-picker name="images.exterior" type="image" value="{{shop.images.exterior}}"></file-picker></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.interior"}}</label><file-picker name="images.interior" type="image" value="{{shop.images.interior}}"></file-picker></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.sign"}}</label><file-picker name="images.sign" type="image" value="{{shop.images.sign}}"></file-picker></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "BAZAAR.Editor.owner"}}</legend>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.name"}}</label><input type="text" name="owner.name" value="{{shop.owner.name}}"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.description"}}</label><textarea name="owner.description" rows="2">{{shop.owner.description}}</textarea></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.image"}}</label><file-picker name="owner.img" type="image" value="{{shop.owner.img}}"></file-picker></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "BAZAAR.Editor.staff"}}</legend>
+    {{#each shop.staff}}
+    <div class="bazaar-person">
+      <div class="form-group"><label>{{localize "BAZAAR.Editor.name"}}</label><input type="text" name="staff.{{@index}}.name" value="{{name}}">
+        <button type="button" data-action="removeStaff" data-id="{{id}}"><i class="fa-solid fa-trash"></i></button></div>
+      <div class="form-group"><label>{{localize "BAZAAR.Editor.description"}}</label><textarea name="staff.{{@index}}.description" rows="2">{{description}}</textarea></div>
+      <div class="form-group"><label>{{localize "BAZAAR.Editor.image"}}</label><file-picker name="staff.{{@index}}.img" type="image" value="{{img}}"></file-picker></div>
+    </div>
+    {{/each}}
+    <button type="button" data-action="addStaff"><i class="fa-solid fa-plus"></i> {{localize "BAZAAR.Editor.addStaff"}}</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "BAZAAR.Editor.till"}}</legend>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.cash"}}</label><input type="number" min="0" step="1" name="cash" value="{{shop.cash}}" placeholder="∞"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.cashBase"}}</label><input type="number" min="0" step="1" name="cashBase" value="{{shop.cashBase}}" placeholder="∞"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.restockDays"}}</label><input type="number" min="0" step="1" name="restockDays" value="{{shop.restockDays}}"></div>
+    <p class="hint">{{localize "BAZAAR.Editor.tillHint"}}</p>
+    <button type="button" data-action="restock"><i class="fa-solid fa-truck"></i> {{localize "BAZAAR.Editor.restockNow"}}</button>
+  </fieldset>
+
+  <fieldset data-drop>
+    <legend>{{localize "BAZAAR.Editor.stock"}}</legend>
+    <div class="form-group bazaar-types"><label>{{localize "BAZAAR.Editor.types"}}</label>
+      {{#each types}}<label><input type="checkbox" name="types.{{key}}" {{#if checked}}checked{{/if}}> {{localize label}}</label>{{/each}}
+    </div>
+    <p class="hint">{{localize "BAZAAR.Editor.dropHint"}}</p>
+    {{#each stock}}
+    <div class="bazaar-line bazaar-ware">
+      <img src="{{img}}" alt="">
+      <span>{{name}}<br><small>{{baseText}}</small>{{#if wrongType}} <small class="bazaar-warn">{{localize "BAZAAR.Editor.wrongType"}}</small>{{/if}}</span>
+      <label>{{localize "BAZAAR.Editor.price"}} <input type="number" min="1" step="1" name="stock.{{index}}.price" value="{{price}}" placeholder="{{placeholder}}"></label>
+      <label>{{localize "BAZAAR.Editor.qty"}} <input type="number" min="0" step="1" name="stock.{{index}}.qty" value="{{qty}}" placeholder="∞"></label>
+      <label>{{localize "BAZAAR.Editor.restock"}} <input type="number" min="0" step="1" name="stock.{{index}}.restock" value="{{restock}}" placeholder="—"></label>
+      <label>{{localize "BAZAAR.Editor.minLevel"}} <select name="stock.{{index}}.minLevel">{{#each levelChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <button type="button" data-action="removeWare" data-id="{{id}}"><i class="fa-solid fa-trash"></i></button>
+    </div>
+    {{/each}}
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "BAZAAR.Editor.attitude"}}</legend>
+    {{#if hasTrackers}}
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.npc"}}</label>
+      <select name="npcKey"><option value="">—</option>{{#each npcs}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <p class="hint">{{localize "BAZAAR.Editor.npcHint"}}</p>
+    {{/if}}
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.group"}}</label>
+      <select name="attitude.group">{{#each groupChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    {{#each characters}}
+    <div class="form-group"><label>{{name}}</label>
+      <select name="attitude.personal.{{id}}">{{#each choices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    {{/each}}
+    <table>
+      <thead><tr><th>{{localize "BAZAAR.Editor.level"}}</th><th>{{localize "BAZAAR.Editor.buyPercent"}}</th><th>{{localize "BAZAAR.Editor.sellPercent"}}</th></tr></thead>
+      <tbody>{{#each levels}}<tr><td>{{localize label}}</td>
+        <td><input type="number" min="1" step="1" name="levels.{{key}}.buy" value="{{buy}}"></td>
+        <td><input type="number" min="0" step="1" name="levels.{{key}}.sell" value="{{sell}}"></td></tr>{{/each}}</tbody>
+    </table>
+    <p class="hint">{{localize "BAZAAR.Editor.levelsHint"}}</p>
+  </fieldset>
+</div>

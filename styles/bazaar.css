@@ -1,0 +1,62 @@
+.bazaar .window-content { padding: 0; }
+.bazaar .bazaar-body { overflow-y: auto; height: 100%; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.bazaar .bazaar-body > * { flex: 0 0 auto; margin: 0; }
+.bazaar fieldset { display: flex; flex-direction: column; gap: 0.4rem; }
+.bazaar .form-group:has(textarea) { display: flex; flex-direction: column; align-items: stretch; gap: 0.2rem; }
+.bazaar .form-group textarea { flex: 0 0 auto; width: 100%; min-height: 6rem; resize: vertical; }
+.bazaar .bazaar-toolbar { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.bazaar .bazaar-toolbar button { flex: 1 1 auto; }
+.bazaar .bazaar-line { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid var(--color-border-light-2, #7775); }
+.bazaar .bazaar-line > span { flex: 1; min-width: 0; }
+.bazaar .bazaar-line button { flex: 0 0 auto; width: auto; }
+.bazaar .bazaar-line img { width: 40px; height: 40px; object-fit: cover; border: none; flex: 0 0 auto; }
+.bazaar .bazaar-line input[type="number"] { width: 5rem; }
+.bazaar .bazaar-region { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.bazaar .bazaar-region h3 { flex: 1; margin: 0; }
+.bazaar .bazaar-region button { flex: 0 0 auto; width: auto; }
+.bazaar .bazaar-shoprow.bazaar-hidden { opacity: 0.5; }
+.bazaar .bazaar-place { display: flex; align-items: center; gap: 0.5rem; margin: 0.15rem 0; }
+.bazaar .bazaar-place span { flex: 1; }
+.bazaar .bazaar-place select { flex: 0 0 14rem; }
+.bazaar .bazaar-place button { flex: 1; }
+.bazaar .bazaar-ware { flex-wrap: wrap; }
+.bazaar .bazaar-ware select { width: auto; }
+/* First line: picture, name, delete. Second line: the fields. */
+.bazaar .bazaar-ware > span { flex: 1 1 calc(100% - 7rem); }
+.bazaar .bazaar-ware > button { order: 1; }
+.bazaar .bazaar-ware > label { order: 2; }
+.bazaar .bazaar-toolbar select { flex: 1 1 12rem; }
+.bazaar .bazaar-barter { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+.bazaar .bazaar-barter input { width: 4rem; flex: 0 0 auto; }
+.bazaar .bazaar-sum { position: sticky; bottom: 0; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--background, #222); border-top: 1px solid var(--color-border-light-2, #7775); }
+.bazaar .bazaar-sum strong { flex: 1; }
+.bazaar .bazaar-sum button, .bazaar .bazaar-wait button { width: auto; flex: 0 0 auto; }
+.bazaar .bazaar-wait { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0; }
+.bazaar .bazaar-wait span { flex: 1; }
+.bazaar .bazaar-request { flex-wrap: wrap; }
+.bazaar .bazaar-open { border-color: #3c8d4a; }
+.bazaar .bazaar-warn, .bazaar .bazaar-reason { color: var(--color-level-warning, #c47a1c); }
+.bazaar .bazaar-types { flex-wrap: wrap; }
+.bazaar .bazaar-empty { text-align: center; opacity: 0.75; padding: 1rem; }
+.bazaar .bazaar-back { align-self: flex-start; width: auto; }
+
+.bazaar .bazaar-banner img:not(.bazaar-sign) { width: 100%; aspect-ratio: 16 / 9; max-height: 300px; object-fit: cover; border: none; border-radius: 6px; }
+.bazaar .bazaar-title { display: flex; align-items: center; gap: 0.75rem; }
+.bazaar .bazaar-title h2 { margin: 0; border: none; }
+.bazaar .bazaar-sign { width: 80px; height: 80px; border: none; }
+.bazaar .bazaar-people { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.bazaar .bazaar-people figure { margin: 0; width: 140px; }
+.bazaar .bazaar-people img { width: 140px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; border: none; }
+.bazaar .bazaar-status { display: flex; align-items: center; gap: 1rem; }
+.bazaar .bazaar-status select { flex: 1; }
+.bazaar .bazaar-tabs { display: flex; gap: 0.25rem; }
+.bazaar .bazaar-tabs button.active { font-weight: bold; box-shadow: inset 0 -3px 0 currentColor; }
+.bazaar .bazaar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.6rem; }
+.bazaar .bazaar-card { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem; border: 1px solid var(--color-border-light-2, #7775); border-radius: 6px; text-align: center; }
+.bazaar .bazaar-card img { width: 72px; height: 72px; align-self: center; border: none; }
+.bazaar .bazaar-card h4 { margin: 0; }
+.bazaar .bazaar-card p { margin: 0; font-size: 0.85em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.bazaar .bazaar-card footer { display: flex; justify-content: center; gap: 0.5rem; margin-top: auto; }
+.bazaar .bazaar-price { font-weight: bold; }
+.bazaar .bazaar-entry { display: flex; align-items: center; justify-content: flex-start; gap: 0.75rem; height: auto; padding: 0.5rem; text-align: left; }
+.bazaar .bazaar-entry img { width: 64px; height: 64px; border: none; }

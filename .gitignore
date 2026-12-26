@@ -1,0 +1,10 @@
+.idea/
+.vscode/
+node_modules/
+*.zip
+.DS_Store
+
+# Originals stay local; only the converted files in assets/ ship.
+art-source/**
+!art-source/**/
+!art-source/**/.gitkeep

@@ -1,0 +1,122 @@
+<div class="bazaar-body">
+{{#if error}}
+  {{#if canBack}}<button type="button" class="bazaar-back" data-action="back"><i class="fa-solid fa-arrow-left"></i> {{localize "BAZAAR.Shop.allShops"}}</button>{{/if}}
+  <p class="bazaar-empty">{{localize error}}</p>
+{{else if view}}
+  <button type="button" class="bazaar-back" data-action="back"><i class="fa-solid fa-arrow-left"></i> {{localize "BAZAAR.Shop.allShops"}}</button>
+  <header class="bazaar-banner" {{#if banner}}data-has-image{{/if}}>
+    {{#if banner}}<img src="{{banner}}" alt="">{{/if}}
+    <div class="bazaar-title">
+      {{#if shop.images.sign}}<img class="bazaar-sign" src="{{shop.images.sign}}" alt="">{{/if}}
+      <div><h2>{{shop.name}}</h2><small>{{shop.location}}{{#if shop.hoursText}} · {{shop.hoursText}}{{/if}}{{#if shop.hours}} · {{shop.hours}}{{/if}}</small></div>
+    </div>
+  </header>
+  <p>{{shop.description}}</p>
+
+  {{#if shop.open}}
+  <div class="bazaar-people">
+    {{#with shop.owner}}{{#if name}}
+    <figure>{{#if img}}<img src="{{img}}" alt="">{{/if}}<figcaption><strong>{{name}}</strong><br><small>{{description}}</small></figcaption></figure>
+    {{/if}}{{/with}}
+    {{#each shop.staff}}
+    <figure>{{#if img}}<img src="{{img}}" alt="">{{/if}}<figcaption><strong>{{name}}</strong><br><small>{{description}}</small></figcaption></figure>
+    {{/each}}
+  </div>
+  {{else}}
+  <p class="bazaar-empty"><i class="fa-solid fa-door-closed"></i> {{localize "BAZAAR.Error.closed"}}</p>
+  {{/if}}
+
+  {{#if characters.length}}
+  <div class="bazaar-status">
+    <select data-actor>{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+    <span><i class="fa-solid fa-coins"></i> {{view.wealthText}}</span>
+    {{#if levelLabel}}<span data-tooltip="BAZAAR.Shop.attitude"><i class="fa-solid fa-handshake"></i> {{localize levelLabel}}</span>{{/if}}
+  </div>
+  {{#each view.pending}}
+  <div class="bazaar-wait">
+    {{#if counterText}}
+    <span><i class="fa-solid fa-comments-dollar"></i> {{localize "BAZAAR.Shop.counter"}}: {{name}} · <strong>{{counterText}}</strong></span>
+    <button type="button" data-action="answer" data-id="{{id}}" data-accept><i class="fa-solid fa-check"></i> {{localize "BAZAAR.Shop.accept"}}</button>
+    <button type="button" data-action="answer" data-id="{{id}}"><i class="fa-solid fa-xmark"></i> {{localize "BAZAAR.Shop.decline"}}</button>
+    {{else}}
+    <span><i class="fa-solid fa-hourglass-half"></i> {{localize "BAZAAR.Shop.waiting"}}: {{name}}</span>
+    {{/if}}
+  </div>
+  {{/each}}
+  <nav class="bazaar-tabs">
+    <button type="button" data-action="mode" data-mode="buy" class="{{#if buying}}active{{/if}}">{{localize "BAZAAR.Shop.buy"}}</button>
+    <button type="button" data-action="mode" data-mode="sell" class="{{#if selling}}active{{/if}}">{{localize "BAZAAR.Shop.sell"}}</button>
+    <button type="button" data-action="mode" data-mode="barter" class="{{#if bartering}}active{{/if}}">{{localize "BAZAAR.Shop.barter"}}</button>
+  </nav>
+  {{#if bartering}}
+  <div class="bazaar-barter">
+    <section>
+      <h3>{{localize "BAZAAR.Shop.youGive"}}</h3>
+      {{#each barter.give}}
+      <div class="bazaar-line">
+        <img src="{{img}}" alt="">
+        <span>{{name}}<br><small>{{priceText}} · × {{qty}}</small>{{#if reasonText}} <small class="bazaar-reason">{{reasonText}}</small>{{/if}}</span>
+        <input type="number" data-side="give" data-id="{{id}}" min="0" max="{{max}}" step="1" value="{{count}}" {{#if disabled}}disabled{{/if}}>
+      </div>
+      {{else}}
+      <p class="bazaar-empty">{{localize "BAZAAR.Shop.nothing"}}</p>
+      {{/each}}
+    </section>
+    <section>
+      <h3>{{localize "BAZAAR.Shop.youTake"}}</h3>
+      {{#each barter.take}}
+      <div class="bazaar-line">
+        <img src="{{img}}" alt="">
+        <span>{{name}}<br><small>{{priceText}}{{#if limited}} · × {{qty}}{{/if}}</small>{{#if reasonText}} <small class="bazaar-reason">{{reasonText}}</small>{{/if}}</span>
+        <input type="number" data-side="take" data-id="{{id}}" min="0" max="{{max}}" step="1" value="{{count}}" {{#if disabled}}disabled{{/if}}>
+      </div>
+      {{else}}
+      <p class="bazaar-empty">{{localize "BAZAAR.Shop.nothing"}}</p>
+      {{/each}}
+    </section>
+  </div>
+  <div class="bazaar-sum">
+    <strong>{{#if barter.empty}}{{localize "BAZAAR.Shop.nothingSelected"}}{{else}}{{barter.netText}}{{/if}}</strong>
+    <button type="button" data-action="barter" {{#if barter.empty}}disabled{{/if}}><i class="fa-solid fa-right-left"></i> {{localize "BAZAAR.Shop.barter"}}</button>
+    <button type="button" data-action="barter" data-haggle {{#if barter.empty}}disabled{{/if}}><i class="fa-solid fa-comments-dollar"></i> {{localize "BAZAAR.Shop.haggle"}}</button>
+  </div>
+  {{else}}
+  <div class="bazaar-grid">
+    {{#each rows}}
+    <article class="bazaar-card">
+      <img src="{{img}}" alt="">
+      <h4>{{name}}{{#if secret}} <i class="fa-solid fa-user-secret" data-tooltip="BAZAAR.Shop.secret"></i>{{/if}}</h4>
+      {{#if summary}}<p>{{summary}}</p>{{/if}}
+      <footer>
+        <span class="bazaar-price">{{#if priceText}}{{priceText}}{{else}}{{localize "BAZAAR.noPrice"}}{{/if}}</span>
+        {{#if limited}}<small>× {{qty}}</small>{{/if}}
+      </footer>
+      <button type="button" data-action="trade" data-id="{{id}}" {{#if disabled}}disabled{{/if}}>
+        {{#if buying}}{{localize "BAZAAR.Shop.buy"}}{{else}}{{localize "BAZAAR.Shop.sell"}}{{/if}}
+      </button>
+      <button type="button" data-action="trade" data-id="{{id}}" data-haggle {{#if disabled}}disabled{{/if}}><i class="fa-solid fa-comments-dollar"></i> {{localize "BAZAAR.Shop.haggle"}}</button>
+      {{#if reasonText}}<small class="bazaar-reason">{{reasonText}}</small>{{/if}}
+    </article>
+    {{else}}
+    <p class="bazaar-empty">{{localize "BAZAAR.Shop.nothing"}}</p>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{else}}
+  <p class="bazaar-empty">{{localize "BAZAAR.Shop.noCharacter"}}</p>
+  {{/if}}
+{{else}}
+  {{#if choose}}<div class="bazaar-status"><select data-actor>{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></div>{{/if}}
+  {{#each groups}}
+  {{#if region}}<h3>{{region}}</h3>{{/if}}
+  {{#each shops}}
+  <button type="button" class="bazaar-entry" data-action="enter" data-id="{{id}}">
+    {{#if sign}}<img src="{{sign}}" alt="">{{else}}<i class="fa-solid fa-store"></i>{{/if}}
+    <span><strong>{{name}}</strong><br><small>{{location}}</small></span>
+  </button>
+  {{/each}}
+  {{else}}
+  <p class="bazaar-empty">{{localize "BAZAAR.Shop.noneOpen"}}</p>
+  {{/each}}
+{{/if}}
+</div>

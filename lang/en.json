@@ -1,0 +1,250 @@
+{
+  "BAZAAR": {
+    "noPrice": "No price",
+    "open": "Open",
+    "closed": "Closed",
+    "Level": {
+      "hostile": "Hostile",
+      "distrustful": "Distrustful",
+      "neutral": "Neutral",
+      "friendly": "Friendly",
+      "allied": "Allied"
+    },
+    "Settings": {
+      "positiveBars": {
+        "name": "Positive tracker bars",
+        "hint": "Bar labels from NPC Trackers that improve the attitude (comma separated)."
+      },
+      "negativeBars": {
+        "name": "Negative tracker bars",
+        "hint": "Bar labels that worsen the attitude (comma separated)."
+      }
+    },
+    "Manager": {
+      "title": "Manage shops",
+      "requests": "Pending requests",
+      "approve": "Approve",
+      "reject": "Reject",
+      "create": "New shop",
+      "newShop": "New shop",
+      "show": "Show to all players",
+      "shown": "The shop was shown to the players.",
+      "preview": "Player view",
+      "edit": "Edit",
+      "delete": "Delete shop",
+      "deleteConfirm": "Delete “{name}” for good?",
+      "empty": "No shops yet. Create one or generate the smithy.",
+      "preset": "Create",
+      "listPrice": "List price",
+      "offer": "Offer",
+      "counterSent": "Counteroffer is with the player",
+      "counterHint": "Change the number and approve to make a counteroffer",
+      "shopPays": "Shop pays",
+      "customerPays": "Customer pays"
+    },
+    "Editor": {
+      "identity": "Shop",
+      "name": "Name",
+      "location": "Location",
+      "description": "Description",
+      "hours": "Opening hours (text)",
+      "isOpen": "Open",
+      "confirm": "GM confirms every trade",
+      "exterior": "Exterior",
+      "interior": "Interior",
+      "sign": "Sign",
+      "owner": "Owner",
+      "image": "Image",
+      "staff": "Staff",
+      "addStaff": "Add staff",
+      "stock": "Stock",
+      "types": "Trades in",
+      "dropHint": "Drag items or folders from the world or compendia here. Prices in the smallest denomination; empty = price list. Empty quantity = unlimited.",
+      "wrongType": "not a type this shop trades",
+      "price": "Price",
+      "qty": "Qty",
+      "nothingAdded": "Nothing added (no suitable item or already in stock).",
+      "attitude": "Attitude and prices",
+      "npc": "NPC from NPC Trackers",
+      "npcHint": "Lists NPCs that already have a tracker. A fixed value below overrides the tracker.",
+      "group": "Group",
+      "automatic": "Automatic",
+      "level": "Level",
+      "buyPercent": "Buy price %",
+      "sellPercent": "Sell-back %",
+      "levelsHint": "Sell-back 0 = the shop does not buy. It always stays below the lowest buy price.",
+      "region": "Region",
+      "autoHours": "Opens by game time",
+      "openFrom": "Opens at",
+      "openTo": "Closes at",
+      "till": "Till and restock",
+      "cash": "Money in the till (coins)",
+      "cashBase": "Till after restock",
+      "restockDays": "Restock every … days",
+      "restockNow": "Restock now",
+      "tillHint": "Empty till = unlimited. 0 days = no automatic restock. Wares with a value under “Restock” are refilled.",
+      "restock": "Restock",
+      "minLevel": "Visible from",
+      "everyone": "Everyone"
+    },
+    "Shop": {
+      "title": "Shops",
+      "allShops": "All shops",
+      "buy": "Buy",
+      "sell": "Sell",
+      "attitude": "Attitude towards you",
+      "waiting": "Waiting for the GM",
+      "nothing": "Nothing here.",
+      "noCharacter": "You have no character.",
+      "noneOpen": "No shop is open right now.",
+      "buyConfirm": "Buy {name} for {price}?",
+      "sellConfirm": "Sell {name} for {price}?",
+      "pending": "Request sent to the GM.",
+      "done": "Trade completed.",
+      "approved": "The GM approved the trade: {name}",
+      "declined": "Trade did not happen: {name} ({reason})",
+      "secret": "Under the counter",
+      "barter": "Barter",
+      "youGive": "You give",
+      "youTake": "You take",
+      "youPay": "you pay {price}",
+      "youGet": "you receive {price}",
+      "haggle": "Haggle",
+      "offerPay": "I offer to pay (coins)",
+      "offerGet": "I want (coins)",
+      "counter": "Counteroffer",
+      "accept": "Accept",
+      "decline": "Decline",
+      "counterArrived": "Counteroffer for {name}",
+      "nothingSelected": "Nothing chosen yet"
+    },
+    "Ledger": {
+      "title": "Ledger",
+      "buy": "Purchase",
+      "sell": "Sale",
+      "empty": "No trades yet.",
+      "undo": "Undo",
+      "undone": "undone",
+      "undoConfirm": "Undo the trade of {actor}: {item} for {price}?",
+      "barter": "Barter"
+    },
+    "Prices": {
+      "title": "Price list",
+      "hint": "World base prices in the smallest denomination. Drag items here to add them.",
+      "empty": "The price list is empty."
+    },
+    "Locks": {
+      "title": "Not for sale",
+      "hint": "Marked items cannot be sold in any shop.",
+      "empty": "No tradable items."
+    },
+    "Error": {
+      "closed": "The shop is closed.",
+      "gone": "No longer available.",
+      "soldOut": "Sold out.",
+      "noPrice": "No price set.",
+      "tooExpensive": "You cannot afford this.",
+      "locked": "Not for sale.",
+      "wrongType": "This shop does not trade such goods.",
+      "equipped": "Unequip it first.",
+      "badReputation": "They will not buy from you here.",
+      "worthless": "Not worth anything here.",
+      "notYourActor": "That is not your character.",
+      "priceChanged": "The price has changed.",
+      "alreadyPending": "Already requested.",
+      "noGm": "No GM is online.",
+      "noAnswer": "The GM did not answer.",
+      "rejected": "The GM declined.",
+      "failed": "Something went wrong (see console).",
+      "noCurrencyModule": "Bazaar & Barter needs the module “Daggerheart: Campaign Currency”.",
+      "unreachable": "You cannot reach this shop from here.",
+      "noCash": "The shop's till cannot cover that.",
+      "undoDone": "This trade has already been undone.",
+      "undoNoActor": "The character no longer exists.",
+      "undoItemGone": "The character no longer has the item.",
+      "undoNoMoney": "The character no longer has the money.",
+      "undoWareGone": "The ware is no longer in the shop.",
+      "emptyDeal": "Nothing is selected.",
+      "offerInvalid": "That is not a valid amount.",
+      "offerTooLow": "The shop would never agree to that."
+    },
+    "Region": {
+      "none": "No region",
+      "hidden": "hidden",
+      "toggle": "Show or hide this region"
+    },
+    "Place": {
+      "title": "Where are the characters?",
+      "anywhere": "All shown regions",
+      "gather": "Move everyone here",
+      "hiddenRegion": "This region is hidden"
+    },
+    "Preset": {
+      "anvil": {
+        "name": "The Crooked Anvil",
+        "location": "Smithy Lane",
+        "description": "A sooty smithy with an open forge. A slightly bent old anvil sits on a pedestal and is not for sale.",
+        "ownerDescription": "A smith of few words. For one particular ore she takes almost anything in trade.",
+        "staffDescription": "An eager young journeyman."
+      },
+      "phial": {
+        "name": "The Seventh Phial",
+        "location": "A crooked house between two neighbours",
+        "description": "Green and violet windows, bundles of herbs by the door and a smell best left unexplained.",
+        "ownerDescription": "Ottokar Flimm, an absent-minded fungril alchemist with two pairs of spectacles. Explains every tincture at more length than wanted.",
+        "staffDescription": "Nele, a halfling and the sensible one. Knows which bottle should not be shaken."
+      },
+      "sundries": {
+        "name": "Krumm's Sundries",
+        "location": "On the village square",
+        "description": "Barrels, baskets and coils of rope out into the street. What is not here, you probably do not need.",
+        "ownerDescription": "Mina Krumm, a round dwarf with curious eyes. Happy to trade gossip for gossip.",
+        "staffDescription": "Bodo, a tall, gentle elf who keeps the storeroom and rarely says more than three words."
+      },
+      "bowyer": {
+        "name": "String & Feather",
+        "location": "At the edge of the forest",
+        "description": "Antlers above the door, bows on the porch and the smell of resin and leather.",
+        "ownerDescription": "Aldo Grauweide, an old katari and former tracker. Looks long before he speaks.",
+        "staffDescription": "Yara, a wiry galapa who knows every path around town."
+      },
+      "lantern": {
+        "name": "The Unlit Lantern",
+        "location": "At the end of an alley nobody knows",
+        "description": "Curtains, locked cabinets and a single candle. Asking where things come from is impolite.",
+        "ownerDescription": "Master Sorel, exquisitely polite and of uncertain age. Forgets no debt.",
+        "staffDescription": "Kesh, a drakona with a scar on her chin. Stands by the door and keeps count."
+      },
+      "raven": {
+        "name": "The Glass Raven",
+        "location": "Tower Lane, beneath the star dome",
+        "description": "Books to the ceiling, a scent of wax and ozone. Above the counter a raven of glass spreads its wings, and its head follows every visitor.",
+        "ownerDescription": "Mistress Isaveth Morn, beautiful and well aware of it. Speaks softly, holds your gaze a moment too long and smiles as if she knew what you are really after. Do not underestimate her."
+      }
+    },
+    "Library": {
+      "presets": "Ready-made shops",
+      "types": "Shop types",
+      "own": "My templates",
+      "removeTemplate": "Delete template",
+      "removeConfirm": "Delete the template “{name}”?",
+      "chooseOwn": "Choose one of your templates in the list first.",
+      "import": "Import",
+      "export": "Export shop",
+      "exportAll": "Export all",
+      "badFile": "This is not a Bazaar & Barter export file.",
+      "imported": "Imported: {shops} shops, {templates} templates",
+      "saveTemplate": "Save as template",
+      "saved": "Template saved.",
+      "templateHint": "Saves trade rules, hours, till and wares, without name, people or pictures."
+    },
+    "Type": {
+      "anvil": "Smithy",
+      "phial": "Alchemist",
+      "sundries": "General store",
+      "bowyer": "Bowyer",
+      "lantern": "Fence",
+      "raven": "Magic shop"
+    }
+  }
+}

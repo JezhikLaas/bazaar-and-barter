@@ -1,0 +1,250 @@
+{
+  "BAZAAR": {
+    "noPrice": "Kein Preis",
+    "open": "Geöffnet",
+    "closed": "Geschlossen",
+    "Level": {
+      "hostile": "Feindlich",
+      "distrustful": "Misstrauisch",
+      "neutral": "Neutral",
+      "friendly": "Freundlich",
+      "allied": "Verbündet"
+    },
+    "Settings": {
+      "positiveBars": {
+        "name": "Positive Tracker-Balken",
+        "hint": "Balkennamen aus NPC Trackers, die die Haltung verbessern (kommagetrennt)."
+      },
+      "negativeBars": {
+        "name": "Negative Tracker-Balken",
+        "hint": "Balkennamen, die die Haltung verschlechtern (kommagetrennt)."
+      }
+    },
+    "Manager": {
+      "title": "Shops verwalten",
+      "requests": "Offene Anfragen",
+      "approve": "Annehmen",
+      "reject": "Ablehnen",
+      "create": "Neuer Shop",
+      "newShop": "Neuer Shop",
+      "show": "Allen Spielern zeigen",
+      "shown": "Shop wurde den Spielern gezeigt.",
+      "preview": "Spieleransicht",
+      "edit": "Bearbeiten",
+      "delete": "Shop löschen",
+      "deleteConfirm": "„{name}“ endgültig löschen?",
+      "empty": "Noch keine Shops. Lege einen an oder erzeuge die Schmiede.",
+      "preset": "Anlegen",
+      "listPrice": "Listenpreis",
+      "offer": "Angebot",
+      "counterSent": "Gegenangebot liegt beim Spieler",
+      "counterHint": "Zahl ändern und bestätigen = Gegenangebot",
+      "shopPays": "Laden zahlt",
+      "customerPays": "Kunde zahlt"
+    },
+    "Editor": {
+      "identity": "Shop",
+      "name": "Name",
+      "location": "Ort",
+      "description": "Beschreibung",
+      "hours": "Öffnungszeiten (Text)",
+      "isOpen": "Geöffnet",
+      "confirm": "SL bestätigt jeden Handel",
+      "exterior": "Außenansicht",
+      "interior": "Innenansicht",
+      "sign": "Ladenschild",
+      "owner": "Inhaber",
+      "image": "Bild",
+      "staff": "Angestellte",
+      "addStaff": "Angestellte hinzufügen",
+      "stock": "Sortiment",
+      "types": "Handelt mit",
+      "dropHint": "Gegenstände oder Ordner aus Welt und Kompendien hierher ziehen. Preise in der kleinsten Münzeinheit; leer = Preisliste. Menge leer = unbegrenzt.",
+      "wrongType": "passt nicht zu „Handelt mit“",
+      "price": "Preis",
+      "qty": "Menge",
+      "nothingAdded": "Nichts hinzugefügt (kein passender Gegenstand oder schon im Sortiment).",
+      "attitude": "Haltung und Preise",
+      "npc": "NSC aus NPC Trackers",
+      "npcHint": "Liste zeigt NSCs, die schon einen Tracker haben. Ein fest gewählter Wert unten überschreibt den Tracker.",
+      "group": "Gruppe",
+      "automatic": "Automatisch",
+      "level": "Stufe",
+      "buyPercent": "Kaufpreis %",
+      "sellPercent": "Ankauf %",
+      "levelsHint": "Ankauf 0 = kein Ankauf. Er bleibt immer unter dem niedrigsten Kaufpreis.",
+      "region": "Region",
+      "autoHours": "Öffnet nach Spielzeit",
+      "openFrom": "Öffnet um",
+      "openTo": "Schließt um",
+      "till": "Händlerkasse und Nachschub",
+      "cash": "Kasse jetzt (Münzen)",
+      "cashBase": "Kasse nach Nachschub",
+      "restockDays": "Nachschub alle … Tage",
+      "restockNow": "Jetzt nachliefern",
+      "tillHint": "Leere Kasse = unbegrenzt. 0 Tage = kein automatischer Nachschub. Nachgefüllt werden Waren mit einem Wert bei „Nachschub“.",
+      "restock": "Nachschub",
+      "minLevel": "Sichtbar ab",
+      "everyone": "Alle"
+    },
+    "Shop": {
+      "title": "Shops",
+      "allShops": "Alle Shops",
+      "buy": "Kaufen",
+      "sell": "Verkaufen",
+      "attitude": "Haltung dir gegenüber",
+      "waiting": "Wartet auf die SL",
+      "nothing": "Hier gibt es nichts.",
+      "noCharacter": "Du hast keinen Charakter.",
+      "noneOpen": "Gerade ist kein Shop geöffnet.",
+      "buyConfirm": "{name} für {price} kaufen?",
+      "sellConfirm": "{name} für {price} verkaufen?",
+      "pending": "Anfrage an die SL gesendet.",
+      "done": "Handel abgeschlossen.",
+      "approved": "Die SL hat den Handel angenommen: {name}",
+      "declined": "Handel nicht zustande gekommen: {name} ({reason})",
+      "secret": "Unter dem Ladentisch",
+      "barter": "Tauschen",
+      "youGive": "Du gibst",
+      "youTake": "Du nimmst",
+      "youPay": "du zahlst {price}",
+      "youGet": "du bekommst {price}",
+      "haggle": "Feilschen",
+      "offerPay": "Ich zahle (Münzen)",
+      "offerGet": "Ich will (Münzen)",
+      "counter": "Gegenangebot",
+      "accept": "Annehmen",
+      "decline": "Ablehnen",
+      "counterArrived": "Gegenangebot für {name}",
+      "nothingSelected": "Noch nichts gewählt"
+    },
+    "Ledger": {
+      "title": "Kassenbuch",
+      "buy": "Kauf",
+      "sell": "Verkauf",
+      "empty": "Noch keine Geschäfte.",
+      "undo": "Rückgängig machen",
+      "undone": "zurückgenommen",
+      "undoConfirm": "Handel von {actor} zurücknehmen: {item} für {price}?",
+      "barter": "Tausch"
+    },
+    "Prices": {
+      "title": "Preisliste",
+      "hint": "Grundpreise der Welt in der kleinsten Münzeinheit. Gegenstände hierher ziehen, um sie aufzunehmen.",
+      "empty": "Die Preisliste ist leer."
+    },
+    "Locks": {
+      "title": "Unverkäuflich",
+      "hint": "Markierte Gegenstände kann der Charakter in keinem Shop verkaufen.",
+      "empty": "Keine handelbaren Gegenstände."
+    },
+    "Error": {
+      "closed": "Der Shop ist geschlossen.",
+      "gone": "Nicht mehr vorhanden.",
+      "soldOut": "Ausverkauft.",
+      "noPrice": "Kein Preis festgelegt.",
+      "tooExpensive": "Zu teuer.",
+      "locked": "Unverkäuflich.",
+      "wrongType": "Damit handelt dieser Shop nicht.",
+      "equipped": "Erst ablegen.",
+      "badReputation": "Von dir kauft man hier nichts.",
+      "worthless": "Zu wenig wert.",
+      "notYourActor": "Das ist nicht dein Charakter.",
+      "priceChanged": "Der Preis hat sich geändert.",
+      "alreadyPending": "Die Anfrage läuft schon.",
+      "noGm": "Keine SL online.",
+      "noAnswer": "Die SL antwortet nicht.",
+      "rejected": "Die SL hat abgelehnt.",
+      "failed": "Etwas ist schiefgegangen (siehe Konsole).",
+      "noCurrencyModule": "Bazaar & Barter braucht das Modul „Daggerheart: Campaign Currency“.",
+      "unreachable": "Dieser Shop ist von hier aus nicht erreichbar.",
+      "noCash": "Die Händlerkasse reicht dafür nicht.",
+      "undoDone": "Dieser Handel wurde schon zurückgenommen.",
+      "undoNoActor": "Der Charakter existiert nicht mehr.",
+      "undoItemGone": "Der Charakter hat den Gegenstand nicht mehr.",
+      "undoNoMoney": "Der Charakter hat das Geld nicht mehr.",
+      "undoWareGone": "Die Ware ist nicht mehr im Laden.",
+      "emptyDeal": "Es ist nichts ausgewählt.",
+      "offerInvalid": "Das ist kein gültiger Betrag.",
+      "offerTooLow": "Darauf lässt sich der Laden nie ein."
+    },
+    "Region": {
+      "none": "Ohne Region",
+      "hidden": "ausgeblendet",
+      "toggle": "Region ein- oder ausblenden"
+    },
+    "Place": {
+      "title": "Wo sind die Charaktere?",
+      "anywhere": "Alle eingeblendeten Regionen",
+      "gather": "Alle hierhin",
+      "hiddenRegion": "Diese Region ist ausgeblendet"
+    },
+    "Preset": {
+      "anvil": {
+        "name": "Zum krummen Amboss",
+        "location": "Schmiedegasse",
+        "description": "Eine rußige Schmiede mit offener Esse. Auf einem Sockel steht ein leicht verbogener alter Amboss, der nicht verkäuflich ist.",
+        "ownerDescription": "Wortkarge Schmiedin. Für ein bestimmtes Erz nimmt sie fast alles in Zahlung.",
+        "staffDescription": "Eifriger junger Geselle."
+      },
+      "phial": {
+        "name": "Die siebte Phiole",
+        "location": "Ein schiefes Haus zwischen zwei Nachbarn",
+        "description": "Grüne und violette Fenster, Kräuterbündel an der Tür und ein Geruch, den man nicht näher bestimmen möchte.",
+        "ownerDescription": "Ottokar Flimm, ein zerstreuter Fungril-Alchemist mit zwei Brillen. Erklärt jede Tinktur ausführlicher, als man wollte.",
+        "staffDescription": "Nele, Halbling und die Vernünftige im Laden. Weiß, welche Flasche man besser nicht schüttelt."
+      },
+      "sundries": {
+        "name": "Krumms Allerlei",
+        "location": "Am Dorfplatz",
+        "description": "Fässer, Körbe und Seilrollen bis auf die Straße. Was es hier nicht gibt, braucht man vermutlich nicht.",
+        "ownerDescription": "Mina Krumm, eine rundliche Zwergin mit neugierigen Augen. Tauscht Klatsch gern gegen Klatsch.",
+        "staffDescription": "Bodo, ein großer, sanfter Elf, der das Lager in Ordnung hält und selten mehr als drei Worte sagt."
+      },
+      "bowyer": {
+        "name": "Sehne & Feder",
+        "location": "Am Waldrand",
+        "description": "Geweihe über der Tür, Bögen an der Veranda und der Geruch von Harz und Leder.",
+        "ownerDescription": "Aldo Grauweide, ein alter Katari und einst Fährtenleser. Schaut lange, bevor er spricht.",
+        "staffDescription": "Yara, eine drahtige Galapa, die jeden Pfad im Umland kennt."
+      },
+      "lantern": {
+        "name": "Die Laterne ohne Licht",
+        "location": "Am Ende einer Gasse, die niemand kennt",
+        "description": "Vorhänge, verschlossene Schränke und eine einzelne Kerze. Herkunftsfragen sind hier unhöflich.",
+        "ownerDescription": "Herr Sorel, ausgesucht höflich und von unbestimmbarem Alter. Vergisst keine Schuld.",
+        "staffDescription": "Kesh, eine Drakona mit Narbe am Kinn. Steht an der Tür und zählt mit."
+      },
+      "raven": {
+        "name": "Der gläserne Rabe",
+        "location": "Turmgasse, unter der Sternkuppel",
+        "description": "Bücher bis unter die Decke, ein Geruch nach Wachs und Ozon. Über dem Tresen breitet ein Rabe aus Glas die Flügel aus, und sein Kopf folgt jedem Besucher.",
+        "ownerDescription": "Meisterin Isaveth Morn, schön und sich dessen bewusst. Spricht leise, hält den Blick einen Moment zu lange und lächelt, als wüsste sie, was du wirklich suchst. Unterschätzen sollte man sie nicht."
+      }
+    },
+    "Library": {
+      "presets": "Fertige Shops",
+      "types": "Shop-Typen",
+      "own": "Eigene Vorlagen",
+      "removeTemplate": "Vorlage löschen",
+      "removeConfirm": "Vorlage „{name}“ löschen?",
+      "chooseOwn": "Wähle zuerst eine eigene Vorlage in der Liste.",
+      "import": "Importieren",
+      "export": "Shop exportieren",
+      "exportAll": "Alle exportieren",
+      "badFile": "Das ist keine Exportdatei von Bazaar & Barter.",
+      "imported": "Importiert: {shops} Shops, {templates} Vorlagen",
+      "saveTemplate": "Als Vorlage speichern",
+      "saved": "Vorlage gespeichert.",
+      "templateHint": "Gespeichert werden Handelsregeln, Zeiten, Kasse und Sortiment, ohne Name, Personen und Bilder."
+    },
+    "Type": {
+      "anvil": "Schmiede",
+      "phial": "Alchemist",
+      "sundries": "Krämerladen",
+      "bowyer": "Bogner",
+      "lantern": "Hehler",
+      "raven": "Magierladen"
+    }
+  }
+}
