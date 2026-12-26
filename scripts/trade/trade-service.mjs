@@ -11,6 +11,7 @@ import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { ShopStore } from "../shop/shop-store.mjs";
 import { ModuleSettings } from "../settings.mjs";
+import { RequestStore } from "./request-store.mjs";
 
 /** Error with a code that the requesting client translates (`BAZAAR.Error.<code>`). */
 export class TradeError extends Error {
@@ -21,22 +22,23 @@ export class TradeError extends Error {
 }
 
 /**
- * Authoritative trade logic. Runs only on the active GM client; players reach it
- * through {@link Net}.
+ * Authoritative trade logic. Everything that changes the world runs on the active GM client;
+ * players reach it through {@link Net}. Without a GM a player's own client only reads
+ * and leaves requests in its inbox.
  */
 export class TradeService {
-  /** Requests waiting for the GM; kept in memory only. */
-  static pending = new Map();
+  /** Inbox processing runs one user change after the other. */
+  static #processing = Promise.resolve();
 
   /** Set by main.mjs: tells clients that something changed. */
   static emit = () => {};
 
-  /** @returns {object[]} What players may know about the open shops. */
+  /** @returns {object[]} The shops a character can walk up to, open or not. */
   static openShops(userId, { actorUuid } = {}) {
     const place = TradeService.place(actorUuid ? TradeService.#actor(userId, actorUuid) : null);
     return ShopStore.list()
-      .filter(({ shop }) => shop.open && Regions.reachable(shop, ModuleSettings.hiddenRegions, place))
-      .map(({ id, shop }) => ({ id, region: shop.region, name: shop.name, location: shop.location, sign: shop.images.sign }));
+      .filter(({ shop }) => Regions.reachable(shop, ModuleSettings.hiddenRegions, place))
+      .map(({ id, shop }) => ({ id, region: shop.region, name: shop.name, location: shop.location, sign: shop.images.sign, closed: !shop.open }));
   }
 
   /** Region the character is currently in, or "" if the GM has not set one. */
@@ -64,7 +66,8 @@ export class TradeService {
   }
 
   static async level(shop, actor) {
-    const tracker = await TrackerBridge.levels(shop.npcKey, actor);
+    // A player client without GM may not be able to read the trackers.
+    const tracker = await TrackerBridge.levels(shop.npcKey, actor).catch(() => ({}));
     return Attitude.resolve({
       manualPersonal: shop.attitude.personal[actor.id],
       manualGroup: shop.attitude.group,
@@ -137,14 +140,23 @@ export class TradeService {
       };
     });
 
-    const pending = [...TradeService.pending.values()]
-      .filter(r => r.shopId === shopId && r.actorUuid === actorUuid)
-      .map(r => ({
-        id: r.id, name: r.itemName, haggle: r.haggle,
-        counterText: r.counter === null ? "" : TradeService.amountText(r.counter)
-      }));
+    const pending = TradeService.#waiting(userId, shopId, actorUuid);
 
     return { shop: base, level, wealth, wealthText: money(wealth), stock, sell, pending };
+  }
+
+  /** What the character is still waiting for in this shop. */
+  static #waiting(userId, shopId, actorUuid) {
+    const mine = r => r.shopId === shopId && r.actorUuid === actorUuid;
+    const inbox = RequestStore.inbox(userId);
+    const answers = new Set(inbox.filter(e => e.type === "answer").map(e => e.requestId));
+    const known = RequestStore.open().filter(mine).map(r => ({
+      id: r.id, name: r.itemName, answered: answers.has(r.id),
+      counterText: r.counter === null ? "" : TradeService.amountText(r.counter)
+    }));
+    const queued = inbox.filter(e => e.type === "request" && mine(e) && !RequestStore.get(e.id))
+      .map(e => ({ id: e.id, name: e.itemName, queued: true, counterText: "" }));
+    return [...known, ...queued];
   }
 
   /** "pay 3 …" or "receive 3 …" for a net amount. */
@@ -227,11 +239,8 @@ export class TradeService {
     if (shop.cash !== null && -net > shop.cash) throw new TradeError("noCash");
   }
 
-  /**
-   * A player asks for a deal. `quoted` is the price the player saw, `offer` an optional
-   * haggling offer (both as `net`). Haggling always needs the GM.
-   */
-  static async request(userId, request) {
+  /** Checks a player's request and returns the deal and the amount it would be settled for. */
+  static async #check(userId, request) {
     const deal = await TradeService.#evaluate(userId, request);
     if (deal.net !== request.quoted) throw new TradeError("priceChanged");
     const haggle = request.offer !== undefined && request.offer !== null;
@@ -239,28 +248,128 @@ export class TradeService {
     if (haggle && request.offer < deal.minNet) throw new TradeError("offerTooLow");
     const net = haggle ? request.offer : deal.net;
     TradeService.#assertFunds(deal, net);
+    const duplicate = RequestStore.open().some(r => r.id !== request.id && r.actorUuid === request.actorUuid
+      && r.shopId === request.shopId && r.itemName === deal.label);
+    if (duplicate) throw new TradeError("alreadyPending");
+    return { deal, net, haggle };
+  }
+
+  static #record(userId, request, { deal, net, haggle }) {
+    return {
+      id: request.id, status: "open", at: Date.now(), userId,
+      shopId: request.shopId, actorUuid: request.actorUuid, take: request.take, give: request.give,
+      kind: deal.kind, itemName: deal.label, net, listNet: deal.net, minNet: deal.minNet, haggle, counter: null,
+      actorName: deal.actor.name, shopName: deal.shop.name, userName: game.users.get(userId).name
+    };
+  }
+
+  /**
+   * A player asks for a deal. `quoted` is the price the player saw, `offer` an optional
+   * haggling offer (both as `net`). Haggling always needs the GM.
+   */
+  static async request(userId, request) {
+    const asked = { ...request, id: request.id ?? foundry.utils.randomID() };
+    const checked = await TradeService.#check(userId, asked);
     const isGM = game.users.get(userId)?.isGM;
-    if (isGM || (!haggle && !deal.shop.confirm)) {
-      await TradeService.#execute(userId, request, net);
+    if (isGM || (!checked.haggle && !checked.deal.shop.confirm)) {
+      await TradeService.#execute(userId, asked, checked.net, asked.id);
       return { status: "done" };
     }
-    const duplicate = [...TradeService.pending.values()].some(r =>
-      r.actorUuid === request.actorUuid && r.shopId === request.shopId && r.itemName === deal.label);
-    if (duplicate) throw new TradeError("alreadyPending");
-    const id = foundry.utils.randomID();
-    TradeService.pending.set(id, {
-      id, userId, shopId: request.shopId, actorUuid: request.actorUuid,
-      take: request.take, give: request.give, kind: deal.kind, itemName: deal.label,
-      net, listNet: deal.net, minNet: deal.minNet, haggle, counter: null,
-      actorName: deal.actor.name, shopName: deal.shop.name, userName: game.users.get(userId).name
-    });
+    await RequestStore.put(TradeService.#record(userId, asked, checked));
     TradeService.emit("requested");
     return { status: "pending" };
   }
 
+  /** Player without a GM online: check what can be checked and leave the request in the inbox. */
+  static async queue(userId, action, data) {
+    const at = Date.now();
+    if (action === "trade") {
+      const { deal } = await TradeService.#check(userId, data);
+      const waiting = RequestStore.inbox(userId).some(e => e.type === "request" && e.shopId === data.shopId
+        && e.actorUuid === data.actorUuid && e.itemName === deal.label);
+      if (waiting) throw new TradeError("alreadyPending");
+      await RequestStore.send({ ...data, id: foundry.utils.randomID(), type: "request", itemName: deal.label, at });
+    } else if (action === "answer") {
+      await RequestStore.send({ id: `answer-${data.id}`, type: "answer", requestId: data.id, accept: data.accept, at });
+    } else if (action === "dismiss") {
+      await RequestStore.send({ id: `dismiss-${data.id}`, type: "dismiss", requestId: data.id, at });
+    }
+    return { status: "queued" };
+  }
+
+  /** GM: work through what a user left in the inbox. */
+  static processInbox(userId) {
+    const run = TradeService.#processing.then(async () => {
+      for (const entry of RequestStore.inbox(userId)) {
+        await TradeService.#receive(userId, entry);
+        await RequestStore.clear(userId, entry.id);
+      }
+    });
+    TradeService.#processing = run.catch(() => {});
+    return run;
+  }
+
+  static async #receive(userId, entry) {
+    if (entry.type === "dismiss") return TradeService.dismiss(userId, { id: entry.requestId });
+    if (entry.type === "answer") {
+      // A request that is gone was settled in the meantime.
+      return TradeService.answer(userId, { id: entry.requestId, accept: entry.accept === true }).catch(() => {});
+    }
+    if (entry.type !== "request" || RequestStore.get(entry.id) || TradeService.#booked(entry.id)) return;
+    const notice = { id: entry.id, userId, itemName: String(entry.itemName) };
+    try {
+      const result = await TradeService.request(userId, entry);
+      if (result.status === "done") await TradeService.#report(notice, { ok: true });
+    } catch (error) {
+      try {
+        if (error.code !== "priceChanged") throw error;
+        await TradeService.#requote(userId, entry);
+      } catch (failure) {
+        await TradeService.#report(notice, { ok: false, error: failure.code ?? "failed" });
+      }
+    }
+  }
+
+  /** The price moved while the request waited: the player has to agree to the new one. */
+  static async #requote(userId, entry) {
+    const deal = await TradeService.#evaluate(userId, entry);
+    if (entry.offer !== undefined && entry.offer !== null) {
+      // A haggling offer still stands, the GM decides on it anyway.
+      await TradeService.request(userId, { ...entry, quoted: deal.net });
+      return;
+    }
+    const record = TradeService.#record(userId, entry, { deal, net: deal.net, haggle: false });
+    await RequestStore.put({ ...record, counter: deal.net, requoted: true });
+    TradeService.emit("counter", { to: userId, shopId: entry.shopId, itemName: deal.label });
+    TradeService.emit("requested");
+  }
+
+  static #booked(requestId) {
+    return ModuleSettings.ledger.some(r => r.requestId === requestId);
+  }
+
+  /** Tell the player how a request ended; kept in the book if the player is away. */
+  static async #report({ id, userId, itemName }, { ok, error = "" }) {
+    if (game.users.get(userId)?.active) {
+      await RequestStore.remove(id);
+      TradeService.emit("resolved", { to: userId, ok, itemName, error });
+    } else {
+      await RequestStore.put({ id, status: "result", at: Date.now(), userId, itemName, ok, error });
+    }
+    TradeService.emit("requested");
+  }
+
+  /** The player has seen a result. */
+  static async dismiss(userId, { id }) {
+    const record = RequestStore.get(id);
+    if (record?.userId === userId && record.status === "result") await RequestStore.remove(id);
+  }
+
   /** Queued with all other shop writes; checks again right before writing. */
-  static #execute(userId, request, net) {
+  static #execute(userId, request, net, requestId = null) {
     return ShopStore.serialize(async () => {
+      // A request is carried out once, even if the GM reloads in the middle of settling it.
+      if (requestId && TradeService.#booked(requestId)) return;
       const deal = await TradeService.#evaluate(userId, request);
       TradeService.#assertFunds(deal, net);
       const { shop, actor, takes, gives, kind, label } = deal;
@@ -288,7 +397,7 @@ export class TradeService {
       await ModuleSettings.addLedgerEntry({
         id: foundry.utils.randomID(), at: Date.now(), worldTime: game.time.worldTime,
         shopId: request.shopId, shopName: shop.name, actorUuid: actor.uuid, actorName: actor.name,
-        kind, itemName: label, net, price: Math.abs(net), took, gave
+        kind, itemName: label, net, price: Math.abs(net), took, gave, requestId
       });
       TradeService.emit("shopChanged", { shopId: request.shopId });
     });
@@ -360,17 +469,18 @@ export class TradeService {
 
   /** Run a waiting request and tell the player how it went. */
   static async #settle(request, net) {
-    TradeService.pending.delete(request.id);
-    const notice = { to: request.userId, itemName: request.itemName };
     try {
-      await TradeService.#execute(request.userId, request, net);
-      TradeService.emit("resolved", { ...notice, ok: true });
+      await TradeService.#execute(request.userId, request, net, request.id);
+      await TradeService.#report(request, { ok: true });
     } catch (error) {
-      TradeService.emit("resolved", { ...notice, ok: false, error: error.code ?? "failed" });
+      await TradeService.#report(request, { ok: false, error: error.code ?? "failed" });
       throw error;
-    } finally {
-      TradeService.emit("requested");
     }
+  }
+
+  static #openRequest(id) {
+    const request = RequestStore.get(id);
+    return request?.status === "open" ? request : null;
   }
 
   /**
@@ -378,31 +488,35 @@ export class TradeService {
    * which goes back to the player as a counteroffer.
    */
   static async approve(id, amount = null) {
-    const request = TradeService.pending.get(id);
+    const request = TradeService.#openRequest(id);
     if (!request || request.counter !== null) return;
     if (!request.haggle || amount === null || amount === request.net) return TradeService.#settle(request, request.net);
     if (!Number.isInteger(amount)) throw new TradeError("offerInvalid");
     if (amount < request.minNet) throw new TradeError("offerTooLow");
-    request.counter = amount;
+    await RequestStore.put({ ...request, counter: amount });
     TradeService.emit("counter", { to: request.userId, shopId: request.shopId, itemName: request.itemName });
     TradeService.emit("requested");
   }
 
-  /** The player takes or leaves a counteroffer. */
+  /** The player takes or leaves a counteroffer, or withdraws a request. */
   static async answer(userId, { id, accept }) {
-    const request = TradeService.pending.get(id);
-    if (!request || request.userId !== userId || request.counter === null) throw new TradeError("gone");
-    if (accept) return TradeService.#settle(request, request.counter);
-    TradeService.pending.delete(id);
-    TradeService.emit("requested");
+    const request = TradeService.#openRequest(id);
+    if (!request || request.userId !== userId || (accept && request.counter === null)) throw new TradeError("gone");
+    if (!accept) {
+      await RequestStore.remove(id);
+      return void TradeService.emit("requested");
+    }
+    // Agreeing to a changed list price does not replace the GM's approval.
+    if (request.requoted && ShopStore.get(request.shopId)?.confirm) {
+      await RequestStore.put({ ...request, net: request.counter, counter: null, requoted: false });
+      return void TradeService.emit("requested");
+    }
+    return TradeService.#settle(request, request.counter);
   }
 
-  static reject(id) {
-    const request = TradeService.pending.get(id);
-    if (!request) return;
-    TradeService.pending.delete(id);
-    TradeService.emit("resolved", { to: request.userId, ok: false, itemName: request.itemName, error: "rejected" });
-    TradeService.emit("requested");
+  static async reject(id) {
+    const request = TradeService.#openRequest(id);
+    if (request) await TradeService.#report(request, { ok: false, error: "rejected" });
   }
 
   static levelChoices(selected, autoLabel) {

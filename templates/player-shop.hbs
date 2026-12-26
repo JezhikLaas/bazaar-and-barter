@@ -1,7 +1,18 @@
 <div class="bazaar-body">
+{{#if offline}}<p class="bazaar-wait"><i class="fa-solid fa-moon"></i> {{localize "BAZAAR.Shop.offline"}}</p>{{/if}}
 {{#if error}}
   {{#if canBack}}<button type="button" class="bazaar-back" data-action="back"><i class="fa-solid fa-arrow-left"></i> {{localize "BAZAAR.Shop.allShops"}}</button>{{/if}}
   <p class="bazaar-empty">{{localize error}}</p>
+{{else if front}}
+  <button type="button" class="bazaar-back" data-action="back"><i class="fa-solid fa-arrow-left"></i> {{localize "BAZAAR.Shop.allShops"}}</button>
+  {{#if shop.images.exterior}}<img class="bazaar-front" src="{{shop.images.exterior}}" alt="">{{/if}}
+  <div class="bazaar-title bazaar-front-title">
+    {{#if shop.images.sign}}<img class="bazaar-sign" src="{{shop.images.sign}}" alt="">{{/if}}
+    <div><h2>{{shop.name}}</h2><small>{{shop.location}}{{#if shop.hoursText}} · {{shop.hoursText}}{{/if}}{{#if shop.hours}} · {{shop.hours}}{{/if}}</small></div>
+  </div>
+  <p>{{shop.description}}</p>
+  {{#if closed}}<p class="bazaar-empty"><i class="fa-solid fa-door-closed"></i> {{localize "BAZAAR.Error.closed"}}</p>{{/if}}
+  {{#unless locked}}<button type="button" data-action="step"><i class="fa-solid fa-door-open"></i> {{localize "BAZAAR.Shop.enter"}}</button>{{/unless}}
 {{else if view}}
   <button type="button" class="bazaar-back" data-action="back"><i class="fa-solid fa-arrow-left"></i> {{localize "BAZAAR.Shop.allShops"}}</button>
   <header class="bazaar-banner" {{#if banner}}data-has-image{{/if}}>
@@ -34,13 +45,16 @@
   </div>
   {{#each view.pending}}
   <div class="bazaar-wait">
-    {{#if counterText}}
+    {{#if answered}}
+    <span><i class="fa-solid fa-envelope"></i> {{localize "BAZAAR.Shop.answered"}}: {{name}}</span>
+    {{else}}{{#if counterText}}
     <span><i class="fa-solid fa-comments-dollar"></i> {{localize "BAZAAR.Shop.counter"}}: {{name}} · <strong>{{counterText}}</strong></span>
     <button type="button" data-action="answer" data-id="{{id}}" data-accept><i class="fa-solid fa-check"></i> {{localize "BAZAAR.Shop.accept"}}</button>
     <button type="button" data-action="answer" data-id="{{id}}"><i class="fa-solid fa-xmark"></i> {{localize "BAZAAR.Shop.decline"}}</button>
     {{else}}
-    <span><i class="fa-solid fa-hourglass-half"></i> {{localize "BAZAAR.Shop.waiting"}}: {{name}}</span>
-    {{/if}}
+    <span><i class="fa-solid fa-hourglass-half"></i> {{#if queued}}{{localize "BAZAAR.Shop.queuedFor"}}{{else}}{{localize "BAZAAR.Shop.waiting"}}{{/if}}: {{name}}</span>
+    <button type="button" data-action="withdraw" data-id="{{id}}" {{#if queued}}data-queued{{/if}}><i class="fa-solid fa-rotate-left"></i> {{localize "BAZAAR.Shop.withdraw"}}</button>
+    {{/if}}{{/if}}
   </div>
   {{/each}}
   <nav class="bazaar-tabs">
@@ -112,7 +126,7 @@
   {{#each shops}}
   <button type="button" class="bazaar-entry" data-action="enter" data-id="{{id}}">
     {{#if sign}}<img src="{{sign}}" alt="">{{else}}<i class="fa-solid fa-store"></i>{{/if}}
-    <span><strong>{{name}}</strong><br><small>{{location}}</small></span>
+    <span><strong>{{name}}</strong><br><small>{{location}}{{#if closed}} <i class="fa-solid fa-door-closed"></i> {{localize "BAZAAR.Shop.closed"}}{{/if}}</small></span>
   </button>
   {{/each}}
   {{else}}

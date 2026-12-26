@@ -11,6 +11,7 @@ export class ModuleSettings {
     hidden(SETTINGS.LOCKED_ITEMS, []);
     hidden(SETTINGS.HIDDEN_REGIONS, []);
     hidden(SETTINGS.TEMPLATES, []);
+    game.settings.register(MODULE_ID, SETTINGS.REQUESTS, { scope: "world", config: false, type: Object, default: {} });
     const bars = (key, initial) => game.settings.register(MODULE_ID, key, {
       scope: "world", config: true, type: String, default: initial,
       name: `BAZAAR.Settings.${key}.name`, hint: `BAZAAR.Settings.${key}.hint`

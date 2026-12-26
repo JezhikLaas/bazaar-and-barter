@@ -96,7 +96,7 @@
       "waiting": "Wartet auf die SL",
       "nothing": "Hier gibt es nichts.",
       "noCharacter": "Du hast keinen Charakter.",
-      "noneOpen": "Gerade ist kein Shop geöffnet.",
+      "noneOpen": "Hier gibt es gerade keinen Shop.",
       "buyConfirm": "{name} für {price} kaufen?",
       "sellConfirm": "{name} für {price} verkaufen?",
       "pending": "Anfrage an die SL gesendet.",
@@ -116,7 +116,14 @@
       "accept": "Annehmen",
       "decline": "Ablehnen",
       "counterArrived": "Gegenangebot für {name}",
-      "nothingSelected": "Noch nichts gewählt"
+      "nothingSelected": "Noch nichts gewählt",
+      "queued": "Die SL ist nicht da. Deine Anfrage ist vorgemerkt.",
+      "queuedFor": "Vorgemerkt für die SL",
+      "offline": "Die SL ist gerade nicht da. Du kannst stöbern und Anfragen stellen; sie werden bearbeitet, sobald die SL wieder verbunden ist.",
+      "withdraw": "Zurückziehen",
+      "answered": "Antwort vorgemerkt",
+      "enter": "Eintreten",
+      "closed": "geschlossen"
     },
     "Ledger": {
       "title": "Kassenbuch",
@@ -152,7 +159,6 @@
       "notYourActor": "Das ist nicht dein Charakter.",
       "priceChanged": "Der Preis hat sich geändert.",
       "alreadyPending": "Die Anfrage läuft schon.",
-      "noGm": "Keine SL online.",
       "noAnswer": "Die SL antwortet nicht.",
       "rejected": "Die SL hat abgelehnt.",
       "failed": "Etwas ist schiefgegangen (siehe Konsole).",

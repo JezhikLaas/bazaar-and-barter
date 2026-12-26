@@ -35,13 +35,41 @@ AI image service. The shop signs (SVG) and the descriptions of the ready-made sh
 - **Wares by drag & drop** from the world or compendiums, with own prices, stock and restock.
 - **Attitude** – how the owner feels about the group or a single character changes the prices, and at
   worst the shop refuses to buy. Works with
-  [Campaign Builder: NPC Trackers](https://github.com/JezhikLaas/fcb-npc-trackers).
+  [NPC Trackers](https://github.com/JezhikLaas/fcb-npc-trackers).
+- **In through the door** – customers first stand outside, see the front and the sign, then enter. Closed shops
+  can be seen from the street only.
 - **Buy, sell, barter, haggle** – with optional GM approval per shop.
 - **Opening hours** by game time, a limited **till**, regular **restock** and wares **under the counter**.
 - **Regions and places** – hide a whole region, or set where each character is; players only reach the
   shops there.
 - **Ledger with undo**, items a character must not sell, templates, export and import.
 - **English and German** interface.
+
+## Campaign Currency and NPC Trackers
+
+Bazaar & Barter is one of a set of modules that work together.
+
+### Daggerheart: Campaign Currency (required)
+
+[Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency) provides the money.
+Bazaar & Barter keeps none of its own:
+
+- A character's purse is the one Campaign Currency manages, and every trade pays from or into it.
+- All prices are whole numbers of the base denomination and are shown in your denominations.
+- The ready-made shops and shop types scale their prices and tills by what one rule *handful* is worth in
+  your currency.
+
+### NPC Trackers (optional)
+
+[NPC Trackers](https://github.com/JezhikLaas/fcb-npc-trackers) (0.7.0 or newer) records how an NPC feels
+about a character. Link a shop owner to such an NPC in the shop editor, and those feelings set the prices:
+
+- The bars named in the module settings count for or against (by default sympathy and antipathy); the
+  balance of the two gives the attitude level.
+- A tracker for the character counts before one without a character, which stands for the whole group.
+- An attitude you set by hand in the shop editor wins over the trackers.
+
+Without NPC Trackers, set the attitude in the shop editor.
 
 ## Getting started (GM)
 
@@ -51,10 +79,20 @@ one of your templates and click **Create** – or click **New shop** and start f
 In the editor, drag items or folders onto **Wares**. An empty price field takes the price from the world
 **price list**; prices are whole numbers in the smallest denomination of your currency.
 
-Players open the same button and see the open shops their character can reach. **Show to players** opens a
+Players open the same button and see the shops their character can reach. **Show to players** opens a
 shop on their screens.
 
-A GM has to be connected while players trade.
+## Requests to the GM
+
+Requests are stored in the world, so a reload loses nothing, and players can send them **while no GM is
+connected**: they can browse the open shops, buy, sell, barter, haggle, answer counteroffers and withdraw
+requests. Money and items only move once a GM is connected.
+
+- Deals in shops without GM approval are then carried out right away; the others wait for your decision.
+- Every deal is checked again at that moment. If the ware is gone, the shop closed or the money is spent,
+  the player is told why.
+- If the price has changed, the player gets the new price as a counteroffer.
+- Players who are not connected get the news when they next join.
 
 ## Rules of trade
 
@@ -113,7 +151,7 @@ Keys: `anvil`, `phial`, `sundries`, `bowyer`, `lantern`, `raven`.
 ## Known limitations
 
 - Daggerheart only, so far.
-- Waiting requests are lost when the GM reloads.
+- Without a GM, shop times and restock stand still.
 - Goods keep their compendium names.
 
 ## Development

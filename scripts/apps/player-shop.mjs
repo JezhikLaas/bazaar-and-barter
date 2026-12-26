@@ -3,10 +3,11 @@ import { Deal } from "../logic/deal.mjs";
 import { Regions } from "../logic/regions.mjs";
 import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
 import { Net } from "../trade/net.mjs";
+import { RequestStore } from "../trade/request-store.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
-/** The shop as customers see it. Gets all its data from the GM client. */
+/** The shop as customers see it. Gets its data from the GM client, or reads the world itself if none is there. */
 export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "bazaar-shop",
@@ -15,11 +16,13 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
     position: { width: 780, height: 820 },
     actions: {
       enter: PlayerShop.#enter,
+      step: PlayerShop.#step,
       back: PlayerShop.#back,
       mode: PlayerShop.#mode,
       trade: PlayerShop.#trade,
       barter: PlayerShop.#barter,
-      answer: PlayerShop.#answer
+      answer: PlayerShop.#answer,
+      withdraw: PlayerShop.#withdraw
     }
   };
 
@@ -28,16 +31,19 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
   shopId = null;
   actorUuid = null;
   tab = "buy";
+  // Whether the customer has walked in; before that only the shop front shows.
+  inside = false;
   #view = null;
   // Chosen quantities for barter, by item id and ware id.
   #basket = { give: new Map(), take: new Map() };
 
-  static open(shopId = null) {
+  static open(shopId = null, { inside = false } = {}) {
     const app = foundry.applications.instances.get("bazaar-shop") ?? new PlayerShop();
     if (shopId && app.shopId !== shopId) {
       app.shopId = shopId;
       app.#clearBasket();
     }
+    if (shopId) app.inside = inside;
     return app.render({ force: true });
   }
 
@@ -49,18 +55,24 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext() {
     const characters = this.#myCharacters();
+    const offline = !game.users.activeGM;
     if (!characters.some(a => a.uuid === this.actorUuid)) this.actorUuid = characters[0]?.uuid ?? null;
     const options = characters.map(a => ({ uuid: a.uuid, name: a.name, selected: a.uuid === this.actorUuid }));
     try {
       if (!this.shopId) {
         const shops = await Net.request("openShops", { actorUuid: this.actorUuid });
-        return { groups: Regions.group(shops), characters: options, choose: options.length > 1 };
+        return { offline, groups: Regions.group(shops), characters: options, choose: options.length > 1 };
       }
       this.#view = await Net.request("view", { shopId: this.shopId, actorUuid: this.actorUuid });
     } catch (error) {
       return { error: `BAZAAR.Error.${error.code ?? "failed"}`, canBack: !!this.shopId };
     }
     const view = this.#view;
+    // A closed door stays shut for players; an open shop without a picture of its front is entered at once.
+    const locked = !view.shop.open && !game.user.isGM;
+    if (locked || (!this.inside && view.shop.images.exterior)) {
+      return { offline, front: true, locked, closed: !view.shop.open, shop: view.shop };
+    }
     const decorate = (rows, buying) => rows.map(row => ({
       ...row,
       buying,
@@ -69,6 +81,7 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
       limited: row.qty !== null
     }));
     return {
+      offline,
       view,
       shop: view.shop,
       banner: view.shop.open ? view.shop.images.interior || view.shop.images.exterior : view.shop.images.exterior,
@@ -142,8 +155,14 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static #enter(event, target) {
     this.shopId = target.dataset.id;
+    this.inside = false;
     this.tab = "buy";
     this.#clearBasket();
+    this.render();
+  }
+
+  static #step() {
+    this.inside = true;
     this.render();
   }
 
@@ -202,6 +221,16 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #answer(event, target) {
     await this.#send("answer", { id: target.dataset.id, accept: "accept" in target.dataset });
+  }
+
+  static async #withdraw(event, target) {
+    const { id } = target.dataset;
+    // What still sits in the own inbox is simply taken out again.
+    if ("queued" in target.dataset) {
+      await RequestStore.clear(game.user.id, id);
+      return void this.render();
+    }
+    await this.#send("answer", { id, accept: false });
   }
 
   async #send(action, data) {

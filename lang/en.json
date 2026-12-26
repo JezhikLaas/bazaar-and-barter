@@ -96,7 +96,7 @@
       "waiting": "Waiting for the GM",
       "nothing": "Nothing here.",
       "noCharacter": "You have no character.",
-      "noneOpen": "No shop is open right now.",
+      "noneOpen": "There is no shop here.",
       "buyConfirm": "Buy {name} for {price}?",
       "sellConfirm": "Sell {name} for {price}?",
       "pending": "Request sent to the GM.",
@@ -116,7 +116,14 @@
       "accept": "Accept",
       "decline": "Decline",
       "counterArrived": "Counteroffer for {name}",
-      "nothingSelected": "Nothing chosen yet"
+      "nothingSelected": "Nothing chosen yet",
+      "queued": "The GM is away. Your request has been noted.",
+      "queuedFor": "Noted for the GM",
+      "offline": "The GM is away. You can browse and send requests; they are handled as soon as the GM connects.",
+      "withdraw": "Withdraw",
+      "answered": "Answer noted",
+      "enter": "Enter",
+      "closed": "closed"
     },
     "Ledger": {
       "title": "Ledger",
@@ -152,7 +159,6 @@
       "notYourActor": "That is not your character.",
       "priceChanged": "The price has changed.",
       "alreadyPending": "Already requested.",
-      "noGm": "No GM is online.",
       "noAnswer": "The GM did not answer.",
       "rejected": "The GM declined.",
       "failed": "Something went wrong (see console).",

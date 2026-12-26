@@ -2,11 +2,14 @@ import { SETTINGS, UPSTREAM } from "../constants.mjs";
 import { Attitude } from "../logic/attitude.mjs";
 import { ModuleSettings } from "../settings.mjs";
 
-/** The only place that reads fcb-npc-trackers. Runs on the GM client. */
+/**
+ * The only place that reads NPC Trackers, and only through its public API (0.7.0 or newer):
+ * `listNpcs()` and `trackersFor()`. Works on every client.
+ */
 export class TrackerBridge {
   static get #api() {
     const module = game.modules.get(UPSTREAM.TRACKERS_ID);
-    return module?.active ? module.api : null;
+    return module?.active && module.api?.trackersFor ? module.api : null;
   }
 
   static get available() {
@@ -15,16 +18,8 @@ export class TrackerBridge {
 
   /** @returns {Promise<{key: string, label: string}[]>} NPCs that have at least one tracker. */
   static async npcs() {
-    const api = TrackerBridge.#api;
-    if (!api) return [];
-    const result = new Map();
-    for (const tracker of api.list()) {
-      const key = api.TrackerMath.npcKey(tracker);
-      if (!key || result.has(key)) continue;
-      const label = tracker.npcName || (await fromUuid(tracker.npcUuid))?.name || key;
-      result.set(key, label);
-    }
-    return [...result].map(([key, label]) => ({ key, label })).sort((a, b) => a.label.localeCompare(b.label));
+    const npcs = await TrackerBridge.#api?.listNpcs() ?? [];
+    return npcs.map(({ key, name }) => ({ key, label: name }));
   }
 
   /** @returns {Promise<{trackerPersonal: string|null, trackerGroup: string|null}>} */
@@ -34,22 +29,12 @@ export class TrackerBridge {
     if (!api || !npcKey) return result;
     const positive = Attitude.labels(ModuleSettings.get(SETTINGS.POSITIVE_BARS));
     const negative = Attitude.labels(ModuleSettings.get(SETTINGS.NEGATIVE_BARS));
-    for (const tracker of api.list()) {
-      if (api.TrackerMath.npcKey(tracker) !== npcKey) continue;
-      const bars = tracker.bars.map(b => ({ label: game.i18n.localize(b.label), value: b.value, steps: b.steps }));
+    for (const { personal, bars } of await api.trackersFor({ npcKey, actorUuid: actor?.uuid })) {
       const level = Attitude.levelFromScore(Attitude.score(bars, positive, negative));
       if (!level) continue;
-      if (!tracker.pcUuid && !tracker.pcName) result.trackerGroup ??= level;
-      else if (await TrackerBridge.#isPc(tracker, actor)) result.trackerPersonal ??= level;
+      if (personal) result.trackerPersonal ??= level;
+      else result.trackerGroup ??= level;
     }
     return result;
-  }
-
-  static async #isPc(tracker, actor) {
-    const same = name => String(name ?? "").trim().toLowerCase() === actor.name.trim().toLowerCase();
-    if (!tracker.pcUuid) return same(tracker.pcName);
-    const entry = await fromUuid(tracker.pcUuid);
-    const actorId = entry?.pages?.contents[0]?.system?.actorId;
-    return actorId ? actorId === actor.uuid : same(entry?.name);
   }
 }

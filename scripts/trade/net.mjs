@@ -15,7 +15,8 @@ export class Net {
     openShops: (userId, data) => TradeService.openShops(userId, data),
     view: (userId, data) => TradeService.view(userId, data),
     trade: (userId, data) => TradeService.request(userId, data),
-    answer: (userId, data) => TradeService.answer(userId, data)
+    answer: (userId, data) => TradeService.answer(userId, data),
+    dismiss: (userId, data) => TradeService.dismiss(userId, data)
   };
 
   static register() {
@@ -28,7 +29,11 @@ export class Net {
 
   static async request(action, data = {}) {
     if (game.user.isActiveGM) return Net.#handlers[action](game.user.id, data);
-    if (!game.users.activeGM) throw new TradeError("noGm");
+    if (!game.users.activeGM) {
+      // Looking around works without a GM; anything that changes the world waits in the inbox.
+      if (action === "openShops" || action === "view") return Net.#handlers[action](game.user.id, data);
+      return TradeService.queue(game.user.id, action, data);
+    }
     const id = foundry.utils.randomID();
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {

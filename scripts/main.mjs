@@ -2,7 +2,7 @@
  * Entry point. Registers hooks only; all logic lives in dedicated classes.
  * @module main
  */
-import { MODULE_ID } from "./constants.mjs";
+import { MODULE_ID, SETTINGS } from "./constants.mjs";
 import { Logger } from "./logger.mjs";
 import { ModuleSettings } from "./settings.mjs";
 import { EntryPoints } from "./entry-points.mjs";
@@ -11,9 +11,33 @@ import { ShopStore } from "./shop/shop-store.mjs";
 import { ShopLibrary } from "./shop/library.mjs";
 import { ShopClock } from "./shop/shop-clock.mjs";
 import { Net } from "./trade/net.mjs";
+import { RequestStore } from "./trade/request-store.mjs";
+import { TradeService } from "./trade/trade-service.mjs";
 import { ShopManager } from "./apps/shop-manager.mjs";
 import { PlayerShop } from "./apps/player-shop.mjs";
 import { ShopEditor } from "./apps/shop-editor.mjs";
+
+/** GM: work through the players' inboxes. */
+async function processInboxes(users = game.users) {
+  if (!game.user.isActiveGM) return;
+  for (const user of users) {
+    await TradeService.processInbox(user.id).catch(error => Logger.error("Inbox failed.", error));
+  }
+}
+
+/** Player: show what happened to requests while away. */
+async function showNews() {
+  if (game.user.isGM) return;
+  const read = new Set(RequestStore.inbox(game.user.id).filter(e => e.type === "dismiss").map(e => e.requestId));
+  for (const record of Object.values(RequestStore.book).filter(r => r.userId === game.user.id)) {
+    if (record.status === "result" && !read.has(record.id)) {
+      Hooks.callAll(`${MODULE_ID}.resolved`, record);
+      await Net.request("dismiss", { id: record.id }).catch(error => Logger.warn("Dismiss failed.", error));
+    } else if (record.status === "open" && record.counter !== null) {
+      ui.notifications.info(game.i18n.format("BAZAAR.Shop.counterArrived", { name: record.itemName }));
+    }
+  }
+}
 
 /** Re-render our windows of the given classes, if open. */
 function refresh(...classes) {
@@ -54,7 +78,7 @@ Hooks.once("ready", () => {
   });
   Hooks.on(`${MODULE_ID}.counter`, ({ shopId, itemName }) => {
     ui.notifications.info(game.i18n.format("BAZAAR.Shop.counterArrived", { name: itemName }));
-    PlayerShop.open(shopId);
+    PlayerShop.open(shopId, { inside: true });
   });
   Hooks.on(`${MODULE_ID}.resolved`, ({ ok, itemName, error }) => {
     const reason = ok ? "" : game.i18n.localize(`BAZAAR.Error.${error}`);
@@ -75,5 +99,25 @@ Hooks.once("ready", () => {
   Hooks.on("updateWorldTime", (worldTime, dt) => {
     if (game.user.isActiveGM) ShopClock.tick(worldTime, dt);
   });
+  // Requests outlive reloads: pick up the inboxes now, whenever one changes, and when this GM takes over.
+  Hooks.on("updateUser", (user, changes) => {
+    if (!changes.flags?.[MODULE_ID]) return;
+    if (user.isSelf) refresh(PlayerShop);
+    processInboxes([user]);
+  });
+  Hooks.on("userConnected", () => {
+    processInboxes();
+    refresh(PlayerShop);
+  });
+  // The first write of a world setting creates it.
+  for (const hook of ["createSetting", "updateSetting"]) {
+    Hooks.on(hook, setting => {
+      if (setting.key === `${MODULE_ID}.${SETTINGS.REQUESTS}`) refresh(PlayerShop, ShopManager);
+    });
+  }
+  processInboxes().then(() => {
+    if (game.user.isActiveGM && RequestStore.open().length) ShopManager.open();
+  });
+  showNews();
   Logger.info("Ready.");
 });

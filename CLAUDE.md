@@ -37,3 +37,6 @@ Note: never name a template action `tab`, `close`, `toggleControls` or `copyUuid
 ## Version 0.4
 - `shop/library.mjs`: creating shops (`preset:`, `type:`, `own:`), templates (setting `templates`), export/import.
 - `logic/transfer.mjs`: export format `bazaar-and-barter` version 1; import validates and adds, never overwrites shops or prices.
+- `trade/request-store.mjs`: the *book* (world setting `requests`, written by the GM only) and each user's
+  *inbox* (User flag, written by the player, never trusted). Without a GM `Net` reads locally and queues;
+  `TradeService.processInbox` re-checks everything. The ledger's `requestId` keeps execution to once.

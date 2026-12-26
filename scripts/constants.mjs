@@ -12,6 +12,7 @@ export const SETTINGS = Object.freeze({
   LOCKED_ITEMS: "lockedItems",
   HIDDEN_REGIONS: "hiddenRegions",
   TEMPLATES: "templates",
+  REQUESTS: "requests",
   POSITIVE_BARS: "positiveBars",
   NEGATIVE_BARS: "negativeBars"
 });

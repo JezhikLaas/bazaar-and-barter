@@ -6,6 +6,7 @@ import { ShopStore } from "../shop/shop-store.mjs";
 import { ShopLibrary } from "../shop/library.mjs";
 import { TradeService } from "../trade/trade-service.mjs";
 import { Net } from "../trade/net.mjs";
+import { RequestStore } from "../trade/request-store.mjs";
 import { ShopEditor } from "./shop-editor.mjs";
 import { PlayerShop } from "./player-shop.mjs";
 import { Ledger } from "./ledger.mjs";
@@ -74,7 +75,7 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
       sources: ShopLibrary.choices(),
       hasTemplates: ShopLibrary.templates.length > 0,
       party: regions.length ? party : [],
-      pending: [...TradeService.pending.values()].map(r => ({
+      pending: RequestStore.open().map(r => ({
         ...r,
         kindLabel: `BAZAAR.Ledger.${r.kind}`,
         text: TradeService.amountText(r.net),
@@ -189,7 +190,7 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #approve(event, target) {
     const id = target.dataset.id;
-    const request = TradeService.pending.get(id);
+    const request = RequestStore.get(id);
     const input = this.element.querySelector(`input[data-counter="${id}"]`);
     const value = input?.value === "" ? NaN : input?.valueAsNumber;
     const amount = input && request ? (request.net < 0 ? -value : value) : null;

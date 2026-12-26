@@ -60,3 +60,7 @@
 .bazaar .bazaar-price { font-weight: bold; }
 .bazaar .bazaar-entry { display: flex; align-items: center; justify-content: flex-start; gap: 0.75rem; height: auto; padding: 0.5rem; text-align: left; }
 .bazaar .bazaar-entry img { width: 64px; height: 64px; border: none; }
+
+/* Shop front, seen before entering. */
+.bazaar .bazaar-front { width: 100%; height: auto; flex: none; border: none; border-radius: 6px; }
+.bazaar .bazaar-front-title { position: static; display: flex; align-items: center; gap: 12px; }

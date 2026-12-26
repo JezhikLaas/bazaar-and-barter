@@ -1,7 +1,12 @@
 # Changelog
 
-## 0.4.0 (unreleased)
-- 0.4: shop types, own templates, JSON export and import. README in English.
+## 0.5.0 - 2026-12-26
+- 0.5: requests to the GM are stored in the world and can be sent while no GM is connected.
+- 0.5: NPC Trackers is read through its API only (needs NPC Trackers 0.7.0).
+- 0.5: players first see a shop from outside and then enter; closed shops are listed, but stay shut.
+- 0.5: shop types, own templates, JSON export and import. README in English.
+
+## 0.4.0
 - Notice: the artwork is AI-generated; the pictures may only be shared non-commercially.
 - 0.3: barter with the shop, haggling with the GM (offer and counteroffer).
 - 0.2: opening hours by game time, till, restock, wares under the counter, undo in the ledger.
