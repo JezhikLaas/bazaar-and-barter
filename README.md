@@ -4,7 +4,7 @@ A Foundry VTT module for **shops with a face**: the GM builds them, the players 
 illustrated wares and buy, sell, barter or haggle. Every shop has its own look, its people, its opening
 hours and its opinion of each customer.
 
-> **Status:** pre-release (0.4). Requires Foundry VTT v14, the
+> **Status:** pre-release (0.5). Requires Foundry VTT v14, the
 > [Daggerheart system by Foundryborne](https://github.com/Foundryborne/daggerheart) 2.11 or newer and
 > [Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency).
 
