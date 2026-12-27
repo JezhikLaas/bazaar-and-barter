@@ -105,6 +105,14 @@ test("templates use no action name that ApplicationV2 reserves", () => {
   }
 });
 
+test("price list search ignores case, accents and word order", () => {
+  const hit = query => PriceList.matches("Kleiner Heiltrank Verbrauchsgegenstand", query);
+  assert.deepEqual(["", "  ", "heil", "TRANK klein", "verbrauch heil ", "schwert", "heil schwert"].map(hit),
+    [true, true, true, true, true, false, false]);
+  assert.equal(PriceList.matches("Rüstung", "rustung"), true);
+  assert.equal(PriceList.matches("Rustung", "rüst"), true);
+});
+
 test("regions group shops and hide only named regions", () => {
   const shops = ["Solamnia", "", "Northern Ergoth", "Solamnia"].map(region => ShopModel.normalize({ region }));
   const groups = Regions.group(shops, ["Northern Ergoth"]);

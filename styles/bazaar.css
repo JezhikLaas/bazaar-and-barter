@@ -75,11 +75,14 @@
 .bazaar .bazaar-pair .form-group { display: flex; flex-direction: column; align-items: stretch; gap: 0.2rem; margin: 0; }
 .bazaar .bazaar-pair .form-group > * { flex: 0 0 auto; }
 .bazaar .bazaar-pair input { width: 100%; }
-/* Shop editor: pages above and footer below stay in place, only the settings scroll. */
-.bazaar-editor .window-content { display: flex; flex-direction: column; gap: 0; }
+/* Shop editor and price list: what is above and below stays in place, only the middle scrolls. */
+.bazaar .bazaar-search { flex: 0 0 auto; display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border-bottom: 1px solid var(--domla-line); }
+.bazaar .bazaar-search input { flex: 1; min-width: 0; }
+.bazaar .bazaar-search small { flex: 0 0 auto; }
+:is(.bazaar-editor, .bazaar-prices) .window-content { display: flex; flex-direction: column; gap: 0; }
 .bazaar-editor .bazaar-pages { flex: 0 0 auto; flex-wrap: wrap; padding: 0.75rem 0.75rem 0.5rem; }
 .bazaar-editor .bazaar-pages button { flex: 1 1 auto; width: auto; }
-.bazaar-editor .bazaar-body { flex: 1 1 0; min-height: 0; height: auto; }
+:is(.bazaar-editor, .bazaar-prices) .bazaar-body { flex: 1 1 0; min-height: 0; height: auto; }
 .bazaar-editor .bazaar-body > fieldset[data-drop] { flex: 1 0 auto; }
 .bazaar-editor .bazaar-editor-footer { flex: 0 0 auto; padding: 0.5rem 0.75rem; border-top: 1px solid var(--domla-line); }
 .bazaar .bazaar-tabs button.active { font-weight: bold; box-shadow: inset 0 -3px 0 currentColor; }

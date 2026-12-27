@@ -137,6 +137,9 @@
       "barter": "Barter"
     },
     "Prices": {
+      "search": "Search by name or type …",
+      "noMatch": "No entry matches the search.",
+      "count": "{shown} of {total}",
       "title": "Price list",
       "hint": "World base prices in the smallest denomination. Drag items here to add them.",
       "empty": "The price list is empty."

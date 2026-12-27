@@ -27,6 +27,13 @@ export class PriceList {
     return [...rest, { uuid: item.uuid ?? null, name: item.name, type: item.type, price }];
   }
 
+  /** Whether every word of the search occurs in the text, in any order; case and accents do not matter. */
+  static matches(text, query) {
+    const plain = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const target = plain(text);
+    return plain(query).split(/\s+/).every(word => target.includes(word));
+  }
+
   /** Base price of a shop's ware: the shop's own price wins over the world list. */
   static stockBase(list, entry) {
     return Pricing.isPrice(entry.price) ? entry.price : PriceList.price(list, entry);

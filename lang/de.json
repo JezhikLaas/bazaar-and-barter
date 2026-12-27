@@ -137,6 +137,9 @@
       "barter": "Tausch"
     },
     "Prices": {
+      "search": "Name oder Art suchen …",
+      "noMatch": "Kein Eintrag passt zur Suche.",
+      "count": "{shown} von {total}",
       "title": "Preisliste",
       "hint": "Grundpreise der Welt in der kleinsten Münzeinheit. Gegenstände hierher ziehen, um sie aufzunehmen.",
       "empty": "Die Preisliste ist leer."

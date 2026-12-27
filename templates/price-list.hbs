@@ -1,7 +1,7 @@
 <div class="bazaar-body" data-drop>
   <p class="hint">{{localize "BAZAAR.Prices.hint"}}</p>
   {{#each rows}}
-  <div class="bazaar-line">
+  <div class="bazaar-line" data-row="{{name}} {{localize typeLabel}}">
     <span>{{name}}<br><small>{{localize typeLabel}} · {{priceText}}</small></span>
     <input type="number" min="1" step="1" name="price.{{index}}" value="{{price}}">
     <button type="button" data-action="remove" data-index="{{index}}"><i class="fa-solid fa-trash"></i></button>
@@ -9,4 +9,5 @@
   {{else}}
   <p class="bazaar-empty">{{localize "BAZAAR.Prices.empty"}}</p>
   {{/each}}
+  <p class="bazaar-empty" data-no-match hidden>{{localize "BAZAAR.Prices.noMatch"}}</p>
 </div>
