@@ -1,21 +1,30 @@
 # Changelog
 
-## Unreleased
+## 0.10.0 - 2026-12-27
 - Instant shop: one click per trade on the Shops page gives an open shop with a random name, sign, owner and
   wares. Also `api.createQuick(kind, region)`.
+
+## 0.9.0 - 2026-12-27
 - Owner and staff can be taken from the World & Campaign Builder (name and portrait). A linked owner's NPC Trackers
   apply automatically. Own name or picture wins; exports keep what was shown.
 - Shares hidden regions and character places with Hearth & Host (`api.places`).
 
-## 0.6.0
+## 0.7.2 - 2026-12-27
+- Fixed: the attitude list in the shop editor, the "Items not for sale" dialog and the GM's player view also showed characters no player owns.
+
+## 0.7.1 - 2026-12-27
+- The price list has a search field that filters while typing.
+
+## 0.7.0 - 2026-12-27
+- Fixed: the font and the shared style sheet were missing from the package.
+
+## 0.6.0 - 2026-12-27
 - New look for all windows, in light and dark: warm browns, Cinzel headings, the shop name on its picture.
 - The shop manager has three pages: shops, characters and tools. Waiting requests show on every page.
 - The tools page groups its buttons by topic and explains each one; ready-made shops and shop types have separate lists.
 - The shop manager opens larger.
 - The shop editor is split into pages: shop, opening hours, staff, till, stock and attitude.
 - The shop manager shows each region as a tab; shops without a region are under "Everywhere".
-- The price list has a search field that filters while typing.
-- Fixed: the attitude list in the shop editor, the "Items not for sale" dialog and the GM's player view also showed characters no player owns.
 
 ## 0.5.0 - 2026-12-26
 - 0.5: requests to the GM are stored in the world and can be sent while no GM is connected.
