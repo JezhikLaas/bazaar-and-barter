@@ -1,6 +1,7 @@
 import { TEMPLATE_ROOT } from "../constants.mjs";
 import { Regions } from "../logic/regions.mjs";
 import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { TavernBridge } from "../integration/tavern-bridge.mjs";
 import { ModuleSettings } from "../settings.mjs";
 import { ShopStore } from "../shop/shop-store.mjs";
 import { ShopLibrary } from "../shop/library.mjs";
@@ -67,7 +68,8 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext() {
     const shops = ShopStore.list().map(({ id, shop }) => ({ id, ...shop }));
-    const regions = Regions.names(shops);
+    // Characters can also be placed where only Hearth & Host has a house.
+    const regions = [...new Set([...Regions.names(shops), ...TavernBridge.regionNames()])].sort((a, b) => a.localeCompare(b));
     const hidden = ModuleSettings.hiddenRegions;
     const groups = Regions.group(shops, hidden);
     const active = Regions.active(groups, this.activeRegion);

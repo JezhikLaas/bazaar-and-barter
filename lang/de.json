@@ -43,6 +43,12 @@
     },
     "Editor": {
       "page": { "identity": "Shop", "hours": "Öffnungszeiten", "staff": "Personal", "till": "Kasse", "stock": "Sortiment", "attitude": "Haltung" },
+      "source": "Person",
+      "ownData": "Eigene Angaben",
+      "removeStaff": "Entfernen",
+      "refHint": "Name und Porträt kommen aus dem World & Campaign Builder. Eigene Angaben hier haben Vorrang.",
+      "refMissing": "Der Eintrag ist gerade nicht lesbar. Gezeigt wird die gespeicherte Kopie.",
+      "ownerTracker": "Der Inhaber kommt aus dem World & Campaign Builder; sein Tracker gilt automatisch.",
       "identity": "Shop",
       "name": "Name",
       "location": "Ort",

@@ -6,6 +6,8 @@ import { Restock } from "../logic/restock.mjs";
 import { ShopClock } from "../shop/shop-clock.mjs";
 import { Regions } from "../logic/regions.mjs";
 import { PriceList } from "../logic/price-list.mjs";
+import { Person } from "../logic/person.mjs";
+import { CampaignBuilderBridge } from "../integration/campaign-builder-bridge.mjs";
 import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { ShopStore } from "../shop/shop-store.mjs";
@@ -44,7 +46,11 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static PARTS = {
     nav: { template: `${TEMPLATE_ROOT}/shop-editor-nav.hbs` },
-    body: { template: `${TEMPLATE_ROOT}/shop-editor.hbs`, scrollable: [""] },
+    body: {
+      template: `${TEMPLATE_ROOT}/shop-editor.hbs`,
+      templates: [`${TEMPLATE_ROOT}/person.hbs`],
+      scrollable: [""]
+    },
     footer: { template: `${TEMPLATE_ROOT}/shop-editor-footer.hbs` }
   };
 
@@ -78,9 +84,30 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     const shop = ShopStore.get(this.shopId);
     const list = ModuleSettings.priceList;
     const npcs = await TrackerBridge.npcs();
+    const hasBuilder = CampaignBuilderBridge.available;
+    const builderNpcs = await CampaignBuilderBridge.npcs();
+    const person = async (data, prefix) => {
+      const live = await CampaignBuilderBridge.read(data.ref);
+      const choices = builderNpcs.map(n => ({ ...n, selected: n.uuid === data.ref }));
+      // A link that cannot be listed right now stays selected, so saving does not drop it.
+      if (data.ref && !choices.some(c => c.selected)) {
+        choices.unshift({ uuid: data.ref, label: data.refName || data.ref, selected: true });
+      }
+      const fallback = Person.shown({ ...data, name: "", img: "" }, live);
+      return {
+        ...data, prefix, choices,
+        linkable: hasBuilder || !!data.ref,
+        missing: !!data.ref && !live,
+        namePlaceholder: fallback.name,
+        preview: data.img || fallback.img
+      };
+    };
     const auto = game.i18n.localize("BAZAAR.Editor.automatic");
     return {
       shop,
+      owner: await person(shop.owner, "owner"),
+      staff: await Promise.all(shop.staff.map((p, i) => person(p, `staff.${i}`))),
+      ownerLinked: !!shop.owner.ref,
       pages: PAGES.map(p => ({ ...p, label: `BAZAAR.Editor.page.${p.key}`, active: p.key === this.page })),
       hide: Object.fromEntries(PAGES.map(p => [p.key, p.key !== this.page])),
       listId: `${this.id}-regions`,
@@ -149,8 +176,15 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #save(event, form, formData) {
+    // Read the linked entries before queueing the write: the change function must stay synchronous.
+    const draft = ShopModel.applyForm(ShopStore.get(this.shopId), formData.object);
+    const refs = [draft.owner, ...draft.staff].map(p => p.ref).filter(Boolean);
+    const live = new Map(await Promise.all(refs.map(async ref => [ref, await CampaignBuilderBridge.read(ref)])));
     await ShopStore.update(this.shopId, before => {
       const shop = ShopModel.applyForm(before, formData.object);
+      const relink = (old, next) => Person.relink(old, next, live.get(next.ref) ?? null);
+      relink(before.owner, shop.owner);
+      for (const person of shop.staff) relink(before.staff.find(p => p.id === person.id), person);
       // New opening hours apply at once; later the clock only acts at opening and closing time.
       if (Hours.isAuto(shop.hours) && JSON.stringify(shop.hours) !== JSON.stringify(before.hours)) {
         shop.open = ShopClock.isOpenNow(shop.hours);
@@ -189,7 +223,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #addStaff() {
     await ShopStore.update(this.shopId, shop => {
-      shop.staff.push({ id: foundry.utils.randomID(), name: "", description: "", img: "" });
+      shop.staff.push({ id: foundry.utils.randomID(), name: "", description: "", img: "", ref: "", refName: "", refImg: "" });
       return shop;
     });
     this.render();

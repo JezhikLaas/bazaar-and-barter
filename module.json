@@ -10,7 +10,7 @@
   "relationships": {
     "systems": [{ "id": "daggerheart", "type": "system", "compatibility": { "minimum": "2.11.0" } }],
     "requires": [{ "id": "daggerheart-currency", "type": "module", "manifest": "https://github.com/JezhikLaas/daggerheart-currency/releases/latest/download/module.json" }],
-    "recommends": [{ "id": "fcb-npc-trackers", "type": "module", "reason": "Drives the shop owner's attitude.", "compatibility": { "minimum": "0.7.0" }, "manifest": "https://github.com/JezhikLaas/fcb-npc-trackers/releases/latest/download/module.json" }]
+    "recommends": [{ "id": "campaign-builder", "type": "module", "reason": "Names and portraits of owners and staff." }, { "id": "fcb-npc-trackers", "type": "module", "reason": "Drives the shop owner's attitude.", "compatibility": { "minimum": "0.7.0" }, "manifest": "https://github.com/JezhikLaas/fcb-npc-trackers/releases/latest/download/module.json" }]
   },
   "esmodules": ["scripts/main.mjs"],
   "styles": ["styles/domla.css", "styles/bazaar.css"],

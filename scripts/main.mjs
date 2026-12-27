@@ -10,6 +10,7 @@ import { DaggerheartAdapter } from "./integration/daggerheart-adapter.mjs";
 import { ShopStore } from "./shop/shop-store.mjs";
 import { ShopLibrary } from "./shop/library.mjs";
 import { ShopClock } from "./shop/shop-clock.mjs";
+import { Regions } from "./logic/regions.mjs";
 import { Net } from "./trade/net.mjs";
 import { RequestStore } from "./trade/request-store.mjs";
 import { TradeService } from "./trade/trade-service.mjs";
@@ -58,7 +59,21 @@ Hooks.once("init", () => {
     openManager: () => ShopManager.open(),
     createShop: source => ShopLibrary.create(source),
     createPreset: key => ShopLibrary.create(`preset:${key}`),
-    listShops: () => ShopStore.list()
+    listShops: () => ShopStore.list(),
+    // Hidden regions and character places, shared with Hearth & Host.
+    places: {
+      hiddenRegions: () => [...ModuleSettings.hiddenRegions],
+      setRegionHidden: async (region, hide) => {
+        await ModuleSettings.setRegionHidden(region, hide);
+        TradeService.emit("shopChanged");
+      },
+      placeOf: actor => TradeService.place(actor),
+      setPlace: async (actor, region) => {
+        await TradeService.setPlace(actor, region);
+        TradeService.emit("shopChanged");
+      },
+      regionNames: () => Regions.names(ShopStore.list().map(s => s.shop))
+    }
   };
 });
 

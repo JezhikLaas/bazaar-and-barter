@@ -59,6 +59,12 @@ Bazaar & Barter keeps none of its own:
 - The ready-made shops and shop types scale their prices and tills by what one rule *handful* is worth in
   your currency.
 
+### World & Campaign Builder (optional)
+
+With the *World & Campaign Builder* active, owner and staff can be picked from its characters in the shop
+editor. Name and portrait come from there; a name or picture entered in the shop wins. The description is
+always the shop's own, so nothing secret reaches players. A linked owner's NPC Trackers apply automatically.
+
 ### NPC Trackers (optional)
 
 [NPC Trackers](https://github.com/JezhikLaas/fcb-npc-trackers) (0.7.0 or newer) records how an NPC feels

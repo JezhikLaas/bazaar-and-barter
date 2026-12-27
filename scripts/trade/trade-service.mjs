@@ -7,6 +7,8 @@ import { TradeRules } from "../logic/trade-rules.mjs";
 import { Deal } from "../logic/deal.mjs";
 import { Hours } from "../logic/hours.mjs";
 import { Regions } from "../logic/regions.mjs";
+import { Person } from "../logic/person.mjs";
+import { CampaignBuilderBridge } from "../integration/campaign-builder-bridge.mjs";
 import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { ShopStore } from "../shop/shop-store.mjs";
@@ -66,13 +68,20 @@ export class TradeService {
   }
 
   static async level(shop, actor) {
+    // An owner taken from the Campaign Builder needs no second link to the trackers.
+    const npcKey = shop.owner.ref || shop.npcKey;
     // A player client without GM may not be able to read the trackers.
-    const tracker = await TrackerBridge.levels(shop.npcKey, actor).catch(() => ({}));
+    const tracker = await TrackerBridge.levels(npcKey, actor).catch(() => ({}));
     return Attitude.resolve({
       manualPersonal: shop.attitude.personal[actor.id],
       manualGroup: shop.attitude.group,
       ...tracker
     });
+  }
+
+  /** Name, description and picture as customers see them; never the link itself. */
+  static async #person(person) {
+    return Person.shown(person, await CampaignBuilderBridge.read(person.ref));
   }
 
   /** The filtered view of a shop for one character. */
@@ -91,13 +100,15 @@ export class TradeService {
       open: shop.open,
       images: shop.images,
       hours: Hours.isAuto(shop.hours) ? `${shop.hours.from} – ${shop.hours.to}` : "",
-      owner: shop.owner,
-      staff: shop.staff
+      owner: null,
+      staff: []
     };
     // A closed shop shows its front only.
     if (!shop.open && !isGM) {
-      return { shop: { ...base, images: { ...shop.images, interior: "" }, owner: null, staff: [] }, stock: [], sell: [] };
+      return { shop: { ...base, images: { ...shop.images, interior: "" } }, stock: [], sell: [] };
     }
+    base.owner = await TradeService.#person(shop.owner);
+    base.staff = await Promise.all(shop.staff.map(p => TradeService.#person(p)));
     if (!actor) return { shop: base, stock: [], sell: [] };
     const level = await TradeService.level(shop, actor);
     const list = ModuleSettings.priceList;

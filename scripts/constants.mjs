@@ -34,7 +34,14 @@ export const LEDGER_LIMIT = 500;
 export const UPSTREAM = Object.freeze({
   SYSTEM_ID: "daggerheart",
   CURRENCY_ID: "daggerheart-currency",
-  TRACKERS_ID: "fcb-npc-trackers"
+  TRACKERS_ID: "fcb-npc-trackers",
+  HEARTH_ID: "hearth-and-host",
+  CAMPAIGN_BUILDER_ID: "campaign-builder",
+  /** Label prefix of the world compendium the Campaign Builder creates for every setting. */
+  CB_PACK_PREFIX: "FCB - ",
+  CB_TYPE_FLAG: "campaignBuilderType",
+  CB_ENTRY_TYPE: "campaign-builder.entry2",
+  CB_CHARACTER_TOPIC: 1
 });
 
 export const TEMPLATE_ROOT = `modules/${MODULE_ID}/templates`;

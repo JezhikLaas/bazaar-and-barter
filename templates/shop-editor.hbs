@@ -27,19 +27,15 @@
 
   <fieldset data-panel="staff" {{#if hide.staff}}hidden{{/if}}>
     <legend>{{localize "BAZAAR.Editor.owner"}}</legend>
-    <div class="form-group"><label>{{localize "BAZAAR.Editor.name"}}</label><input type="text" name="owner.name" value="{{shop.owner.name}}"></div>
-    <div class="form-group"><label>{{localize "BAZAAR.Editor.description"}}</label><textarea name="owner.description" rows="2">{{shop.owner.description}}</textarea></div>
-    <div class="form-group"><label>{{localize "BAZAAR.Editor.image"}}</label><file-picker name="owner.img" type="image" value="{{shop.owner.img}}"></file-picker></div>
+    {{#with owner}}{{> "modules/bazaar-and-barter/templates/person.hbs"}}{{/with}}
   </fieldset>
 
   <fieldset data-panel="staff" {{#if hide.staff}}hidden{{/if}}>
     <legend>{{localize "BAZAAR.Editor.staff"}}</legend>
-    {{#each shop.staff}}
+    {{#each staff}}
     <div class="bazaar-person">
-      <div class="form-group"><label>{{localize "BAZAAR.Editor.name"}}</label><input type="text" name="staff.{{@index}}.name" value="{{name}}">
-        <button type="button" data-action="removeStaff" data-id="{{id}}"><i class="fa-solid fa-trash"></i></button></div>
-      <div class="form-group"><label>{{localize "BAZAAR.Editor.description"}}</label><textarea name="staff.{{@index}}.description" rows="2">{{description}}</textarea></div>
-      <div class="form-group"><label>{{localize "BAZAAR.Editor.image"}}</label><file-picker name="staff.{{@index}}.img" type="image" value="{{img}}"></file-picker></div>
+      {{> "modules/bazaar-and-barter/templates/person.hbs"}}
+      <button type="button" data-action="removeStaff" data-id="{{id}}"><i class="fa-solid fa-trash"></i> {{localize "BAZAAR.Editor.removeStaff"}}</button>
     </div>
     {{/each}}
     <button type="button" data-action="addStaff"><i class="fa-solid fa-plus"></i> {{localize "BAZAAR.Editor.addStaff"}}</button>
@@ -76,9 +72,12 @@
   <fieldset data-panel="attitude" {{#if hide.attitude}}hidden{{/if}}>
     <legend>{{localize "BAZAAR.Editor.attitude"}}</legend>
     {{#if hasTrackers}}
+    {{#if ownerLinked}}<p class="hint">{{localize "BAZAAR.Editor.ownerTracker"}}</p>
+    {{else}}
     <div class="form-group"><label>{{localize "BAZAAR.Editor.npc"}}</label>
       <select name="npcKey"><option value="">—</option>{{#each npcs}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
     <p class="hint">{{localize "BAZAAR.Editor.npcHint"}}</p>
+    {{/if}}
     {{/if}}
     <div class="form-group"><label>{{localize "BAZAAR.Editor.group"}}</label>
       <select name="attitude.group">{{#each groupChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>

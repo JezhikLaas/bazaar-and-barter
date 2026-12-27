@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Owner and staff can be taken from the World & Campaign Builder (name and portrait). A linked owner's NPC Trackers
+  apply automatically. Own name or picture wins; exports keep what was shown.
+- Shares hidden regions and character places with Hearth & Host (`api.places`).
+
 ## 0.6.0
 - New look for all windows, in light and dark: warm browns, Cinzel headings, the shop name on its picture.
 - The shop manager has three pages: shops, characters and tools. Waiting requests show on every page.

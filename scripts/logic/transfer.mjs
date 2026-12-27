@@ -1,17 +1,25 @@
 import { ShopModel } from "./shop-model.mjs";
 import { PriceList } from "./price-list.mjs";
+import { Person } from "./person.mjs";
 
 export const FORMAT = "bazaar-and-barter";
 export const FORMAT_VERSION = 1;
 
 /** Pure conversion of shops into templates and export files. */
 export class Transfer {
-  /** A shop without what only makes sense in this world: character attitudes, NPC link, restock clock. */
+  /** Campaign Builder links mean nothing elsewhere: keep what they showed as own data. */
+  static #unlinked(person) {
+    return { ...person, ...Person.shown(person), ref: "", refName: "", refImg: "" };
+  }
+
+  /** A shop without what only makes sense in this world: character attitudes, NPC links, restock clock. */
   static portable(shop) {
     const copy = structuredClone(shop);
     copy.attitude = { group: copy.attitude.group, personal: {} };
     copy.npcKey = copy.npcKey.startsWith("name:") ? copy.npcKey : "";
     copy.lastRestock = null;
+    copy.owner = Transfer.#unlinked(copy.owner);
+    copy.staff = copy.staff.map(p => Transfer.#unlinked(p));
     return copy;
   }
 

@@ -204,3 +204,25 @@ test("transfer: export drops world data, import adds only missing prices", async
   assert.equal(Transfer.parse("{}"), null);
   assert.equal(Transfer.parse("nope"), null);
 });
+
+test("exports keep what a Campaign Builder link showed, without the link", async () => {
+  const { Transfer } = await import("../scripts/logic/transfer.mjs");
+  const { ShopModel } = await import("../scripts/logic/shop-model.mjs");
+  const shop = ShopModel.normalize({
+    owner: { ref: "u1", refName: "Berta", refImg: "b.webp" },
+    staff: [{ id: "s", ref: "u2", refName: "Tom", name: "Tommy" }]
+  });
+  const out = Transfer.portable(shop);
+  assert.deepEqual([out.owner.ref, out.owner.name, out.owner.img], ["", "Berta", "b.webp"]);
+  assert.deepEqual([out.staff[0].ref, out.staff[0].name, out.staff[0].id], ["", "Tommy", "s"]);
+  assert.equal(shop.owner.ref, "u1");
+});
+
+test("a new Campaign Builder link shows the entry, removing it keeps the data", async () => {
+  const { Person } = await import("../scripts/logic/person.mjs");
+  const before = { name: "Old", description: "d", img: "o.webp", ref: "", refName: "", refImg: "" };
+  const linked = Person.relink(before, { ...before, ref: "u1" }, { name: "Berta", img: "b.webp" });
+  assert.deepEqual([linked.name, linked.refName], ["", "Berta"]);
+  const unlinked = Person.relink(linked, { ...linked, ref: "" }, null);
+  assert.deepEqual([unlinked.name, unlinked.img], ["Berta", "b.webp"]);
+});

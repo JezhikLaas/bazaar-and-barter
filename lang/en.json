@@ -43,6 +43,12 @@
     },
     "Editor": {
       "page": { "identity": "Shop", "hours": "Opening hours", "staff": "Staff", "till": "Till", "stock": "Stock", "attitude": "Attitude" },
+      "source": "Person",
+      "ownData": "Own data",
+      "removeStaff": "Remove",
+      "refHint": "Name and portrait come from the World & Campaign Builder. What you enter here wins.",
+      "refMissing": "The entry cannot be read right now. The stored copy is shown.",
+      "ownerTracker": "The owner comes from the World & Campaign Builder; that tracker applies automatically.",
       "identity": "Shop",
       "name": "Name",
       "location": "Location",

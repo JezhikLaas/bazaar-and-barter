@@ -13,6 +13,12 @@ code and comments in English, discussion in German).
 - System knowledge only in `integration/daggerheart-adapter.mjs`, tracker knowledge only in `integration/tracker-bridge.mjs`.
 - World settings: `priceList`, `ledger`, `lockedItems`, `hiddenRegions` (where a character is: actor flag `region`), `positiveBars`, `negativeBars`.
 
+- `api.places` (hidden regions, character places) is used by Hearth & Host; keep it stable. Its region names come in
+  through `integration/tavern-bridge.mjs`.
+
+- Staff: `ref` = Campaign Builder entry UUID (only `integration/campaign-builder-bridge.mjs` knows the CB); own
+  `name`/`img` win, `refName`/`refImg` are the fallback copy. Same rules as Hearth & Host.
+
 ## Status
 0.1.0 passes unit tests and was tested by the maintainer in a real v14 world (2026-12-26): smithy, buying with
 player and GM, selling, not-for-sale items, drag and drop. Not explicitly confirmed yet: attitude from NPC Trackers.

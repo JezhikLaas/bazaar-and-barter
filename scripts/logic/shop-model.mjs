@@ -8,7 +8,11 @@ export class ShopModel {
   static normalize(raw = {}) {
     const text = v => (typeof v === "string" ? v : "");
     const level = v => (LEVELS.includes(v) ? v : "");
-    const person = p => ({ name: text(p?.name), description: text(p?.description), img: text(p?.img) });
+    // `ref` points to a Campaign Builder entry; refName/refImg are the last known copy of it.
+    const person = p => ({
+      name: text(p?.name), description: text(p?.description), img: text(p?.img),
+      ref: text(p?.ref), refName: text(p?.refName), refImg: text(p?.refImg)
+    });
     const count = v => (Number.isInteger(v) && v >= 0 ? v : null);
     return {
       name: text(raw.name) || "Shop",
