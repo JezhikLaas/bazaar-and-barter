@@ -60,7 +60,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       hasTrackers: TrackerBridge.available,
       npcs: npcs.map(n => ({ ...n, selected: n.key === shop.npcKey })),
       groupChoices: TradeService.levelChoices(shop.attitude.group, auto),
-      characters: system.characters().map(actor => ({
+      characters: system.playerCharacters().map(actor => ({
         id: actor.id, name: actor.name, choices: TradeService.levelChoices(shop.attitude.personal[actor.id], auto)
       })),
       levels: LEVELS.map(key => ({ key, label: `BAZAAR.Level.${key}`, ...shop.levels[key] })),

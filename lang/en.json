@@ -21,11 +21,11 @@
       }
     },
     "Manager": {
+      "page": { "shops": "Shops", "characters": "Characters", "tools": "Tools" },
       "title": "Manage shops",
       "requests": "Pending requests",
       "approve": "Approve",
       "reject": "Reject",
-      "create": "New shop",
       "newShop": "New shop",
       "show": "Show to all players",
       "shown": "The shop was shown to the players.",
@@ -33,8 +33,7 @@
       "edit": "Edit",
       "delete": "Delete shop",
       "deleteConfirm": "Delete “{name}” for good?",
-      "empty": "No shops yet. Create one or generate the smithy.",
-      "preset": "Create",
+      "empty": "No shops yet. Create one on the “Tools” page.",
       "listPrice": "List price",
       "offer": "Offer",
       "counterSent": "Counteroffer is with the player",
@@ -141,7 +140,7 @@
       "empty": "The price list is empty."
     },
     "Locks": {
-      "title": "Not for sale",
+      "title": "Items not for sale",
       "hint": "Marked items cannot be sold in any shop.",
       "empty": "No tradable items."
     },
@@ -175,11 +174,12 @@
       "offerTooLow": "The shop would never agree to that."
     },
     "Region": {
-      "none": "No region",
+      "everywhere": "Everywhere",
       "hidden": "hidden",
       "toggle": "Show or hide this region"
     },
     "Place": {
+      "empty": "Set the region each character is in here. This needs a shop with a region and a character owned by a player.",
       "title": "Where are the characters?",
       "anywhere": "All shown regions",
       "gather": "Move everyone here",
@@ -228,6 +228,28 @@
         "ownerDescription": "Mistress Isaveth Morn, beautiful and well aware of it. Speaks softly, holds your gaze a moment too long and smiles as if she knew what you are really after. Do not underestimate her."
       }
     },
+    "Tools": {
+      "newShop": "Create a new shop",
+      "fromPreset": "Create from preset",
+      "presetHint": "A complete shop with name, people, pictures and wares. Ready to play.",
+      "typeHint": "Wares, till and opening hours to suit the trade. You add name, people and pictures.",
+      "ownHint": "Your saved template with wares and trade rules. You add name, people and pictures.",
+      "scratch": "New shop from scratch",
+      "empty": "Empty shop",
+      "emptyHint": "Starts without wares or people. You set up everything yourself.",
+      "trade": "Prices and trade",
+      "prices": "Price list",
+      "pricesHint": "Base prices for all shops. A price set in a shop takes precedence.",
+      "locks": "Items not for sale",
+      "locksHint": "Keeps characters from selling certain items, such as quest items.",
+      "ledger": "Ledger",
+      "ledgerHint": "Shows completed trades. You can undo a trade here.",
+      "transfer": "Back up and transfer",
+      "export": "Export everything",
+      "exportHint": "Saves all shops, your templates and the prices they need to one file, without image files.",
+      "import": "Import from file",
+      "importHint": "Adds shops, templates and missing prices. Existing shops and prices stay; templates with the same name are replaced."
+    },
     "Library": {
       "presets": "Ready-made shops",
       "types": "Shop types",
@@ -237,7 +259,6 @@
       "chooseOwn": "Choose one of your templates in the list first.",
       "import": "Import",
       "export": "Export shop",
-      "exportAll": "Export all",
       "badFile": "This is not a Bazaar & Barter export file.",
       "imported": "Imported: {shops} shops, {templates} templates",
       "saveTemplate": "Save as template",

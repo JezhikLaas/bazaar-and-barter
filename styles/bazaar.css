@@ -4,16 +4,26 @@
 .bazaar fieldset { display: flex; flex-direction: column; gap: 0.4rem; }
 .bazaar .form-group:has(textarea) { display: flex; flex-direction: column; align-items: stretch; gap: 0.2rem; }
 .bazaar .form-group textarea { flex: 0 0 auto; width: 100%; min-height: 6rem; resize: vertical; }
-.bazaar .bazaar-toolbar { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-.bazaar .bazaar-toolbar button { flex: 1 1 auto; }
+.bazaar [hidden] { display: none !important; }
+.bazaar .bazaar-tool { display: flex; align-items: center; gap: 0.75rem; }
+.bazaar .bazaar-tool button { flex: 0 0 15rem; height: auto; min-height: 2rem; white-space: normal; }
+.bazaar .bazaar-tool .hint { flex: 1; min-width: 0; margin: 0; }
+.bazaar .bazaar-source { display: flex; flex-direction: column; gap: 0.25rem; }
+.bazaar .bazaar-source + .bazaar-source { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--color-border-light-2, #7775); }
+.bazaar .bazaar-source label { font-weight: bold; }
+.bazaar .bazaar-source > div { display: flex; align-items: center; gap: 0.5rem; }
+.bazaar .bazaar-source select { flex: 1; min-width: 0; }
+.bazaar .bazaar-source button { flex: 0 0 15rem; }
+.bazaar .bazaar-source button.bazaar-icon { flex: 0 0 auto; width: auto; }
+.bazaar .bazaar-source .hint { margin: 0; }
 .bazaar .bazaar-line { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid var(--color-border-light-2, #7775); }
 .bazaar .bazaar-line > span { flex: 1; min-width: 0; }
 .bazaar .bazaar-line button { flex: 0 0 auto; width: auto; }
 .bazaar .bazaar-line img { width: 40px; height: 40px; object-fit: cover; border: none; flex: 0 0 auto; }
 .bazaar .bazaar-line input[type="number"] { width: 5rem; }
 .bazaar .bazaar-region { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
-.bazaar .bazaar-region h3 { flex: 1; margin: 0; }
-.bazaar .bazaar-region button { flex: 0 0 auto; width: auto; }
+.bazaar .bazaar-region .bazaar-tabs { flex: 1; min-width: 0; flex-wrap: wrap; }
+.bazaar .bazaar-region > button { flex: 0 0 auto; width: auto; }
 .bazaar .bazaar-shoprow.bazaar-hidden { opacity: 0.5; }
 .bazaar .bazaar-place { display: flex; align-items: center; gap: 0.5rem; margin: 0.15rem 0; }
 .bazaar .bazaar-place span { flex: 1; }
@@ -25,7 +35,6 @@
 .bazaar .bazaar-ware > span { flex: 1 1 calc(100% - 7rem); }
 .bazaar .bazaar-ware > button { order: 1; }
 .bazaar .bazaar-ware > label { order: 2; }
-.bazaar .bazaar-toolbar select { flex: 1 1 12rem; }
 .bazaar .bazaar-barter { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
 .bazaar .bazaar-barter input { width: 4rem; flex: 0 0 auto; }
 .bazaar .bazaar-sum { position: sticky; bottom: 0; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--background, #222); border-top: 1px solid var(--color-border-light-2, #7775); }
@@ -50,6 +59,9 @@
 .bazaar .bazaar-status { display: flex; align-items: center; gap: 1rem; }
 .bazaar .bazaar-status select { flex: 1; }
 .bazaar .bazaar-tabs { display: flex; gap: 0.25rem; }
+.bazaar .bazaar-region .bazaar-tabs button { flex: 0 1 auto; width: auto; }
+.bazaar .bazaar-pages { border-bottom: 1px solid var(--color-border-light-2, #7775); padding-bottom: 0.5rem; }
+.bazaar .bazaar-pages button { flex: 1; }
 .bazaar .bazaar-tabs button.active { font-weight: bold; box-shadow: inset 0 -3px 0 currentColor; }
 .bazaar .bazaar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.6rem; }
 .bazaar .bazaar-card { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem; border: 1px solid var(--color-border-light-2, #7775); border-radius: 6px; text-align: center; }

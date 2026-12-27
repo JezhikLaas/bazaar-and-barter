@@ -20,18 +20,21 @@ export class ShopLibrary {
     return game.settings.set("bazaar-and-barter", SETTINGS.TEMPLATES, templates);
   }
 
-  /** Option groups for the "create from" list; values are `preset:`, `type:` or `own:` keys. */
-  static choices() {
-    const t = key => game.i18n.localize(key);
-    const builtIn = prefix => Object.keys(PRESETS).map(key => ({
-      value: `${prefix}:${key}`,
-      label: t(prefix === "preset" ? `BAZAAR.Preset.${key}.name` : `BAZAAR.Type.${key}`)
-    }));
+  static #builtIn(prefix, labelKey) {
+    return Object.keys(PRESETS).map(key => ({ value: `${prefix}:${key}`, label: game.i18n.localize(labelKey(key)) }));
+  }
+
+  /** Complete shops with name, people and pictures; values are `preset:` keys. */
+  static readyMade() {
+    return ShopLibrary.#builtIn("preset", key => `BAZAAR.Preset.${key}.name`);
+  }
+
+  /** Option groups of shops without an identity; values are `type:` or `own:` keys. */
+  static types() {
     const own = ShopLibrary.templates.map(x => ({ value: `own:${x.id}`, label: x.name }));
     return [
-      { label: t("BAZAAR.Library.presets"), options: builtIn("preset") },
-      { label: t("BAZAAR.Library.types"), options: builtIn("type") },
-      ...(own.length ? [{ label: t("BAZAAR.Library.own"), options: own }] : [])
+      { label: game.i18n.localize("BAZAAR.Library.types"), options: ShopLibrary.#builtIn("type", key => `BAZAAR.Type.${key}`) },
+      ...(own.length ? [{ label: game.i18n.localize("BAZAAR.Library.own"), options: own }] : [])
     ];
   }
 

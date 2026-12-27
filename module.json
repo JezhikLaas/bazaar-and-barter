@@ -2,7 +2,7 @@
   "id": "bazaar-and-barter",
   "title": "Bazaar & Barter",
   "description": "Shops with a face: the GM builds them, players browse, buy, sell, barter and haggle. The owner's attitude changes the prices. Includes AI-generated artwork (non-commercial).",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "compatibility": { "minimum": "14", "verified": "14.371", "maximum": "14" },
   "authors": [{ "name": "Jözhik" }],
   "license": "LICENSE",

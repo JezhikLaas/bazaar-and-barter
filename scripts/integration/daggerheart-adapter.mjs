@@ -26,6 +26,11 @@ export class DaggerheartAdapter {
     return game.actors.filter(a => a.type === "character");
   }
 
+  /** Characters at least one player owns, sorted by name. */
+  static playerCharacters() {
+    return DaggerheartAdapter.characters().filter(a => a.hasPlayerOwner).sort((a, b) => a.name.localeCompare(b.name));
+  }
+
   static wealth(actor) {
     return actor.system.gold.coins;
   }

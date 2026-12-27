@@ -110,6 +110,10 @@ test("regions group shops and hide only named regions", () => {
   const groups = Regions.group(shops, ["Northern Ergoth"]);
   assert.deepEqual(groups.map(g => [g.region, g.shops.length, g.hidden]),
     [["Northern Ergoth", 1, true], ["Solamnia", 2, false], ["", 1, false]]);
+  assert.equal(Regions.active(groups, "Solamnia"), groups[1]);
+  assert.equal(Regions.active(groups, ""), groups[2]);
+  assert.equal(Regions.active(groups, "Gone"), groups[0]);
+  assert.equal(Regions.active([], ""), null);
   assert.equal(Regions.isHidden(shops[1], [""]), false);
   const reach = place => shops.map(s => Regions.reachable(s, ["Northern Ergoth"], place));
   assert.deepEqual(reach(""), [true, true, false, true]);

@@ -21,11 +21,11 @@
       }
     },
     "Manager": {
+      "page": { "shops": "Shops", "characters": "Charaktere", "tools": "Verwaltung" },
       "title": "Shops verwalten",
       "requests": "Offene Anfragen",
       "approve": "Annehmen",
       "reject": "Ablehnen",
-      "create": "Neuer Shop",
       "newShop": "Neuer Shop",
       "show": "Allen Spielern zeigen",
       "shown": "Shop wurde den Spielern gezeigt.",
@@ -33,8 +33,7 @@
       "edit": "Bearbeiten",
       "delete": "Shop löschen",
       "deleteConfirm": "„{name}“ endgültig löschen?",
-      "empty": "Noch keine Shops. Lege einen an oder erzeuge die Schmiede.",
-      "preset": "Anlegen",
+      "empty": "Noch keine Shops. Auf der Seite „Verwaltung“ legst du einen an.",
       "listPrice": "Listenpreis",
       "offer": "Angebot",
       "counterSent": "Gegenangebot liegt beim Spieler",
@@ -141,7 +140,7 @@
       "empty": "Die Preisliste ist leer."
     },
     "Locks": {
-      "title": "Unverkäuflich",
+      "title": "Unverkäufliche Gegenstände",
       "hint": "Markierte Gegenstände kann der Charakter in keinem Shop verkaufen.",
       "empty": "Keine handelbaren Gegenstände."
     },
@@ -175,11 +174,12 @@
       "offerTooLow": "Darauf lässt sich der Laden nie ein."
     },
     "Region": {
-      "none": "Ohne Region",
+      "everywhere": "Überall",
       "hidden": "ausgeblendet",
       "toggle": "Region ein- oder ausblenden"
     },
     "Place": {
+      "empty": "Hier legst du fest, in welcher Region ein Charakter ist. Dafür braucht es einen Shop mit Region und einen Charakter, der einem Spieler gehört.",
       "title": "Wo sind die Charaktere?",
       "anywhere": "Alle eingeblendeten Regionen",
       "gather": "Alle hierhin",
@@ -228,6 +228,28 @@
         "ownerDescription": "Meisterin Isaveth Morn, schön und sich dessen bewusst. Spricht leise, hält den Blick einen Moment zu lange und lächelt, als wüsste sie, was du wirklich suchst. Unterschätzen sollte man sie nicht."
       }
     },
+    "Tools": {
+      "newShop": "Neuen Shop anlegen",
+      "fromPreset": "Fertigen Shop anlegen",
+      "presetHint": "Ein fertiger Shop mit Name, Personen, Bildern und Waren. Sofort spielbereit.",
+      "typeHint": "Waren, Kasse und Öffnungszeiten passend zum Gewerbe. Name, Personen und Bilder ergänzt du selbst.",
+      "ownHint": "Deine gespeicherte Vorlage mit Waren und Handelsregeln. Name, Personen und Bilder ergänzt du selbst.",
+      "scratch": "Neuen Shop selbst einrichten",
+      "empty": "Leerer Shop",
+      "emptyHint": "Beginnt ohne Waren und Personen. Du richtest alles selbst ein.",
+      "trade": "Preise und Handel",
+      "prices": "Preisliste",
+      "pricesHint": "Grundpreise für alle Shops. Ein eigener Preis im Shop hat Vorrang.",
+      "locks": "Unverkäufliche Gegenstände",
+      "locksHint": "Schützt Gegenstände der Charaktere, etwa Questgegenstände, vor dem Verkauf.",
+      "ledger": "Kassenbuch",
+      "ledgerHint": "Zeigt die abgeschlossenen Geschäfte. Einen Handel kannst du hier zurücknehmen.",
+      "transfer": "Sichern und übertragen",
+      "export": "Alles exportieren",
+      "exportHint": "Speichert alle Shops, eigenen Vorlagen und nötigen Preise in einer Datei, ohne Bilddateien.",
+      "import": "Aus Datei importieren",
+      "importHint": "Fügt Shops, Vorlagen und fehlende Preise hinzu. Vorhandene Shops und Preise bleiben, gleichnamige Vorlagen werden ersetzt."
+    },
     "Library": {
       "presets": "Fertige Shops",
       "types": "Shop-Typen",
@@ -237,7 +259,6 @@
       "chooseOwn": "Wähle zuerst eine eigene Vorlage in der Liste.",
       "import": "Importieren",
       "export": "Shop exportieren",
-      "exportAll": "Alle exportieren",
       "badFile": "Das ist keine Exportdatei von Bazaar & Barter.",
       "imported": "Importiert: {shops} Shops, {templates} Vorlagen",
       "saveTemplate": "Als Vorlage speichern",

@@ -15,13 +15,20 @@ import { ItemLocks } from "./item-locks.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
+/** Pages of the dialog; waiting requests stay above them on every page. */
+const PAGES = [
+  { key: "shops", icon: "fa-store" },
+  { key: "characters", icon: "fa-people-group" },
+  { key: "tools", icon: "fa-toolbox" }
+];
+
 /** GM overview: all shops and the waiting trade requests. */
 export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "bazaar-manager",
     classes: ["bazaar"],
     window: { title: "BAZAAR.Manager.title", icon: "fa-solid fa-store", resizable: true },
-    position: { width: 560, height: 560 },
+    position: { width: 780, height: 760 },
     actions: {
       create: ShopManager.#create,
       preset: ShopManager.#preset,
@@ -31,6 +38,8 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
       importFile: ShopManager.#import,
       edit: ShopManager.#edit,
       region: ShopManager.#region,
+      showPage: ShopManager.#showPage,
+      showRegion: ShopManager.#showRegion,
       gather: ShopManager.#gather,
       toggle: ShopManager.#toggle,
       show: ShopManager.#show,
@@ -46,19 +55,24 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static PARTS = { body: { template: `${TEMPLATE_ROOT}/shop-manager.hbs`, scrollable: [""] } };
 
+  /** Key of the open page, see PAGES. */
+  page = "shops";
+
+  /** Region of the open tab; "" is the tab for shops without a region. */
+  activeRegion = null;
+
   static open() {
     return (foundry.applications.instances.get("bazaar-manager") ?? new ShopManager()).render({ force: true });
-  }
-
-  static #party() {
-    return system.characters().filter(a => a.hasPlayerOwner).sort((a, b) => a.name.localeCompare(b.name));
   }
 
   async _prepareContext() {
     const shops = ShopStore.list().map(({ id, shop }) => ({ id, ...shop }));
     const regions = Regions.names(shops);
     const hidden = ModuleSettings.hiddenRegions;
-    const party = ShopManager.#party().map(actor => {
+    const groups = Regions.group(shops, hidden);
+    const active = Regions.active(groups, this.activeRegion);
+    this.activeRegion = active?.region ?? null;
+    const party = system.playerCharacters().map(actor => {
       const place = TradeService.place(actor);
       // Keep a place that no shop uses any more, so the GM can see and change it.
       const names = place && !regions.includes(place) ? [...regions, place] : regions;
@@ -70,10 +84,15 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
       };
     });
     return {
-      groups: Regions.group(shops, hidden),
+      pages: PAGES.map(p => ({ ...p, label: `BAZAAR.Manager.page.${p.key}`, active: p.key === this.page })),
+      onShops: this.page === "shops",
+      onCharacters: this.page === "characters",
+      onTools: this.page === "tools",
+      tabs: groups.map(g => ({ region: g.region, hidden: g.hidden, active: g === active })),
+      active,
       regions,
-      sources: ShopLibrary.choices(),
-      hasTemplates: ShopLibrary.templates.length > 0,
+      readyMade: ShopLibrary.readyMade(),
+      types: ShopLibrary.types(),
       party: regions.length ? party : [],
       pending: RequestStore.open().map(r => ({
         ...r,
@@ -94,6 +113,15 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const select of this.element.querySelectorAll("select[data-place]")) {
       select.addEventListener("change", event => this.#move(event.currentTarget));
     }
+    const source = this.element.querySelector("select[data-type]");
+    source?.addEventListener("change", () => this.#showSource(source));
+    if (source) this.#showSource(source);
+  }
+
+  /** Show only the hint and the delete button that fit the choice in the second list. */
+  #showSource(select) {
+    const source = select.value.split(":")[0] || "empty";
+    for (const el of this.element.querySelectorAll("[data-source]")) el.hidden = el.dataset.source !== source;
   }
 
   async #move(select) {
@@ -106,26 +134,51 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Put the whole party into the region chosen next to the button. */
   static async #gather() {
     const region = this.element.querySelector("select[data-gather]").value;
-    for (const actor of ShopManager.#party()) await TradeService.setPlace(actor, region);
+    for (const actor of system.playerCharacters()) await TradeService.setPlace(actor, region);
     TradeService.emit("shopChanged");
     this.render();
   }
 
-  static async #create() {
-    const id = await ShopStore.create({ name: game.i18n.localize("BAZAAR.Manager.newShop") });
-    this.render();
+  /** New shop from the second list: a shop type, an own template, or an empty shop. */
+  static async #create(event, target) {
+    target.disabled = true;
+    const value = this.element.querySelector("select[data-type]").value;
+    this.#opened(value
+      ? await ShopLibrary.create(value)
+      : await ShopStore.create({ name: game.i18n.localize("BAZAAR.Manager.newShop") }));
+  }
+
+  /** Complete shop from the first list. */
+  static async #preset(event, target) {
+    target.disabled = true;
+    this.#opened(await ShopLibrary.create(this.element.querySelector("select[data-preset]").value));
+  }
+
+  #opened(id) {
+    if (!id) return void this.render();
+    this.#reveal(id);
     ShopEditor.open(id);
   }
 
-  static async #preset(event, target) {
-    target.disabled = true;
-    const id = await ShopLibrary.create(this.element.querySelector("select[data-preset]").value);
+  /** Open the page and tab that list this shop. */
+  #reveal(id) {
+    this.page = "shops";
+    this.activeRegion = ShopStore.get(id).region;
     this.render();
-    if (id) ShopEditor.open(id);
+  }
+
+  static #showPage(event, target) {
+    this.page = target.dataset.page;
+    this.render();
+  }
+
+  static #showRegion(event, target) {
+    this.activeRegion = target.dataset.region;
+    this.render();
   }
 
   static async #removeTemplate() {
-    const [source, id] = this.element.querySelector("select[data-preset]").value.split(":");
+    const [source, id] = this.element.querySelector("select[data-type]").value.split(":");
     const template = source === "own" && ShopLibrary.templates.find(t => t.id === id);
     if (!template) return void ui.notifications.info("BAZAAR.Library.chooseOwn", { localize: true });
     const ok = await DialogV2.confirm({

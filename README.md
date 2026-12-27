@@ -4,7 +4,7 @@ A Foundry VTT module for **shops with a face**: the GM builds them, the players 
 illustrated wares and buy, sell, barter or haggle. Every shop has its own look, its people, its opening
 hours and its opinion of each customer.
 
-> **Status:** pre-release (0.5). Requires Foundry VTT v14, the
+> **Status:** pre-release (0.6). Requires Foundry VTT v14, the
 > [Daggerheart system by Foundryborne](https://github.com/Foundryborne/daggerheart) 2.11 or newer and
 > [Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency).
 
@@ -73,8 +73,9 @@ Without NPC Trackers, set the attitude in the shop editor.
 
 ## Getting started (GM)
 
-Open the **shop button in the token controls**. In *Manage shops*, pick a ready-made shop, a shop type or
-one of your templates and click **Create** – or click **New shop** and start from scratch.
+Open the **shop button in the token controls**. In *Manage shops*, open the **Tools** page.
+Pick a ready-made shop and click **Create from preset** – or choose an empty shop, a shop type or one of your
+templates in the second list and click **New shop from scratch**.
 
 In the editor, drag items or folders onto **Wares**. An empty price field takes the price from the world
 **price list**; prices are whole numbers in the smallest denomination of your currency.
@@ -109,7 +110,7 @@ trackers decide, else neutral. A shop always pays less than it asks, so money ca
 trading back and forth.
 
 - A shop buys only the item types it trades in, never equipped items, and never items marked
-  **not for sale** (*Manage shops*).
+  **not for sale** (*Manage shops*, **Tools** page).
 - **Barter:** the customer picks what to give and what to take; the difference is paid in coins, either way.
 - **Haggle:** the player names an offer. It always goes to the GM, who accepts, rejects or changes the
   number, which makes it a counteroffer.
@@ -124,15 +125,16 @@ trading back and forth.
 
 ## Regions and places
 
-Give shops a **region**. The eye next to a region hides all its shops from players. If the party is split,
-set each character's place under **Where are the characters?** – that character then reaches only the
+Give shops a **region**. Each region is a tab on the **Shops** page; shops without one are under **Everywhere**.
+The eye next to the tabs hides all shops of the open region from players. If the party is split,
+set each character's place on the **Characters** page – that character then reaches only the
 shops of that region and shops without one.
 
 ## Templates, export and import
 
 - **Save as template** (editor) keeps trade rules, hours, till and wares, without name, people or pictures.
 - **Export** one shop, or all shops and templates, as a JSON file with the prices they need. **Import** adds
-  them and never overwrites an existing shop or price. Pictures are referenced by path and are not part of
+  them and never overwrites an existing shop or price; a template with the same name is replaced. Pictures are referenced by path and are not part of
   the file.
 
 ## API

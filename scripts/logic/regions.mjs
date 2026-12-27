@@ -28,4 +28,9 @@ export class Regions {
       shops: shops.filter(s => s.region === region)
     }));
   }
+
+  /** The group to show: the wanted region, or the first one if it has no shops (any more). */
+  static active(groups, region) {
+    return groups.find(g => g.region === region) ?? groups[0] ?? null;
+  }
 }

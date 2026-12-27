@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+- The shop manager has three pages: shops, characters and tools. Waiting requests show on every page.
+- The tools page groups its buttons by topic and explains each one; ready-made shops and shop types have separate lists.
+- The shop manager opens larger.
+- The shop manager shows each region as a tab; shops without a region are under "Everywhere".
+- Fixed: the attitude list in the shop editor and the "Items not for sale" dialog also showed characters no player owns.
+
 ## 0.5.0 - 2026-12-26
 - 0.5: requests to the GM are stored in the world and can be sent while no GM is connected.
 - 0.5: NPC Trackers is read through its API only (needs NPC Trackers 0.7.0).

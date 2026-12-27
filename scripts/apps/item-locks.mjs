@@ -18,7 +18,7 @@ export class ItemLocks extends HandlebarsApplicationMixin(ApplicationV2) {
   actorId = null;
 
   async _prepareContext() {
-    const actors = system.characters();
+    const actors = system.playerCharacters();
     const actor = actors.find(a => a.id === this.actorId) ?? actors[0];
     this.actorId = actor?.id ?? null;
     return {

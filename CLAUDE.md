@@ -40,3 +40,8 @@ Note: never name a template action `tab`, `close`, `toggleControls` or `copyUuid
 - `trade/request-store.mjs`: the *book* (world setting `requests`, written by the GM only) and each user's
   *inbox* (User flag, written by the player, never trusted). Without a GM `Net` reads locally and queues;
   `TradeService.processInbox` re-checks everything. The ledger's `requestId` keeps execution to once.
+
+## Version 0.6
+- Shop manager: pages shops, characters, tools (`page`); waiting requests stay above all of them.
+- Shops page: one tab per region (`Regions.group` / `Regions.active`), shops without a region under "Everywhere".
+- Lists of player characters use `system.playerCharacters()` (at least one player owner), not `characters()`.
