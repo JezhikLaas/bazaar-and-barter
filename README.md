@@ -8,6 +8,12 @@ hours and its opinion of each customer.
 > [Daggerheart system by Foundryborne](https://github.com/Foundryborne/daggerheart) 2.11 or newer and
 > [Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency).
 
+## Instant shop
+When the group walks into a shop nobody prepared: on the **Shops** page, one click on a trade makes an open shop
+in the region shown, ready to be shown to the players. It has unlimited stock, no till and no opening hours.
+From a macro: `game.modules.get("bazaar-and-barter").api.createQuick("phial")`
+(`anvil`, `phial`, `sundries`, `bowyer`, `lantern`, `raven`).
+
 ## Installation
 
 In Foundry's setup screen: **Add-on Modules → Install Module**, paste the manifest URL

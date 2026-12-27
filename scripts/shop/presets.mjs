@@ -149,11 +149,11 @@ export const PRESETS = Object.freeze({
 
 /** Creates ready-made shops. */
 export class Presets {
-  /** The wares of a preset; missing price list entries are filled in. */
-  static async #stock(preset) {
+  /** Stock entries for preset wares; missing price list entries are filled in. */
+  static async stock(wares) {
     const stock = [];
     let list = ModuleSettings.priceList;
-    for (const [pack, id, , , handfuls, qty, minLevel = ""] of preset.wares) {
+    for (const [pack, id, , , handfuls, qty, minLevel = ""] of wares) {
       const uuid = `Compendium.${UPSTREAM.SYSTEM_ID}.${pack}.Item.${id}`;
       const item = await fromUuid(uuid);
       if (!item) continue;
@@ -172,7 +172,7 @@ export class Presets {
   /** The preset as a shop type: rules and wares without identity, people and pictures. */
   static async template(key) {
     const preset = PRESETS[key];
-    const stock = await Presets.#stock(preset);
+    const stock = await Presets.stock(preset.wares);
     const cash = preset.cash * DaggerheartAdapter.handful;
     return {
       types: Object.fromEntries(preset.types.map(type => [type, true])),
@@ -188,7 +188,7 @@ export class Presets {
     const preset = PRESETS[key];
     const t = field => game.i18n.localize(`BAZAAR.Preset.${key}.${field}`);
     const art = `modules/${MODULE_ID}/assets/shops/${preset.dir}`;
-    const stock = await Presets.#stock(preset);
+    const stock = await Presets.stock(preset.wares);
     const hours = { auto: true, from: preset.hours[0], to: preset.hours[1] };
     const cash = preset.cash * DaggerheartAdapter.handful;
     return ShopStore.create({

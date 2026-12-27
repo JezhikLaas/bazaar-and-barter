@@ -54,3 +54,7 @@ Note: never name a template action `tab`, `close`, `toggleControls` or `copyUuid
   variables, never own theme colours. Dialogs get `classes: ["domla"]` too.
 - Shop editor: all pages stay in the DOM, `#showPage` only toggles `hidden`; nav and footer render once.
 - Lists of player characters use `system.playerCharacters()` (at least one player owner), not `characters()`.
+
+## Instant shop (soft requirement: the GM must be able to improvise quickly)
+`logic/quick.mjs` rolls, `shop/quick-shop.mjs` creates from the wares of `PRESETS`. Signs without lettering are
+`assets/signs/<kind>.svg`. Keep it at one click, no dialog.

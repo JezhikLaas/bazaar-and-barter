@@ -10,6 +10,7 @@ import { DaggerheartAdapter } from "./integration/daggerheart-adapter.mjs";
 import { ShopStore } from "./shop/shop-store.mjs";
 import { ShopLibrary } from "./shop/library.mjs";
 import { ShopClock } from "./shop/shop-clock.mjs";
+import { QuickShop } from "./shop/quick-shop.mjs";
 import { Regions } from "./logic/regions.mjs";
 import { Net } from "./trade/net.mjs";
 import { RequestStore } from "./trade/request-store.mjs";
@@ -60,6 +61,7 @@ Hooks.once("init", () => {
     openManager: () => ShopManager.open(),
     createShop: source => ShopLibrary.create(source),
     createPreset: key => ShopLibrary.create(`preset:${key}`),
+    createQuick: (kind, region) => QuickShop.create(kind, region),
     listShops: () => ShopStore.list(),
     // Hidden regions and character places, shared with Hearth & Host.
     places: {

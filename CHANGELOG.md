@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Instant shop: one click per trade on the Shops page gives an open shop with a random name, sign, owner and
+  wares. Also `api.createQuick(kind, region)`.
 - Owner and staff can be taken from the World & Campaign Builder (name and portrait). A linked owner's NPC Trackers
   apply automatically. Own name or picture wins; exports keep what was shown.
 - Shares hidden regions and character places with Hearth & Host (`api.places`).

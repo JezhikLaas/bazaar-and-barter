@@ -5,6 +5,7 @@ import { TavernBridge } from "../integration/tavern-bridge.mjs";
 import { ModuleSettings } from "../settings.mjs";
 import { ShopStore } from "../shop/shop-store.mjs";
 import { ShopLibrary } from "../shop/library.mjs";
+import { QuickShop } from "../shop/quick-shop.mjs";
 import { TradeService } from "../trade/trade-service.mjs";
 import { Net } from "../trade/net.mjs";
 import { RequestStore } from "../trade/request-store.mjs";
@@ -34,6 +35,7 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
     actions: {
       create: ShopManager.#create,
       preset: ShopManager.#preset,
+      quick: ShopManager.#quick,
       removeTemplate: ShopManager.#removeTemplate,
       exportShop: (event, target) => ShopLibrary.export(target.dataset.id),
       exportAll: () => ShopLibrary.export(),
@@ -62,6 +64,9 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** Region of the open tab; "" is the tab for shops without a region. */
   activeRegion = null;
+
+  /** Id of the shop just made up, to mark it in the list. */
+  #fresh = null;
 
   static open() {
     return (foundry.applications.instances.get("bazaar-manager") ?? new ShopManager()).render({ force: true });
@@ -92,7 +97,8 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
       onCharacters: this.page === "characters",
       onTools: this.page === "tools",
       tabs: groups.map(g => ({ region: g.region, hidden: g.hidden, active: g === active })),
-      active,
+      active: active && { ...active, shops: active.shops.map(s => ({ ...s, fresh: s.id === this.#fresh })) },
+      quick: QuickShop.choices(),
       regions,
       readyMade: ShopLibrary.readyMade(),
       types: ShopLibrary.types(),
@@ -155,6 +161,16 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #preset(event, target) {
     target.disabled = true;
     this.#opened(await ShopLibrary.create(this.element.querySelector("select[data-preset]").value));
+  }
+
+  /** One click: the shop appears in the region that is open, ready to be shown. */
+  static async #quick(event, target) {
+    target.disabled = true;
+    this.#fresh = await QuickShop.create(target.dataset.kind, this.activeRegion ?? "");
+    const { name } = ShopStore.get(this.#fresh);
+    ui.notifications.info(game.i18n.format("BAZAAR.Quick.created", { name }));
+    await this.render();
+    this.element.querySelector(".bazaar-fresh")?.scrollIntoView({ block: "nearest" });
   }
 
   #opened(id) {

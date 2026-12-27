@@ -1,3 +1,4 @@
+import { Quick, NAMES } from "../scripts/logic/quick.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -225,4 +226,16 @@ test("a new Campaign Builder link shows the entry, removing it keeps the data", 
   assert.deepEqual([linked.name, linked.refName], ["", "Berta"]);
   const unlinked = Person.relink(linked, { ...linked, ref: "" }, null);
   assert.deepEqual([unlinked.name, unlinked.img], ["Berta", "b.webp"]);
+});
+
+test("an instant shop picks different wares and a name not yet taken", () => {
+  const wares = Array.from({ length: 20 }, (_, i) => ["p", `id${i}`, "loot", `w${i}`, 1, 1, i > 15 ? "friendly" : undefined]);
+  for (const random of [() => 0, () => 0.999999, Math.random]) {
+    const roll = Quick.compose(wares, random);
+    assert.equal(roll.wares.length, 10);
+    assert.equal(new Set(roll.wares.map(w => w[1])).size, 10);
+    assert.equal(roll.wares.filter(w => w[6]).length, 2);
+    assert.ok(roll.name >= 1 && roll.name <= NAMES);
+  }
+  assert.equal(Quick.name(() => 0, n => n !== 5), 5);
 });

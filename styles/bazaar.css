@@ -105,3 +105,8 @@
 .bazaar.application .window-content .bazaar-entry { background: var(--domla-surface); border-color: var(--domla-line); }
 .bazaar.application .window-content .bazaar-entry:hover { border-color: var(--domla-accent); }
 .bazaar .bazaar-entry strong { font-family: var(--domla-font), serif; font-size: 1.1rem; color: var(--domla-heading); }
+
+.bazaar .bazaar-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.25rem 0 0.5rem; }
+.bazaar .bazaar-quick span { flex: 0 0 100%; font-weight: bold; }
+.bazaar .bazaar-quick button { flex: 1 1 auto; width: auto; }
+.bazaar .bazaar-fresh { outline: 2px solid var(--domla-line); outline-offset: 2px; }

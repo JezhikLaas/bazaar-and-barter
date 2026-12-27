@@ -1,5 +1,121 @@
 {
   "BAZAAR": {
+    "Quick": {
+      "title": "Instant shop",
+      "created": "“{name}” is open.",
+      "name": {
+        "anvil": {
+          "n1": "The Red Anvil",
+          "n2": "Hammer & Anvil",
+          "n3": "The Old Anvil",
+          "n4": "The Singing Anvil",
+          "n5": "Anvil and Forge",
+          "n6": "The Rusty Anvil",
+          "n7": "The Iron Anvil",
+          "n8": "Sparks on the Anvil"
+        },
+        "phial": {
+          "n1": "The Green Phial",
+          "n2": "The Round Flask",
+          "n3": "Phial & Mortar",
+          "n4": "The Bubbling Phial",
+          "n5": "The Last Phial",
+          "n6": "The Golden Phial",
+          "n7": "Herbs and Phials",
+          "n8": "The Cloudy Phial"
+        },
+        "sundries": {
+          "n1": "The Honest Scales",
+          "n2": "Scales & Weights",
+          "n3": "The Full Scale",
+          "n4": "The Tilted Scales",
+          "n5": "Pound and Ounce",
+          "n6": "The Old Scales",
+          "n7": "The Golden Scales",
+          "n8": "Fairly Weighed"
+        },
+        "bowyer": {
+          "n1": "Bow & Arrow",
+          "n2": "The Drawn Bow",
+          "n3": "The Swift Arrow",
+          "n4": "Yew and String",
+          "n5": "The Last Arrow",
+          "n6": "The Crooked Bow",
+          "n7": "Quiver & String",
+          "n8": "Bull's Eye"
+        },
+        "lantern": {
+          "n1": "The Dim Lantern",
+          "n2": "The Blind Lantern",
+          "n3": "Lantern and Shadow",
+          "n4": "The Late Lantern",
+          "n5": "The Quiet Lantern",
+          "n6": "The Hooded Lantern",
+          "n7": "Under the Lantern",
+          "n8": "The Second Lantern"
+        },
+        "raven": {
+          "n1": "The White Raven",
+          "n2": "The Clever Raven",
+          "n3": "Raven & Key",
+          "n4": "The Silent Raven",
+          "n5": "The Third Raven",
+          "n6": "The Raven's Quill",
+          "n7": "The Pale Raven",
+          "n8": "Raven's Flight"
+        }
+      },
+      "description": {
+        "anvil": {
+          "d1": "Heat rolls out of the door; iron hangs from every hook.",
+          "d2": "A cramped workshop full of blades, soot and hammer blows."
+        },
+        "phial": {
+          "d1": "Shelves of bottles and a smell that stings the nose.",
+          "d2": "Dried herbs under the ceiling; something simmers in the back room."
+        },
+        "sundries": {
+          "d1": "A bit of everything, and nothing where you would look for it.",
+          "d2": "Sacks, crates and ropes up to the beams."
+        },
+        "bowyer": {
+          "d1": "It smells of wood and glue; bow after bow lines the wall.",
+          "d2": "Feathers on the table, finished arrows in barrels."
+        },
+        "lantern": {
+          "d1": "A dark room where nobody asks for names.",
+          "d2": "Curtained windows and goods that prefer to stay under the counter."
+        },
+        "raven": {
+          "d1": "Candles, old books and things that hum softly.",
+          "d2": "Staffs and runes behind glass, all carefully labelled."
+        }
+      },
+      "owner": {
+        "o1": "The proprietor. Forthright and proud of every piece.",
+        "o2": "The proprietor. A man of few words who counts carefully.",
+        "o3": "The proprietor. Friendly and remarkably well informed.",
+        "o4": "The proprietor. A former sellsword who tolerates no light fingers.",
+        "o5": "The proprietor. Absent-minded, but a master of the trade.",
+        "o6": "The proprietor. Talkative and never short of a sales pitch.",
+        "o7": "The proprietor. Quick with sums and slow to give credit.",
+        "o8": "The proprietor. Easygoing, yawns a lot and forgets nothing.",
+        "o9": "The proprietor. Young, ambitious and new to the business.",
+        "o10": "The proprietor. Haggles with obvious delight.",
+        "o11": "The proprietor. Gruff, with a soft heart for the unlucky.",
+        "o12": "The proprietor. Elegant, attentive and a little mysterious."
+      },
+      "staff": {
+        "s1": "The assistant, quick on her feet and with her tongue.",
+        "s2": "The stock keeper, strong and good-natured.",
+        "s3": "The help, curious about anything from elsewhere.",
+        "s4": "The apprentice, somewhat clumsy.",
+        "s5": "The saleswoman, who remembers every customer.",
+        "s6": "The errand boy, who knows where to get things.",
+        "s7": "The journeywoman, strict with everyone and fair.",
+        "s8": "The old assistant, slow but never wrong."
+      }
+    },
     "character": "Character",
     "noPrice": "No price",
     "open": "Open",

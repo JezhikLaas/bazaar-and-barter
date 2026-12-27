@@ -98,6 +98,10 @@
   {{/if}}
   {{/if}}
   {{#if onShops}}
+  <div class="bazaar-quick">
+    <span><i class="fa-solid fa-bolt"></i> {{localize "BAZAAR.Quick.title"}}</span>
+    {{#each quick}}<button type="button" data-action="quick" data-kind="{{key}}">{{localize label}}</button>{{/each}}
+  </div>
   {{#if active}}
   <div class="bazaar-region">
     <nav class="bazaar-tabs domla-tabs domla-subtabs">
@@ -114,7 +118,7 @@
     {{/if}}
   </div>
   {{#each active.shops}}
-  <div class="bazaar-line bazaar-shoprow {{#if ../active.hidden}}bazaar-hidden{{/if}}">
+  <div class="bazaar-line bazaar-shoprow {{#if fresh}}bazaar-fresh{{/if}} {{#if ../active.hidden}}bazaar-hidden{{/if}}">
     {{#if images.sign}}<img src="{{images.sign}}" alt="">{{else}}<i class="fa-solid fa-store"></i>{{/if}}
     <span><strong>{{name}}</strong><br><small>{{location}}{{#if hours.auto}}{{#if location}} · {{/if}}<i class="fa-solid fa-clock"></i> {{hours.from}}–{{hours.to}}{{/if}}</small></span>
     <button type="button" data-action="toggle" data-id="{{id}}" class="{{#if open}}bazaar-open{{/if}}">

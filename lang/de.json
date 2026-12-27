@@ -1,5 +1,121 @@
 {
   "BAZAAR": {
+    "Quick": {
+      "title": "Spontaner Laden",
+      "created": "„{name}“ ist geöffnet.",
+      "name": {
+        "anvil": {
+          "n1": "Zum roten Amboss",
+          "n2": "Hammer & Amboss",
+          "n3": "Der alte Amboss",
+          "n4": "Zum singenden Amboss",
+          "n5": "Amboss und Esse",
+          "n6": "Der rostige Amboss",
+          "n7": "Zum Eisernen Amboss",
+          "n8": "Funkenflug am Amboss"
+        },
+        "phial": {
+          "n1": "Die grüne Phiole",
+          "n2": "Die bauchige Phiole",
+          "n3": "Phiole & Mörser",
+          "n4": "Zur blubbernden Phiole",
+          "n5": "Die letzte Phiole",
+          "n6": "Zur goldenen Phiole",
+          "n7": "Kräuter und Phiolen",
+          "n8": "Die trübe Phiole"
+        },
+        "sundries": {
+          "n1": "Zur ehrlichen Waage",
+          "n2": "Waage & Gewicht",
+          "n3": "Die volle Waagschale",
+          "n4": "Zur schiefen Waage",
+          "n5": "Pfund und Lot",
+          "n6": "Die alte Waage",
+          "n7": "Zur goldenen Waage",
+          "n8": "Gut gewogen"
+        },
+        "bowyer": {
+          "n1": "Pfeil & Bogen",
+          "n2": "Der gespannte Bogen",
+          "n3": "Zum schnellen Pfeil",
+          "n4": "Eibe und Sehne",
+          "n5": "Der letzte Pfeil",
+          "n6": "Zum krummen Bogen",
+          "n7": "Köcher & Sehne",
+          "n8": "Ins Schwarze"
+        },
+        "lantern": {
+          "n1": "Zur trüben Laterne",
+          "n2": "Die blinde Laterne",
+          "n3": "Laterne und Schatten",
+          "n4": "Die späte Laterne",
+          "n5": "Zur stillen Laterne",
+          "n6": "Die abgedeckte Laterne",
+          "n7": "Unter der Laterne",
+          "n8": "Die zweite Laterne"
+        },
+        "raven": {
+          "n1": "Der weiße Rabe",
+          "n2": "Zum klugen Raben",
+          "n3": "Rabe & Schlüssel",
+          "n4": "Der schweigende Rabe",
+          "n5": "Zum dritten Raben",
+          "n6": "Die Rabenfeder",
+          "n7": "Der blasse Rabe",
+          "n8": "Rabenflug"
+        }
+      },
+      "description": {
+        "anvil": {
+          "d1": "Hitze schlägt aus der Tür, drinnen hängt Eisen an jedem Haken.",
+          "d2": "Eine enge Werkstatt voller Klingen, Ruß und Hammerschlag."
+        },
+        "phial": {
+          "d1": "Regale voller Flaschen und ein Geruch, der in der Nase beißt.",
+          "d2": "Getrocknete Kräuter unter der Decke, etwas köchelt im Hinterzimmer."
+        },
+        "sundries": {
+          "d1": "Von allem etwas, und nichts steht dort, wo man es sucht.",
+          "d2": "Säcke, Kisten und Seile bis unter die Balken."
+        },
+        "bowyer": {
+          "d1": "Es riecht nach Holz und Leim, an der Wand reiht sich Bogen an Bogen.",
+          "d2": "Federn auf dem Tisch, fertige Pfeile in Fässern."
+        },
+        "lantern": {
+          "d1": "Ein dunkler Raum, in dem niemand nach Namen fragt.",
+          "d2": "Verhängte Fenster und Ware, die lieber unter dem Tisch bleibt."
+        },
+        "raven": {
+          "d1": "Kerzen, alte Bücher und Dinge, die leise summen.",
+          "d2": "Stäbe und Runen hinter Glas, alles sorgsam beschriftet."
+        }
+      },
+      "owner": {
+        "o1": "Die Inhaberin. Resolut und stolz auf jedes Stück.",
+        "o2": "Der Inhaber. Wortkarg und genau beim Zählen.",
+        "o3": "Die Inhaberin. Freundlich und auffallend gut informiert.",
+        "o4": "Der Inhaber. Ehemaliger Söldner, duldet keine langen Finger.",
+        "o5": "Die Inhaberin. Zerstreut, aber eine Meisterin ihres Fachs.",
+        "o6": "Der Inhaber. Redselig und nie um eine Anpreisung verlegen.",
+        "o7": "Die Inhaberin. Rechnet schnell und gibt ungern Kredit.",
+        "o8": "Der Inhaber. Gemütlich, gähnt oft und vergisst nichts.",
+        "o9": "Die Inhaberin. Jung, ehrgeizig und erst seit kurzem im Geschäft.",
+        "o10": "Die Inhaberin. Feilscht mit sichtlichem Vergnügen.",
+        "o11": "Der Inhaber. Brummig, mit weichem Herzen für Pechvögel.",
+        "o12": "Die Inhaberin. Elegant, aufmerksam und etwas geheimnisvoll."
+      },
+      "staff": {
+        "s1": "Die Gehilfin, flink und schlagfertig.",
+        "s2": "Der Lagerist, stark und gutmütig.",
+        "s3": "Die Aushilfe, neugierig auf alles von auswärts.",
+        "s4": "Der Lehrling, etwas tollpatschig.",
+        "s5": "Die Verkäuferin, merkt sich jeden Kunden.",
+        "s6": "Der Laufbursche, weiß, wo man was bekommt.",
+        "s7": "Die Gesellin, streng mit allen und gerecht.",
+        "s8": "Der alte Gehilfe, langsam, aber unfehlbar."
+      }
+    },
     "character": "Charakter",
     "noPrice": "Kein Preis",
     "open": "Geöffnet",
