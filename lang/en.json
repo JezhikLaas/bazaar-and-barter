@@ -1,5 +1,6 @@
 {
   "BAZAAR": {
+    "character": "Character",
     "noPrice": "No price",
     "open": "Open",
     "closed": "Closed",

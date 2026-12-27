@@ -26,6 +26,7 @@ const PAGES = [
   { key: "attitude", icon: "fa-handshake" }
 ];
 
+// noinspection JSUnusedGlobalSymbols -- Foundry reads the static fields and calls the underscore methods.
 /** Edit one shop. Every change is saved at once, like on a Foundry sheet. */
 export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
@@ -110,6 +111,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       ownerLinked: !!shop.owner.ref,
       pages: PAGES.map(p => ({ ...p, label: `BAZAAR.Editor.page.${p.key}`, active: p.key === this.page })),
       hide: Object.fromEntries(PAGES.map(p => [p.key, p.key !== this.page])),
+      rootId: this.id,
       listId: `${this.id}-regions`,
       regions: Regions.names(ShopStore.list().map(s => s.shop)),
       types: ITEM_TYPES.map(key => ({ key, label: `TYPES.Item.${key}`, checked: shop.types[key] })),

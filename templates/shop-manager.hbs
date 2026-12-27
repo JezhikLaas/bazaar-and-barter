@@ -86,7 +86,7 @@
     </label>
     {{/each}}
     <div class="bazaar-place">
-      <select data-gather>
+      <select data-gather aria-label="{{localize "BAZAAR.Place.gather"}}">
         <option value="">{{localize "BAZAAR.Place.anywhere"}}</option>
         {{#each regions}}<option value="{{this}}">{{this}}</option>{{/each}}
       </select>

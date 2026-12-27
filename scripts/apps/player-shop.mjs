@@ -7,6 +7,7 @@ import { RequestStore } from "../trade/request-store.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
+// noinspection JSUnusedGlobalSymbols -- Foundry reads the static fields and calls the underscore methods.
 /** The shop as customers see it. Gets its data from the GM client, or reads the world itself if none is there. */
 export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {

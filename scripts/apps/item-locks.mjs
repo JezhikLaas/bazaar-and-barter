@@ -4,6 +4,7 @@ import { ModuleSettings } from "../settings.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+// noinspection JSUnusedGlobalSymbols -- Foundry reads the static fields and calls the underscore methods.
 /** Mark story items of a character as not for sale (GM). */
 export class ItemLocks extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {

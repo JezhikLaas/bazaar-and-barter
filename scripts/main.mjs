@@ -54,6 +54,7 @@ Hooks.once("init", () => {
   }
   ModuleSettings.register();
   EntryPoints.register();
+  // noinspection JSUnusedGlobalSymbols -- the API is called by macros and other modules.
   game.modules.get(MODULE_ID).api = {
     open: shopId => PlayerShop.open(shopId),
     openManager: () => ShopManager.open(),

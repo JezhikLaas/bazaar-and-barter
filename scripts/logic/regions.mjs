@@ -7,7 +7,11 @@ export class Regions {
     return !!shop.region && hidden.includes(shop.region);
   }
 
-  /** @param {string} [place] Region the character is in; empty means not restricted. */
+  /**
+   * @param {object} shop
+   * @param {string[]} hidden Names of the hidden regions.
+   * @param {string} [place] Region the character is in; empty means not restricted.
+   */
   static reachable(shop, hidden, place = "") {
     if (!shop.region) return true;
     return !Regions.isHidden(shop, hidden) && (!place || place === shop.region);

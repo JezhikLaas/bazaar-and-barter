@@ -1,6 +1,9 @@
 /** Pure rules for a member of the shop: own data beats the Campaign Builder, the copy is the fallback. */
 export class Person {
-  /** @param {{name: string, img: string}|null} live Current data of the linked entry, if it can be read. */
+  /**
+   * @param {object} person The stored member of the shop.
+   * @param {{name: string, img: string}|null} live Current data of the linked entry, if it can be read.
+   */
   static shown(person, live = null) {
     return {
       name: person.name || live?.name || person.refName,

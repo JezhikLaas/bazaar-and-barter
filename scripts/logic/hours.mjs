@@ -21,6 +21,7 @@ export class Hours {
   /**
    * The open state the schedule dictates after time moved, or null if nothing changes.
    * Only passing an opening or closing time counts, so a manual toggle lasts until then.
+   * @param {object} hours The opening hours of the shop.
    * @param {object} time `before` and `now` minute of day, `elapsed` minutes, `day` minutes per day.
    */
   static change(hours, { before, now, elapsed, day }) {

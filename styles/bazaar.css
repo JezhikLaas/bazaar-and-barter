@@ -62,7 +62,7 @@
 /* Portrait with the text beside it, so the wares start higher up. */
 .bazaar .bazaar-people figure { display: flex; align-items: center; gap: 1rem; flex: 1 1 20rem; margin: 0; }
 .bazaar.application .bazaar-people figcaption { flex: 1; min-width: 0; text-align: start; font-style: normal; font-weight: normal; }
-.bazaar.application .bazaar-people figcaption strong { font-family: var(--domla-font); font-size: 1.1rem; color: var(--domla-heading); }
+.bazaar.application .bazaar-people figcaption strong { font-family: var(--domla-font), serif; font-size: 1.1rem; color: var(--domla-heading); }
 .bazaar .bazaar-people img { flex: 0 0 120px; width: 120px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; border: 1px solid var(--domla-accent); }
 .bazaar .bazaar-portrait { width: 90px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; border: 1px solid var(--domla-accent); align-self: flex-end; }
 .bazaar .bazaar-status { display: flex; align-items: center; gap: 1rem; }
@@ -104,4 +104,4 @@
 /* List of shops for the players. */
 .bazaar.application .window-content .bazaar-entry { background: var(--domla-surface); border-color: var(--domla-line); }
 .bazaar.application .window-content .bazaar-entry:hover { border-color: var(--domla-accent); }
-.bazaar .bazaar-entry strong { font-family: var(--domla-font); font-size: 1.1rem; color: var(--domla-heading); }
+.bazaar .bazaar-entry strong { font-family: var(--domla-font), serif; font-size: 1.1rem; color: var(--domla-heading); }

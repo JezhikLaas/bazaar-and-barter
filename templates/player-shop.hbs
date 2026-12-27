@@ -39,7 +39,7 @@
 
   {{#if characters.length}}
   <div class="bazaar-status">
-    <select data-actor>{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+    <select data-actor aria-label="{{localize "BAZAAR.character"}}">{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
     <span><i class="fa-solid fa-coins"></i> {{view.wealthText}}</span>
     {{#if levelLabel}}<span data-tooltip="BAZAAR.Shop.attitude"><i class="fa-solid fa-handshake"></i> {{localize levelLabel}}</span>{{/if}}
   </div>
@@ -70,7 +70,7 @@
       <div class="bazaar-line">
         <img src="{{img}}" alt="">
         <span>{{name}}<br><small>{{priceText}} · × {{qty}}</small>{{#if reasonText}} <small class="bazaar-reason">{{reasonText}}</small>{{/if}}</span>
-        <input type="number" data-side="give" data-id="{{id}}" min="0" max="{{max}}" step="1" value="{{count}}" {{#if disabled}}disabled{{/if}}>
+        <input type="number" aria-label="{{name}}" data-side="give" data-id="{{id}}" min="0" max="{{max}}" step="1" value="{{count}}" {{#if disabled}}disabled{{/if}}>
       </div>
       {{else}}
       <p class="bazaar-empty">{{localize "BAZAAR.Shop.nothing"}}</p>
@@ -82,7 +82,7 @@
       <div class="bazaar-line">
         <img src="{{img}}" alt="">
         <span>{{name}}<br><small>{{priceText}}{{#if limited}} · × {{qty}}{{/if}}</small>{{#if reasonText}} <small class="bazaar-reason">{{reasonText}}</small>{{/if}}</span>
-        <input type="number" data-side="take" data-id="{{id}}" min="0" max="{{max}}" step="1" value="{{count}}" {{#if disabled}}disabled{{/if}}>
+        <input type="number" aria-label="{{name}}" data-side="take" data-id="{{id}}" min="0" max="{{max}}" step="1" value="{{count}}" {{#if disabled}}disabled{{/if}}>
       </div>
       {{else}}
       <p class="bazaar-empty">{{localize "BAZAAR.Shop.nothing"}}</p>
@@ -120,7 +120,7 @@
   <p class="bazaar-empty">{{localize "BAZAAR.Shop.noCharacter"}}</p>
   {{/if}}
 {{else}}
-  {{#if choose}}<div class="bazaar-status"><select data-actor>{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></div>{{/if}}
+  {{#if choose}}<div class="bazaar-status"><select data-actor aria-label="{{localize "BAZAAR.character"}}">{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></div>{{/if}}
   {{#each groups}}
   {{#if region}}<h3>{{region}}</h3>{{/if}}
   {{#each shops}}

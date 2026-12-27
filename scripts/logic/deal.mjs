@@ -22,7 +22,10 @@ export class Deal {
     return takes.length ? "buy" : "sell";
   }
 
-  /** @param {{unit: number, qty: number}[]} takes @param {{unit: number, qty: number}[]} gives */
+  /**
+   * @param {{unit: number, qty: number}[]} takes
+   * @param {{unit: number, qty: number}[]} gives
+   */
   static net(takes, gives) {
     const sum = lines => lines.reduce((total, l) => total + l.unit * l.qty, 0);
     return sum(takes) - sum(gives);

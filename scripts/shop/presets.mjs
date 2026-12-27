@@ -153,7 +153,7 @@ export class Presets {
   static async #stock(preset) {
     const stock = [];
     let list = ModuleSettings.priceList;
-    for (const [pack, id, type, name, handfuls, qty, minLevel = ""] of preset.wares) {
+    for (const [pack, id, , , handfuls, qty, minLevel = ""] of preset.wares) {
       const uuid = `Compendium.${UPSTREAM.SYSTEM_ID}.${pack}.Item.${id}`;
       const item = await fromUuid(uuid);
       if (!item) continue;

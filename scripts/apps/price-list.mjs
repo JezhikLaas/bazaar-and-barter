@@ -5,6 +5,7 @@ import { ModuleSettings } from "../settings.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+// noinspection JSUnusedGlobalSymbols -- Foundry reads the static fields and calls the underscore methods.
 /** The world price list (GM). Drop items to add them. */
 export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {

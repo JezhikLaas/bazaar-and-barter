@@ -2,6 +2,7 @@ import { MODULE_ID } from "./constants.mjs";
 import { ShopManager } from "./apps/shop-manager.mjs";
 import { PlayerShop } from "./apps/player-shop.mjs";
 
+// noinspection JSUnusedGlobalSymbols -- Foundry calls onChange.
 /** The button in the token controls: the manager for GMs, the open shops for players. */
 export class EntryPoints {
   static register() {

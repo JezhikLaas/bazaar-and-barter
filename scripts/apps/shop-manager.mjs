@@ -23,6 +23,7 @@ const PAGES = [
   { key: "tools", icon: "fa-toolbox" }
 ];
 
+// noinspection JSUnusedGlobalSymbols -- Foundry reads the static fields and calls the underscore methods.
 /** GM overview: all shops and the waiting trade requests. */
 export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {

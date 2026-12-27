@@ -13,6 +13,8 @@ export class Attitude {
   /**
    * Positive share minus negative share, in -1..1.
    * @param {{label: string, value: number, steps: number}[]} bars  Labels already localized.
+   * @param {string[]} positive  Lower-case labels that count in favour.
+   * @param {string[]} negative  Lower-case labels that count against.
    * @returns {number|null}  Null if no bar matches either list.
    */
   static score(bars, positive, negative) {

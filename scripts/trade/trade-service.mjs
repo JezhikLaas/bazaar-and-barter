@@ -2,7 +2,6 @@ import { LEVELS, MODULE_ID, PLACE_FLAG } from "../constants.mjs";
 import { Attitude } from "../logic/attitude.mjs";
 import { Pricing } from "../logic/pricing.mjs";
 import { PriceList } from "../logic/price-list.mjs";
-import { ShopModel } from "../logic/shop-model.mjs";
 import { TradeRules } from "../logic/trade-rules.mjs";
 import { Deal } from "../logic/deal.mjs";
 import { Hours } from "../logic/hours.mjs";
@@ -185,7 +184,7 @@ export class TradeService {
 
   static #plainText(html) {
     const text = String(html ?? "")
-      .replace(/@\w+\[[^\]]*\](?:\{([^}]*)\})?/g, "$1")
+      .replace(/@\w+\[[^\]]*](?:\{([^}]*)})?/g, "$1")
       .replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
     return text.length > 240 ? `${text.slice(0, 237)}…` : text;
   }
@@ -332,12 +331,16 @@ export class TradeService {
       const result = await TradeService.request(userId, entry);
       if (result.status === "done") await TradeService.#report(notice, { ok: true });
     } catch (error) {
-      try {
-        if (error.code !== "priceChanged") throw error;
-        await TradeService.#requote(userId, entry);
-      } catch (failure) {
-        await TradeService.#report(notice, { ok: false, error: failure.code ?? "failed" });
+      let failure = error;
+      if (error.code === "priceChanged") {
+        try {
+          await TradeService.#requote(userId, entry);
+          return;
+        } catch (requoteError) {
+          failure = requoteError;
+        }
       }
+      await TradeService.#report(notice, { ok: false, error: failure.code ?? "failed" });
     }
   }
 
@@ -535,9 +538,5 @@ export class TradeService {
       { value: "", label: autoLabel, selected: !selected },
       ...LEVELS.map(value => ({ value, label: game.i18n.localize(`BAZAAR.Level.${value}`), selected: value === selected }))
     ];
-  }
-
-  static trades(shop, type) {
-    return ShopModel.trades(shop, type);
   }
 }

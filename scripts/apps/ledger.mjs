@@ -5,6 +5,7 @@ import { TradeService } from "../trade/trade-service.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
+// noinspection JSUnusedGlobalSymbols -- Foundry reads the static fields and calls the underscore methods.
 /** Who traded what, newest first (GM). */
 export class Ledger extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
