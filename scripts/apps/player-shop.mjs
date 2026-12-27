@@ -48,7 +48,7 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   #myCharacters() {
-    const own = system.characters().filter(a => a.isOwner);
+    const own = system.playerCharacters().filter(a => a.isOwner);
     const assigned = game.user.character;
     return assigned ? [assigned, ...own.filter(a => a !== assigned)] : own;
   }

@@ -8,7 +8,7 @@
 - The shop editor is split into pages: shop, opening hours, staff, till, stock and attitude.
 - The shop manager shows each region as a tab; shops without a region are under "Everywhere".
 - The price list has a search field that filters while typing.
-- Fixed: the attitude list in the shop editor and the "Items not for sale" dialog also showed characters no player owns.
+- Fixed: the attitude list in the shop editor, the "Items not for sale" dialog and the GM's player view also showed characters no player owns.
 
 ## 0.5.0 - 2026-12-26
 - 0.5: requests to the GM are stored in the world and can be sent while no GM is connected.
