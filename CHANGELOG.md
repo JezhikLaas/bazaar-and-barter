@@ -4,6 +4,7 @@
 - The shop manager has three pages: shops, characters and tools. Waiting requests show on every page.
 - The tools page groups its buttons by topic and explains each one; ready-made shops and shop types have separate lists.
 - The shop manager opens larger.
+- The shop editor is split into pages: shop, opening hours, staff, till, stock and attitude.
 - The shop manager shows each region as a tab; shops without a region are under "Everywhere".
 - Fixed: the attitude list in the shop editor and the "Items not for sale" dialog also showed characters no player owns.
 

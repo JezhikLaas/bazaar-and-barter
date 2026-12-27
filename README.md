@@ -77,7 +77,7 @@ Open the **shop button in the token controls**. In *Manage shops*, open the **To
 Pick a ready-made shop and click **Create from preset** – or choose an empty shop, a shop type or one of your
 templates in the second list and click **New shop from scratch**.
 
-In the editor, drag items or folders onto **Wares**. An empty price field takes the price from the world
+The editor has one page per topic. Drag items or folders onto its **Stock** page. An empty price field takes the price from the world
 **price list**; prices are whole numbers in the smallest denomination of your currency.
 
 Players open the same button and see the shops their character can reach. **Show to players** opens a

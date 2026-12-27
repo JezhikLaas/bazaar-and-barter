@@ -42,10 +42,12 @@
       "customerPays": "Customer pays"
     },
     "Editor": {
+      "page": { "identity": "Shop", "hours": "Opening hours", "staff": "Staff", "till": "Till", "stock": "Stock", "attitude": "Attitude" },
       "identity": "Shop",
       "name": "Name",
       "location": "Location",
       "description": "Description",
+      "openingHours": "Opening hours",
       "hours": "Opening hours (text)",
       "isOpen": "Open",
       "confirm": "GM confirms every trade",

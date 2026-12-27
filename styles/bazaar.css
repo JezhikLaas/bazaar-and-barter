@@ -62,6 +62,18 @@
 .bazaar .bazaar-region .bazaar-tabs button { flex: 0 1 auto; width: auto; }
 .bazaar .bazaar-pages { border-bottom: 1px solid var(--color-border-light-2, #7775); padding-bottom: 0.5rem; }
 .bazaar .bazaar-pages button { flex: 1; }
+/* Two short fields side by side, each with its label above. */
+.bazaar .bazaar-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.bazaar .bazaar-pair .form-group { display: flex; flex-direction: column; align-items: stretch; gap: 0.2rem; margin: 0; }
+.bazaar .bazaar-pair .form-group > * { flex: 0 0 auto; }
+.bazaar .bazaar-pair input { width: 100%; }
+/* Shop editor: pages above and footer below stay in place, only the settings scroll. */
+.bazaar-editor .window-content { display: flex; flex-direction: column; gap: 0; }
+.bazaar-editor .bazaar-pages { flex: 0 0 auto; flex-wrap: wrap; padding: 0.75rem 0.75rem 0.5rem; }
+.bazaar-editor .bazaar-pages button { flex: 1 1 auto; width: auto; }
+.bazaar-editor .bazaar-body { flex: 1 1 0; min-height: 0; height: auto; }
+.bazaar-editor .bazaar-body > fieldset[data-drop] { flex: 1 0 auto; }
+.bazaar-editor .bazaar-editor-footer { flex: 0 0 auto; padding: 0.5rem 0.75rem; border-top: 1px solid var(--color-border-light-2, #7775); }
 .bazaar .bazaar-tabs button.active { font-weight: bold; box-shadow: inset 0 -3px 0 currentColor; }
 .bazaar .bazaar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.6rem; }
 .bazaar .bazaar-card { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem; border: 1px solid var(--color-border-light-2, #7775); border-radius: 6px; text-align: center; }

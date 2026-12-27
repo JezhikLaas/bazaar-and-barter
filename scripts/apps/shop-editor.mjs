@@ -14,15 +14,26 @@ import { ModuleSettings } from "../settings.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
+/** Pages of the dialog; the staff page holds two groups, owner and staff. */
+const PAGES = [
+  { key: "identity", icon: "fa-store" },
+  { key: "hours", icon: "fa-clock" },
+  { key: "staff", icon: "fa-users" },
+  { key: "till", icon: "fa-coins" },
+  { key: "stock", icon: "fa-boxes-stacked" },
+  { key: "attitude", icon: "fa-handshake" }
+];
+
 /** Edit one shop. Every change is saved at once, like on a Foundry sheet. */
 export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["bazaar"],
+    classes: ["bazaar", "bazaar-editor"],
     tag: "form",
     window: { icon: "fa-solid fa-pen", resizable: true },
     position: { width: 720, height: 800 },
     form: { handler: ShopEditor.#save, submitOnChange: true, closeOnSubmit: false },
     actions: {
+      showPage: ShopEditor.#onShowPage,
       addStaff: ShopEditor.#addStaff,
       removeStaff: ShopEditor.#removeStaff,
       removeWare: ShopEditor.#removeWare,
@@ -31,7 +42,14 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   };
 
-  static PARTS = { body: { template: `${TEMPLATE_ROOT}/shop-editor.hbs`, scrollable: [""] } };
+  static PARTS = {
+    nav: { template: `${TEMPLATE_ROOT}/shop-editor-nav.hbs` },
+    body: { template: `${TEMPLATE_ROOT}/shop-editor.hbs`, scrollable: [""] },
+    footer: { template: `${TEMPLATE_ROOT}/shop-editor-footer.hbs` }
+  };
+
+  /** Key of the open page, see PAGES. */
+  page = "identity";
 
   constructor(shopId, options = {}) {
     super({ ...options, id: `bazaar-editor-${shopId}` });
@@ -47,6 +65,15 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     return ShopStore.get(this.shopId)?.name ?? "";
   }
 
+  /**
+   * Navigation and footer never change, so only the first render draws them. Otherwise leaving an edited
+   * field by clicking a page button would save, redraw the button under the mouse and lose the click.
+   */
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+    if (!options.isFirstRender) options.parts = options.parts.filter(part => part === "body");
+  }
+
   async _prepareContext() {
     const shop = ShopStore.get(this.shopId);
     const list = ModuleSettings.priceList;
@@ -54,6 +81,8 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     const auto = game.i18n.localize("BAZAAR.Editor.automatic");
     return {
       shop,
+      pages: PAGES.map(p => ({ ...p, label: `BAZAAR.Editor.page.${p.key}`, active: p.key === this.page })),
+      hide: Object.fromEntries(PAGES.map(p => [p.key, p.key !== this.page])),
       listId: `${this.id}-regions`,
       regions: Regions.names(ShopStore.list().map(s => s.shop)),
       types: ITEM_TYPES.map(key => ({ key, label: `TYPES.Item.${key}`, checked: shop.types[key] })),
@@ -80,9 +109,34 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _onRender(context, options) {
     super._onRender(context, options);
+    // The page may have changed while this render was still gathering its data.
+    this.#syncPage();
     const zone = this.element.querySelector("[data-drop]");
     zone.addEventListener("dragover", event => event.preventDefault());
     zone.addEventListener("drop", event => this.#onDrop(event));
+    // Wares dragged over the stock button open that page, so they can be dropped there.
+    if (options.isFirstRender) {
+      this.element.querySelector('[data-page="stock"]').addEventListener("dragenter", () => this.#showPage("stock"));
+    }
+  }
+
+  /** All pages stay in the form; switching only changes which one is visible, so no input is lost. */
+  #showPage(page) {
+    if (page === this.page) return;
+    this.page = page;
+    this.#syncPage();
+    this.element.querySelector(".bazaar-body").scrollTop = 0;
+  }
+
+  #syncPage() {
+    for (const button of this.element.querySelectorAll("[data-page]")) {
+      button.classList.toggle("active", button.dataset.page === this.page);
+    }
+    for (const panel of this.element.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== this.page;
+  }
+
+  static #onShowPage(event, target) {
+    this.#showPage(target.dataset.page);
   }
 
   async #onDrop(event) {

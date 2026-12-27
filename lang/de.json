@@ -42,10 +42,12 @@
       "customerPays": "Kunde zahlt"
     },
     "Editor": {
+      "page": { "identity": "Shop", "hours": "Öffnungszeiten", "staff": "Personal", "till": "Kasse", "stock": "Sortiment", "attitude": "Haltung" },
       "identity": "Shop",
       "name": "Name",
       "location": "Ort",
       "description": "Beschreibung",
+      "openingHours": "Öffnungszeiten",
       "hours": "Öffnungszeiten (Text)",
       "isOpen": "Geöffnet",
       "confirm": "SL bestätigt jeden Handel",

@@ -1,0 +1,5 @@
+<nav class="bazaar-tabs bazaar-pages">
+  {{#each pages}}
+  <button type="button" data-action="showPage" data-page="{{key}}" class="{{#if active}}active{{/if}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>
+  {{/each}}
+</nav>

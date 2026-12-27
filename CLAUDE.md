@@ -44,4 +44,5 @@ Note: never name a template action `tab`, `close`, `toggleControls` or `copyUuid
 ## Version 0.6
 - Shop manager: pages shops, characters, tools (`page`); waiting requests stay above all of them.
 - Shops page: one tab per region (`Regions.group` / `Regions.active`), shops without a region under "Everywhere".
+- Shop editor: all pages stay in the DOM, `#showPage` only toggles `hidden`; nav and footer render once.
 - Lists of player characters use `system.playerCharacters()` (at least one player owner), not `characters()`.
