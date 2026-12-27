@@ -231,6 +231,8 @@
       }
     },
     "Tools": {
+      "credit": "A module by",
+      "creditUrl": "https://foundry.domla.de/en",
       "newShop": "Create a new shop",
       "fromPreset": "Create from preset",
       "presetHint": "A complete shop with name, people, pictures and wares. Ready to play.",

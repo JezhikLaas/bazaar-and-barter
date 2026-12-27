@@ -16,7 +16,7 @@
     {{/each}}
   </section>
   {{/if}}
-  <nav class="bazaar-tabs bazaar-pages">
+  <nav class="bazaar-tabs bazaar-pages domla-tabs">
     {{#each pages}}
     <button type="button" data-action="showPage" data-page="{{key}}" class="{{#if active}}active{{/if}}"><i class="fa-solid {{icon}}"></i> {{localize label}}</button>
     {{/each}}
@@ -70,6 +70,7 @@
       <p class="hint">{{localize "BAZAAR.Tools.importHint"}}</p>
     </div>
   </fieldset>
+  <p class="domla-credit">{{localize "BAZAAR.Tools.credit"}} <a href="{{localize "BAZAAR.Tools.creditUrl"}}" target="_blank" rel="noopener">Domla Foundry Hosting</a></p>
   {{/if}}
   {{#if onCharacters}}
   {{#if party.length}}
@@ -99,7 +100,7 @@
   {{#if onShops}}
   {{#if active}}
   <div class="bazaar-region">
-    <nav class="bazaar-tabs">
+    <nav class="bazaar-tabs domla-tabs domla-subtabs">
       {{#each tabs}}
       <button type="button" data-action="showRegion" data-region="{{region}}" class="{{#if active}}active{{/if}}">
         {{#if region}}{{region}}{{else}}{{localize "BAZAAR.Region.everywhere"}}{{/if}}{{#if hidden}} <i class="fa-solid fa-eye-slash" data-tooltip="BAZAAR.Region.hidden"></i>{{/if}}

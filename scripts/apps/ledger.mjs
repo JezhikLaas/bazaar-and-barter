@@ -9,7 +9,7 @@ const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applicat
 export class Ledger extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "bazaar-ledger",
-    classes: ["bazaar"],
+    classes: ["domla", "bazaar"],
     window: { title: "BAZAAR.Ledger.title", icon: "fa-solid fa-book", resizable: true },
     position: { width: 760, height: 500 },
     actions: { undo: Ledger.#undo }
@@ -34,6 +34,7 @@ export class Ledger extends HandlebarsApplicationMixin(ApplicationV2) {
     const entry = ModuleSettings.ledger.find(e => e.id === target.dataset.id);
     if (!entry) return;
     const ok = await DialogV2.confirm({
+      classes: ["domla"],
       window: { title: "BAZAAR.Ledger.undo" },
       content: `<p>${game.i18n.format("BAZAAR.Ledger.undoConfirm", {
         actor: foundry.utils.escapeHTML(entry.actorName),

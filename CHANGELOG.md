@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.6.0
+- New look for all windows, in light and dark: warm browns, Cinzel headings, the shop name on its picture.
 - The shop manager has three pages: shops, characters and tools. Waiting requests show on every page.
 - The tools page groups its buttons by topic and explains each one; ready-made shops and shop types have separate lists.
 - The shop manager opens larger.

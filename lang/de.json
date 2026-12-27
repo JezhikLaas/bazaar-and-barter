@@ -231,6 +231,8 @@
       }
     },
     "Tools": {
+      "credit": "Ein Modul von",
+      "creditUrl": "https://foundry.domla.de/",
       "newShop": "Neuen Shop anlegen",
       "fromPreset": "Fertigen Shop anlegen",
       "presetHint": "Ein fertiger Shop mit Name, Personen, Bildern und Waren. Sofort spielbereit.",

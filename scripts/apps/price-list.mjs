@@ -9,7 +9,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "bazaar-prices",
-    classes: ["bazaar"],
+    classes: ["domla", "bazaar"],
     tag: "form",
     window: { title: "BAZAAR.Prices.title", icon: "fa-solid fa-coins", resizable: true },
     position: { width: 560, height: 600 },

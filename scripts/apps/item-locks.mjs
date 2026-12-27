@@ -8,7 +8,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class ItemLocks extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "bazaar-locks",
-    classes: ["bazaar"],
+    classes: ["domla", "bazaar"],
     window: { title: "BAZAAR.Locks.title", icon: "fa-solid fa-lock", resizable: true },
     position: { width: 460, height: 560 }
   };

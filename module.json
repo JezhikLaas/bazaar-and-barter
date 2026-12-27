@@ -13,7 +13,7 @@
     "recommends": [{ "id": "fcb-npc-trackers", "type": "module", "reason": "Drives the shop owner's attitude.", "compatibility": { "minimum": "0.7.0" }, "manifest": "https://github.com/JezhikLaas/fcb-npc-trackers/releases/latest/download/module.json" }]
   },
   "esmodules": ["scripts/main.mjs"],
-  "styles": ["styles/bazaar.css"],
+  "styles": ["styles/domla.css", "styles/bazaar.css"],
   "languages": [
     { "lang": "en", "name": "English", "path": "lang/en.json" },
     { "lang": "de", "name": "Deutsch", "path": "lang/de.json" }

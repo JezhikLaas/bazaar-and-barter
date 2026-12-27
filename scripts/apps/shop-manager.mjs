@@ -26,7 +26,7 @@ const PAGES = [
 export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "bazaar-manager",
-    classes: ["bazaar"],
+    classes: ["domla", "bazaar"],
     window: { title: "BAZAAR.Manager.title", icon: "fa-solid fa-store", resizable: true },
     position: { width: 780, height: 760 },
     actions: {
@@ -182,6 +182,7 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
     const template = source === "own" && ShopLibrary.templates.find(t => t.id === id);
     if (!template) return void ui.notifications.info("BAZAAR.Library.chooseOwn", { localize: true });
     const ok = await DialogV2.confirm({
+      classes: ["domla"],
       window: { title: "BAZAAR.Library.removeTemplate" },
       content: `<p>${game.i18n.format("BAZAAR.Library.removeConfirm", { name: foundry.utils.escapeHTML(template.name) })}</p>`
     });
@@ -192,6 +193,7 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #import() {
     const file = await DialogV2.prompt({
+      classes: ["domla"],
       window: { title: "BAZAAR.Library.import" },
       content: `<input type="file" name="file" accept=".json,application/json">`,
       ok: { callback: (event, button) => button.form.elements.file.files[0] },
@@ -233,6 +235,7 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
     const id = target.dataset.id;
     const name = foundry.utils.escapeHTML(ShopStore.get(id).name);
     const ok = await DialogV2.confirm({
+      classes: ["domla"],
       window: { title: "BAZAAR.Manager.delete" },
       content: `<p>${game.i18n.format("BAZAAR.Manager.deleteConfirm", { name })}</p>`
     });

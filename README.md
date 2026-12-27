@@ -187,5 +187,7 @@ Auf Deutsch: [Foundry VTT Hosting aus Deutschland](https://foundry.domla.de/)
 
 Code and shop signs: [MIT](LICENSE) © 2026 Jözhik
 
+The Cinzel font in `assets/fonts/` is under the [SIL Open Font License](assets/fonts/OFL.txt).
+
 The pictures in `assets/shops/` (`*.webp`) are AI-generated and **not** covered by the MIT license. They may
 only be shared non-commercially, see [assets/NOTICE.md](assets/NOTICE.md).

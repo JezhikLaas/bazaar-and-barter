@@ -11,7 +11,7 @@ const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applicat
 export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "bazaar-shop",
-    classes: ["bazaar", "bazaar-shop"],
+    classes: ["domla", "bazaar", "bazaar-shop"],
     window: { title: "BAZAAR.Shop.title", icon: "fa-solid fa-store", resizable: true },
     position: { width: 780, height: 820 },
     actions: {
@@ -207,6 +207,7 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
     if (haggle) {
       const pays = net >= 0;
       const offer = await DialogV2.prompt({
+        classes: ["domla"],
         window: { title: "BAZAAR.Shop.haggle" },
         content: `${text}<div class="form-group"><label>${escape(game.i18n.localize(`BAZAAR.Shop.${pays ? "offerPay" : "offerGet"}`))}</label>`
           + `<input type="number" name="offer" min="0" step="1" value="${Math.abs(net)}"></div>`,
@@ -215,7 +216,7 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
       });
       if (!Number.isInteger(offer) || offer < 0) return false;
       request.offer = pays ? offer : -offer;
-    } else if (!await DialogV2.confirm({ window: { title: "BAZAAR.Shop.title" }, content: text })) return false;
+    } else if (!await DialogV2.confirm({ classes: ["domla"], window: { title: "BAZAAR.Shop.title" }, content: text })) return false;
     return this.#send("trade", request);
   }
 

@@ -27,7 +27,7 @@ const PAGES = [
 /** Edit one shop. Every change is saved at once, like on a Foundry sheet. */
 export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["bazaar", "bazaar-editor"],
+    classes: ["domla", "bazaar", "bazaar-editor"],
     tag: "form",
     window: { icon: "fa-solid fa-pen", resizable: true },
     position: { width: 720, height: 800 },
@@ -165,6 +165,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #saveTemplate() {
     const name = await DialogV2.prompt({
+      classes: ["domla"],
       window: { title: "BAZAAR.Library.saveTemplate" },
       content: `<p>${game.i18n.localize("BAZAAR.Library.templateHint")}</p>`
         + `<input type="text" name="name" value="${foundry.utils.escapeHTML(ShopStore.get(this.shopId).name)}" autofocus>`,

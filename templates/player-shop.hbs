@@ -12,7 +12,7 @@
   </div>
   <p>{{shop.description}}</p>
   {{#if closed}}<p class="bazaar-empty"><i class="fa-solid fa-door-closed"></i> {{localize "BAZAAR.Error.closed"}}</p>{{/if}}
-  {{#unless locked}}<button type="button" data-action="step"><i class="fa-solid fa-door-open"></i> {{localize "BAZAAR.Shop.enter"}}</button>{{/unless}}
+  {{#unless locked}}<button type="button" class="domla-primary" data-action="step"><i class="fa-solid fa-door-open"></i> {{localize "BAZAAR.Shop.enter"}}</button>{{/unless}}
 {{else if view}}
   <button type="button" class="bazaar-back" data-action="back"><i class="fa-solid fa-arrow-left"></i> {{localize "BAZAAR.Shop.allShops"}}</button>
   <header class="bazaar-banner" {{#if banner}}data-has-image{{/if}}>
@@ -57,7 +57,7 @@
     {{/if}}{{/if}}
   </div>
   {{/each}}
-  <nav class="bazaar-tabs">
+  <nav class="bazaar-tabs domla-tabs">
     <button type="button" data-action="mode" data-mode="buy" class="{{#if buying}}active{{/if}}">{{localize "BAZAAR.Shop.buy"}}</button>
     <button type="button" data-action="mode" data-mode="sell" class="{{#if selling}}active{{/if}}">{{localize "BAZAAR.Shop.sell"}}</button>
     <button type="button" data-action="mode" data-mode="barter" class="{{#if bartering}}active{{/if}}">{{localize "BAZAAR.Shop.barter"}}</button>
@@ -105,7 +105,7 @@
         <span class="bazaar-price">{{#if priceText}}{{priceText}}{{else}}{{localize "BAZAAR.noPrice"}}{{/if}}</span>
         {{#if limited}}<small>× {{qty}}</small>{{/if}}
       </footer>
-      <button type="button" data-action="trade" data-id="{{id}}" {{#if disabled}}disabled{{/if}}>
+      <button type="button" class="domla-primary" data-action="trade" data-id="{{id}}" {{#if disabled}}disabled{{/if}}>
         {{#if buying}}{{localize "BAZAAR.Shop.buy"}}{{else}}{{localize "BAZAAR.Shop.sell"}}{{/if}}
       </button>
       <button type="button" data-action="trade" data-id="{{id}}" data-haggle {{#if disabled}}disabled{{/if}}><i class="fa-solid fa-comments-dollar"></i> {{localize "BAZAAR.Shop.haggle"}}</button>
