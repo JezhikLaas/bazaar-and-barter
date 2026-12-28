@@ -183,7 +183,7 @@
       "addStaff": "Angestellte hinzufügen",
       "stock": "Sortiment",
       "types": "Handelt mit",
-      "dropHint": "Gegenstände oder Ordner aus Welt und Kompendien hierher ziehen. Preise in der kleinsten Münzeinheit; leer = Preisliste. Menge leer = unbegrenzt.",
+      "dropHint": "Gegenstände oder Ordner aus Welt und Kompendien hierher ziehen. Leerer Preis = Preisliste. Menge leer = unbegrenzt.",
       "wrongType": "passt nicht zu „Handelt mit“",
       "price": "Preis",
       "qty": "Menge",
@@ -264,7 +264,7 @@
       "noMatch": "Kein Eintrag passt zur Suche.",
       "count": "{shown} von {total}",
       "title": "Preisliste",
-      "hint": "Grundpreise der Welt in der kleinsten Münzeinheit. Gegenstände hierher ziehen, um sie aufzunehmen.",
+      "hint": "Grundpreise der Welt. Gegenstände hierher ziehen, um sie aufzunehmen.",
       "empty": "Die Preisliste ist leer."
     },
     "Locks": {

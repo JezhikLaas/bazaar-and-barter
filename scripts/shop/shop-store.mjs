@@ -1,7 +1,7 @@
 import { FLAG_SHOP, MODULE_ID } from "../constants.mjs";
 import { ShopModel } from "../logic/shop-model.mjs";
 import { PriceList } from "../logic/price-list.mjs";
-import { DaggerheartAdapter } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
 
 /**
  * One shop = one JournalEntry with the shop in a flag. Players get no ownership,
@@ -35,7 +35,7 @@ export class ShopStore {
 
   static async create(data = {}) {
     const shop = ShopModel.normalize({
-      types: { weapon: true, armor: true, consumable: true, loot: true }, ...data
+      types: Object.fromEntries(system.itemTypes.map(type => [type, true])), ...data
     });
     const entry = await JournalEntry.create({
       name: shop.name, ownership: { default: 0 }, flags: { [MODULE_ID]: { [FLAG_SHOP]: shop } }
@@ -71,6 +71,7 @@ export class ShopStore {
       type: item.type,
       img: item.img,
       price,
+      itemPrice: system.itemPrice(item),
       qty,
       restock: qty,
       minLevel: "",
@@ -86,7 +87,7 @@ export class ShopStore {
     if (document.documentName === "Folder") {
       items = await Promise.all(document.contents.map(c => (c instanceof foundry.abstract.Document ? c : fromUuid(c.uuid))));
     }
-    const wares = items.filter(i => i?.documentName === "Item" && ["weapon", "armor", "consumable", "loot"].includes(i.type) && !i.actor);
+    const wares = items.filter(i => i?.documentName === "Item" && system.itemTypes.includes(i.type) && !i.actor);
     if (!wares.length) return 0;
     let added = 0;
     await ShopStore.update(shopId, shop => {
@@ -111,8 +112,8 @@ export class ShopStore {
    * Put an item a character sold on the shelf. Mutates `shop`.
    * @returns {{stockId: string, counted: boolean, created: boolean}} What changed, for undo.
    */
-  static putBack(shop, item, qty = 1) {
-    const uuid = DaggerheartAdapter.sourceUuid(item);
+  static putBack(shop, item, qty = 1, itemPrice = null) {
+    const uuid = system.sourceUuid(item);
     const hit = uuid && shop.stock.find(e => e.uuid === uuid && PriceList.sameItem(e, item) && e.name === item.name);
     if (hit) {
       const counted = hit.qty !== null;
@@ -122,7 +123,7 @@ export class ShopStore {
     const data = item.toObject();
     data.system.quantity = 1;
     const id = foundry.utils.randomID();
-    shop.stock.push({ id, uuid, name: item.name, type: item.type, img: item.img, price: null, qty, restock: null, minLevel: "", data });
+    shop.stock.push({ id, uuid, name: item.name, type: item.type, img: item.img, price: null, itemPrice, qty, restock: null, minLevel: "", data });
     return { stockId: id, counted: true, created: true };
   }
 }

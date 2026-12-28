@@ -1,6 +1,7 @@
 import { TEMPLATE_ROOT } from "../constants.mjs";
 import { Regions } from "../logic/regions.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
+import { MoneyField } from "./money-field.mjs";
 import { TavernBridge } from "../integration/tavern-bridge.mjs";
 import { ModuleSettings } from "../settings.mjs";
 import { ShopStore } from "../shop/shop-store.mjs";
@@ -57,7 +58,7 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   };
 
-  static PARTS = { body: { template: `${TEMPLATE_ROOT}/shop-manager.hbs`, scrollable: [""] } };
+  static PARTS = { body: { template: `${TEMPLATE_ROOT}/shop-manager.hbs`, templates: [MoneyField.TEMPLATE], scrollable: [""] } };
 
   /** Key of the open page, see PAGES. */
   page = "shops";
@@ -109,7 +110,10 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
         text: TradeService.amountText(r.net),
         listText: TradeService.amountText(r.listNet),
         // Positive input; the direction stays that of the offer.
-        amount: Math.abs(r.net),
+        counterField: MoneyField.context({
+          id: `bazaar-counter-${r.id}`, counter: r.id, value: Math.abs(r.net),
+          label: game.i18n.localize("BAZAAR.Manager.offer")
+        }),
         direction: r.net < 0 ? "BAZAAR.Manager.shopPays" : "BAZAAR.Manager.customerPays",
         waiting: r.counter !== null,
         counterText: r.counter === null ? "" : TradeService.amountText(r.counter)
@@ -119,6 +123,7 @@ export class ShopManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _onRender(context, options) {
     super._onRender(context, options);
+    MoneyField.bind(this.element);
     for (const select of this.element.querySelectorAll("select[data-place]")) {
       select.addEventListener("change", event => this.#move(event.currentTarget));
     }

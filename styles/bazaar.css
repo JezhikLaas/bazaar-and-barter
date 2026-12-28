@@ -35,6 +35,7 @@
 .bazaar .bazaar-ware > span { flex: 1 1 calc(100% - 7rem); }
 .bazaar .bazaar-ware > button { order: 1; }
 .bazaar .bazaar-ware > label { order: 2; }
+.bazaar .bazaar-ware > .bazaar-field { order: 2; display: flex; align-items: center; gap: 0.4rem; }
 .bazaar .bazaar-barter { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
 .bazaar .bazaar-barter input { width: 4rem; flex: 0 0 auto; }
 .bazaar .bazaar-sum { position: sticky; bottom: 0; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--domla-ground); border-top: 1px solid var(--domla-line); }
@@ -110,3 +111,9 @@
 .bazaar .bazaar-quick span { flex: 0 0 100%; font-weight: bold; }
 .bazaar .bazaar-quick button { flex: 1 1 auto; width: auto; }
 .bazaar .bazaar-fresh { outline: 2px solid var(--domla-line); outline-offset: 2px; }
+
+/* One number per coin. */
+.bazaar-money { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.bazaar-money > input[hidden] { display: none; }
+.bazaar-coin { display: inline-flex; align-items: center; gap: 0.2rem; }
+.bazaar-money .bazaar-coin input[type="number"] { width: 4rem; flex: 0 0 auto; }

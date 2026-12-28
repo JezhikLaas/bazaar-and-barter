@@ -1,6 +1,7 @@
 import { DEFAULT_LEVELS, LEVELS } from "../constants.mjs";
 
-export const ITEM_TYPES = Object.freeze(["weapon", "armor", "consumable", "loot"]);
+/** Item types of all supported systems; each system adapter names the ones it uses. */
+export const ITEM_TYPES = Object.freeze(["weapon", "armor", "equipment", "consumable", "tool", "loot", "container"]);
 
 /** Pure shop data: defaults, normalization and form updates. */
 export class ShopModel {
@@ -48,6 +49,8 @@ export class ShopModel {
         type: text(e.type),
         img: text(e.img),
         price: count(e.price) || null,
+        // The price the item itself names (D&D), used when neither shop nor price list do.
+        itemPrice: count(e.itemPrice) || null,
         qty: count(e.qty),
         restock: count(e.restock),
         minLevel: level(e.minLevel),

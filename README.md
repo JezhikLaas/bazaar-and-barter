@@ -4,9 +4,10 @@ A Foundry VTT module for **shops with a face**: the GM builds them, the players 
 illustrated wares and buy, sell, barter or haggle. Every shop has its own look, its people, its opening
 hours and its opinion of each customer.
 
-> **Status:** pre-release (0.6). Requires Foundry VTT v14, the
-> [Daggerheart system by Foundryborne](https://github.com/Foundryborne/daggerheart) 2.11 or newer and
-> [Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency).
+> **Status:** pre-release (0.11). Requires Foundry VTT v14 and one of these systems:
+> [Daggerheart by Foundryborne](https://github.com/Foundryborne/daggerheart) 2.11 or newer, together with
+> [Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency), or
+> [D&D 5e](https://github.com/foundryvtt/dnd5e) 6.1 or newer.
 
 ## Instant shop
 When the group walks into a shop nobody prepared: on the **Shops** page, one click on a trade makes an open shop
@@ -51,14 +52,28 @@ AI image service. The shop signs (SVG) and the descriptions of the ready-made sh
 - **Ledger with undo**, items a character must not sell, templates, export and import.
 - **English and German** interface.
 
+## D&D 5e
+
+- No extra module is needed. Purses are the coins on the character sheet; change is given in gold, silver and
+  copper.
+- Amounts are typed and shown as gold, silver and copper.
+- A ware's price is the shop's own price, else the world price list, else the price on the item itself.
+  Ammunition is priced per piece (a bundle of 20 arrows for 1 gp means 5 cp each).
+- Shops buy items back at the price of the compendium or world item they came from, so a player cannot raise it
+  by editing their own copy. Items without such an original are bought at their own price.
+- Unidentified items, natural weapons and containers that are not empty cannot be sold. Buying a container
+  gives an empty one.
+- Ready-made shops use the 2024 or 2014 compendium, following the world's *Rules Version* setting. Their
+  descriptions and pictures are the same as in Daggerheart.
+
 ## Campaign Currency and NPC Trackers
 
 Bazaar & Barter is one of a set of modules that work together.
 
-### Daggerheart: Campaign Currency (required)
+### Daggerheart: Campaign Currency (required for Daggerheart)
 
-[Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency) provides the money.
-Bazaar & Barter keeps none of its own:
+In Daggerheart, [Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency) provides
+the money:
 
 - A character's purse is the one Campaign Currency manages, and every trade pays from or into it.
 - All prices are whole numbers of the base denomination and are shown in your denominations.
@@ -90,7 +105,7 @@ Pick a ready-made shop and click **Create from preset** – or choose an empty s
 templates in the second list and click **New shop from scratch**.
 
 The editor has one page per topic. Drag items or folders onto its **Stock** page. An empty price field takes the price from the world
-**price list**; prices are whole numbers in the smallest denomination of your currency.
+**price list**. Amounts are typed as one number per coin.
 
 Players open the same button and see the shops their character can reach. **Show to players** opens a
 shop on their screens.
@@ -164,7 +179,7 @@ Keys: `anvil`, `phial`, `sundries`, `bowyer`, `lantern`, `raven`.
 
 ## Known limitations
 
-- Daggerheart only, so far.
+- Daggerheart and D&D 5e so far.
 - Without a GM, shop times and restock stand still.
 - Goods keep their compendium names.
 

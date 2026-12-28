@@ -1,7 +1,8 @@
 import { TEMPLATE_ROOT } from "../constants.mjs";
 import { Deal } from "../logic/deal.mjs";
 import { Regions } from "../logic/regions.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
+import { MoneyField } from "./money-field.mjs";
 import { Net } from "../trade/net.mjs";
 import { RequestStore } from "../trade/request-store.mjs";
 
@@ -207,11 +208,15 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
     const request = { shopId: this.shopId, actorUuid: this.actorUuid, ...selection, quoted: net };
     if (haggle) {
       const pays = net >= 0;
+      const title = game.i18n.localize(`BAZAAR.Shop.${pays ? "offerPay" : "offerGet"}`);
+      const field = await foundry.applications.handlebars.renderTemplate(MoneyField.TEMPLATE,
+        MoneyField.context({ id: "bazaar-offer", name: "offer", label: title, value: Math.abs(net) }));
       const offer = await DialogV2.prompt({
         classes: ["domla"],
         window: { title: "BAZAAR.Shop.haggle" },
-        content: `${text}<div class="form-group"><label>${escape(game.i18n.localize(`BAZAAR.Shop.${pays ? "offerPay" : "offerGet"}`))}</label>`
-          + `<input type="number" name="offer" min="0" step="1" value="${Math.abs(net)}"></div>`,
+        content: `${text}<div class="form-group"><label>${escape(title)}</label>${field}</div>`,
+        // Enter still confirms the dialog; the amount is current with every key stroke.
+        render: (event, dialog) => MoneyField.bind(dialog.element, { commitOnEnter: false }),
         ok: { callback: (event, button) => button.form.elements.offer.valueAsNumber },
         rejectClose: false
       });

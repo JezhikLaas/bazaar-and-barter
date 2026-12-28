@@ -1,6 +1,7 @@
 import { TEMPLATE_ROOT } from "../constants.mjs";
 import { PriceList } from "../logic/price-list.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
+import { MoneyField } from "./money-field.mjs";
 import { ModuleSettings } from "../settings.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -13,14 +14,14 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["domla", "bazaar", "bazaar-prices"],
     tag: "form",
     window: { title: "BAZAAR.Prices.title", icon: "fa-solid fa-coins", resizable: true },
-    position: { width: 560, height: 600 },
+    position: { width: 640, height: 600 },
     form: { handler: PriceListApp.#save, submitOnChange: true, closeOnSubmit: false },
     actions: { remove: PriceListApp.#remove }
   };
 
   static PARTS = {
     search: { template: `${TEMPLATE_ROOT}/price-list-search.hbs` },
-    body: { template: `${TEMPLATE_ROOT}/price-list.hbs`, scrollable: [""] }
+    body: { template: `${TEMPLATE_ROOT}/price-list.hbs`, templates: [MoneyField.TEMPLATE], scrollable: [""] }
   };
 
   /** The entries in the order shown, so form indices stay valid. */
@@ -36,7 +37,8 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#rows = ModuleSettings.priceList.sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
     return {
       rows: this.#rows.map((e, index) => ({
-        ...e, index, typeLabel: `TYPES.Item.${e.type}`, priceText: system.formatMoney(e.price)
+        ...e, index, typeLabel: `TYPES.Item.${e.type}`, priceText: system.formatMoney(e.price),
+        priceField: MoneyField.context({ id: `bazaar-prices-${index}`, name: `price.${index}`, label: e.name, value: e.price })
       }))
     };
   }
@@ -45,6 +47,7 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender(context, options);
     if (options.isFirstRender) this.#listenSearch();
     this.#filter();
+    MoneyField.bind(this.element);
     const zone = this.element.querySelector("[data-drop]");
     zone.addEventListener("dragover", event => event.preventDefault());
     zone.addEventListener("drop", async event => {
@@ -55,7 +58,7 @@ export class PriceListApp extends HandlebarsApplicationMixin(ApplicationV2) {
       const ware = { uuid: item.uuid, name: item.name, type: item.type };
       const list = ModuleSettings.priceList;
       if (PriceList.price(list, ware) !== null) return;
-      await ModuleSettings.setPriceList(PriceList.set(list, ware, system.handful));
+      await ModuleSettings.setPriceList(PriceList.set(list, ware, system.itemPrice(item) ?? system.handful));
       // The new entry must not be hidden by a search for something else.
       const label = game.i18n.localize(`TYPES.Item.${ware.type}`);
       if (!PriceList.matches(`${ware.name} ${label}`, this.#search.value)) this.#search.value = "";

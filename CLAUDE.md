@@ -1,6 +1,6 @@
 # CLAUDE.md – bazaar-and-barter
 
-Shop module for Foundry v14 / Daggerheart. Concept: project doc `bazaar-and-barter/KONZEPT.md`.
+Shop module for Foundry v14 / Daggerheart and D&D 5e. Concept: project doc `bazaar-and-barter/KONZEPT.md`.
 Conventions as in `daggerheart-currency` (vanilla ES modules, ApplicationV2, i18n en+de under `BAZAAR.*`,
 code and comments in English, discussion in German).
 
@@ -10,7 +10,11 @@ code and comments in English, discussion in German).
 - Players never read shops. `trade/net.mjs` (module socket) asks the active GM, `TradeService` answers with a
   filtered view and executes trades. All shop writes run through `ShopStore.serialize`.
 - `scripts/logic/` is pure (no Foundry globals) and unit tested: `npm test`.
-- System knowledge only in `integration/daggerheart-adapter.mjs`, tracker knowledge only in `integration/tracker-bridge.mjs`.
+- System knowledge only in the adapters: `integration/base-adapter.mjs` (shared inventory handling),
+  `daggerheart-adapter.mjs`, `dnd5e-adapter.mjs` + `dnd5e-wares.mjs`. Everyone else imports `system` from
+  `integration/system.mjs`. Tracker knowledge only in `integration/tracker-bridge.mjs`.
+- Prices: shop, else price list, else `itemPrice` (D&D only, `logic/dnd5e-price.mjs`). D&D money is counted in
+  copper (`logic/coins.mjs`). Selling back uses `system.referencePrice` (the source item, players can edit copies).
 - World settings: `priceList`, `ledger`, `lockedItems`, `hiddenRegions` (where a character is: actor flag `region`), `positiveBars`, `negativeBars`.
 
 - `api.places` (hidden regions, character places) is used by Hearth & Host; keep it stable. Its region names come in
@@ -24,6 +28,13 @@ code and comments in English, discussion in German).
 player and GM, selling, not-for-sale items, drag and drop. Not explicitly confirmed yet: attitude from NPC Trackers.
 
 Note: never name a template action `tab`, `close`, `toggleControls` or `copyUuid`; ApplicationV2 reserves them.
+
+## Money input
+Every amount is typed through `apps/money-field.mjs` + `templates/money.hbs`: one input per
+`system.denominations`, and a hidden number input (the real form field) in the smallest denomination.
+
+## Version 0.11 (D&D 5e)
+Checked against the dnd5e 6.1.2 sources and unit tested; **not yet tried in a real D&D world**.
 
 ## Known limits
 - Pending requests live in memory on the GM client; a reload drops them.

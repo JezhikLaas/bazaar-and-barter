@@ -43,8 +43,8 @@
 
   <fieldset data-panel="till" {{#if hide.till}}hidden{{/if}}>
     <legend>{{localize "BAZAAR.Editor.till"}}</legend>
-    <div class="form-group"><label for="{{@root.rootId}}-cash">{{localize "BAZAAR.Editor.cash"}}</label><input id="{{@root.rootId}}-cash" type="number" min="0" step="1" name="cash" value="{{shop.cash}}" placeholder="∞"></div>
-    <div class="form-group"><label for="{{@root.rootId}}-cashBase">{{localize "BAZAAR.Editor.cashBase"}}</label><input id="{{@root.rootId}}-cashBase" type="number" min="0" step="1" name="cashBase" value="{{shop.cashBase}}" placeholder="∞"></div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.cash"}}</label>{{> "modules/bazaar-and-barter/templates/money.hbs" money.cash}}</div>
+    <div class="form-group"><label>{{localize "BAZAAR.Editor.cashBase"}}</label>{{> "modules/bazaar-and-barter/templates/money.hbs" money.cashBase}}</div>
     <div class="form-group"><label for="{{@root.rootId}}-restockDays">{{localize "BAZAAR.Editor.restockDays"}}</label><input id="{{@root.rootId}}-restockDays" type="number" min="0" step="1" name="restockDays" value="{{shop.restockDays}}"></div>
     <p class="hint">{{localize "BAZAAR.Editor.tillHint"}}</p>
     <button type="button" data-action="restock"><i class="fa-solid fa-truck"></i> {{localize "BAZAAR.Editor.restockNow"}}</button>
@@ -60,7 +60,7 @@
     <div class="bazaar-line bazaar-ware">
       <img src="{{img}}" alt="">
       <span>{{name}}<br><small>{{baseText}}</small>{{#if wrongType}} <small class="bazaar-warn">{{localize "BAZAAR.Editor.wrongType"}}</small>{{/if}}</span>
-      <label>{{localize "BAZAAR.Editor.price"}} <input type="number" min="1" step="1" name="stock.{{index}}.price" value="{{price}}" placeholder="{{placeholder}}"></label>
+      <span class="bazaar-field">{{localize "BAZAAR.Editor.price"}} {{> "modules/bazaar-and-barter/templates/money.hbs" priceField}}</span>
       <label>{{localize "BAZAAR.Editor.qty"}} <input type="number" min="0" step="1" name="stock.{{index}}.qty" value="{{qty}}" placeholder="∞"></label>
       <label>{{localize "BAZAAR.Editor.restock"}} <input type="number" min="0" step="1" name="stock.{{index}}.restock" value="{{restock}}" placeholder="—"></label>
       <label>{{localize "BAZAAR.Editor.minLevel"}} <select name="stock.{{index}}.minLevel">{{#each levelChoices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>

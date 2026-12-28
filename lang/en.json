@@ -183,7 +183,7 @@
       "addStaff": "Add staff",
       "stock": "Stock",
       "types": "Trades in",
-      "dropHint": "Drag items or folders from the world or compendia here. Prices in the smallest denomination; empty = price list. Empty quantity = unlimited.",
+      "dropHint": "Drag items or folders from the world or compendia here. Empty price = price list. Empty quantity = unlimited.",
       "wrongType": "not a type this shop trades",
       "price": "Price",
       "qty": "Qty",
@@ -264,7 +264,7 @@
       "noMatch": "No entry matches the search.",
       "count": "{shown} of {total}",
       "title": "Price list",
-      "hint": "World base prices in the smallest denomination. Drag items here to add them.",
+      "hint": "World base prices. Drag items here to add them.",
       "empty": "The price list is empty."
     },
     "Locks": {

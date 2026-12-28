@@ -34,14 +34,14 @@ export class PriceList {
     return plain(query).split(/\s+/).every(word => target.includes(word));
   }
 
-  /** Base price of a shop's ware: the shop's own price wins over the world list. */
+  /** Base price of a shop's ware: the shop's own price, else the world list, else the item's own. */
   static stockBase(list, entry) {
-    return Pricing.isPrice(entry.price) ? entry.price : PriceList.price(list, entry);
+    return Pricing.isPrice(entry.price) ? entry.price : PriceList.price(list, entry) ?? entry.itemPrice ?? null;
   }
 
   /** Base price for buying an item back: a shop's own price for that ware also applies here. */
   static sellBase(list, stock, item) {
     const own = stock.find(e => Pricing.isPrice(e.price) && PriceList.sameItem(e, item));
-    return own ? own.price : PriceList.price(list, item);
+    return own ? own.price : PriceList.price(list, item) ?? item.itemPrice ?? null;
   }
 }

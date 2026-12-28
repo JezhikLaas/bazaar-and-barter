@@ -1,12 +1,12 @@
-import { MODULE_ID, UPSTREAM } from "../constants.mjs";
+import { MODULE_ID } from "../constants.mjs";
 import { PriceList } from "../logic/price-list.mjs";
-import { DaggerheartAdapter } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
 import { ModuleSettings } from "../settings.mjs";
 import { ShopClock } from "./shop-clock.mjs";
 import { ShopStore } from "./shop-store.mjs";
 
 /**
- * The ready-made shops. Wares: [pack, id, type, name, price in handfuls, quantity, minimum level].
+ * The ready-made shops. Wares are those of Daggerheart (D&D: integration/dnd5e-wares.mjs): [pack, id, type, name, price in handfuls, quantity, minimum level].
  * Texts come from `BAZAAR.Preset.<key>`; till is in handfuls too.
  */
 export const PRESETS = Object.freeze({
@@ -154,16 +154,15 @@ export class Presets {
     const stock = [];
     let list = ModuleSettings.priceList;
     for (const [pack, id, , , handfuls, qty, minLevel = ""] of wares) {
-      const uuid = `Compendium.${UPSTREAM.SYSTEM_ID}.${pack}.Item.${id}`;
+      const uuid = `Compendium.${system.id}.${pack}.Item.${id}`;
       const item = await fromUuid(uuid);
       if (!item) continue;
       const ware = ShopStore.stockEntry(item, { qty });
       ware.minLevel = minLevel;
       stock.push(ware);
       // Existing prices of the GM stay untouched.
-      if (PriceList.price(list, ware) === null) {
-        list = PriceList.set(list, ware, handfuls * DaggerheartAdapter.handful);
-      }
+      const price = system.presetPrice(handfuls);
+      if (price !== null && PriceList.price(list, ware) === null) list = PriceList.set(list, ware, price);
     }
     await ModuleSettings.setPriceList(list);
     return stock;
@@ -172,10 +171,10 @@ export class Presets {
   /** The preset as a shop type: rules and wares without identity, people and pictures. */
   static async template(key) {
     const preset = PRESETS[key];
-    const stock = await Presets.stock(preset.wares);
-    const cash = preset.cash * DaggerheartAdapter.handful;
+    const stock = await Presets.stock(system.presetWares(key, preset));
+    const cash = preset.cash * system.handful;
     return {
-      types: Object.fromEntries(preset.types.map(type => [type, true])),
+      types: Object.fromEntries(system.presetTypes(key, preset).map(type => [type, true])),
       hours: { auto: true, from: preset.hours[0], to: preset.hours[1] },
       cashBase: cash,
       restockDays: preset.restockDays,
@@ -188,9 +187,9 @@ export class Presets {
     const preset = PRESETS[key];
     const t = field => game.i18n.localize(`BAZAAR.Preset.${key}.${field}`);
     const art = `modules/${MODULE_ID}/assets/shops/${preset.dir}`;
-    const stock = await Presets.stock(preset.wares);
+    const stock = await Presets.stock(system.presetWares(key, preset));
     const hours = { auto: true, from: preset.hours[0], to: preset.hours[1] };
-    const cash = preset.cash * DaggerheartAdapter.handful;
+    const cash = preset.cash * system.handful;
     return ShopStore.create({
       name: t("name"),
       location: t("location"),
@@ -202,7 +201,7 @@ export class Presets {
       cashBase: cash,
       restockDays: preset.restockDays,
       lastRestock: game.time.worldTime,
-      types: Object.fromEntries(preset.types.map(type => [type, true])),
+      types: Object.fromEntries(system.presetTypes(key, preset).map(type => [type, true])),
       images: { exterior: `${art}/exterior.webp`, interior: `${art}/interior.webp`, sign: `${art}/sign.svg` },
       owner: { name: preset.owner, description: t("ownerDescription"), img: `${art}/owner.webp` },
       staff: preset.staff.map(([id, name]) => ({

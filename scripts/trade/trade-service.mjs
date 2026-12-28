@@ -8,7 +8,7 @@ import { Hours } from "../logic/hours.mjs";
 import { Regions } from "../logic/regions.mjs";
 import { Person } from "../logic/person.mjs";
 import { CampaignBuilderBridge } from "../integration/campaign-builder-bridge.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { ShopStore } from "../shop/shop-store.mjs";
 import { ModuleSettings } from "../settings.mjs";
@@ -133,8 +133,8 @@ export class TradeService {
       };
     }));
 
-    const sell = system.inventory(actor).map(item => {
-      const facts = TradeService.#facts(item);
+    const sell = await Promise.all(system.inventory(actor).map(async item => {
+      const facts = await TradeService.#facts(item);
       const price = Pricing.sellPrice(PriceList.sellBase(list, shop.stock, facts), shop.levels, level);
       const offer = { item: facts, price, level, levels: shop.levels, locked: ModuleSettings.isLocked(item.uuid) };
       return {
@@ -148,7 +148,7 @@ export class TradeService {
         reason: TradeRules.sell({ ...offer, shop }),
         barterReason: TradeRules.sell({ ...offer, shop: { ...shop, cash: null } })
       };
-    });
+    }));
 
     const pending = TradeService.#waiting(userId, shopId, actorUuid);
 
@@ -175,9 +175,9 @@ export class TradeService {
     return game.i18n.format(key, { price: system.formatMoney(Math.abs(net)) });
   }
 
-  static #facts(item) {
+  static async #facts(item) {
     return {
-      uuid: system.sourceUuid(item), name: item.name, type: item.type,
+      uuid: system.sourceUuid(item), name: item.name, type: item.type, itemPrice: await system.referencePrice(item),
       quantity: system.quantity(item), equipped: system.isEquipped(item)
     };
   }
@@ -219,9 +219,9 @@ export class TradeService {
       takes.push({ entry, data, name: entry.name, qty, unit, floor: Pricing.sellPrice(base, shop.levels, level) ?? 0 });
     }
 
-    const gives = offered.map(({ id, qty }) => {
+    const gives = await Promise.all(offered.map(async ({ id, qty }) => {
       const item = system.inventory(actor).find(i => i.id === id);
-      const facts = item ? TradeService.#facts(item) : null;
+      const facts = item ? await TradeService.#facts(item) : null;
       const base = facts ? PriceList.sellBase(list, shop.stock, facts) : null;
       const unit = facts ? Pricing.sellPrice(base, shop.levels, level) : null;
       // The till is checked for the whole deal, not per item.
@@ -231,8 +231,10 @@ export class TradeService {
       });
       if (reason) throw new TradeError(reason);
       if (qty > facts.quantity) throw new TradeError("gone");
-      return { item, name: item.name, qty, unit, ceiling: Pricing.buyPrice(base, shop.levels, level) };
-    });
+      return {
+        item, name: item.name, qty, unit, itemPrice: facts.itemPrice, ceiling: Pricing.buyPrice(base, shop.levels, level)
+      };
+    }));
 
     return {
       shop, actor, takes, gives,
@@ -392,9 +394,9 @@ export class TradeService {
       const took = [];
       const gave = [];
 
-      for (const { item, qty } of gives) {
+      for (const { item, qty, itemPrice } of gives) {
         const line = { itemId: item.id, sourceUuid: system.sourceUuid(item), data: item.toObject(), qty };
-        Object.assign(line, ShopStore.putBack(shop, item, qty));
+        Object.assign(line, ShopStore.putBack(shop, item, qty, itemPrice));
         for (let i = 0; i < qty; i++) await system.take(item);
         gave.push(line);
       }

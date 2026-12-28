@@ -1,5 +1,5 @@
 import { LEVELS, TEMPLATE_ROOT } from "../constants.mjs";
-import { ITEM_TYPES, ShopModel } from "../logic/shop-model.mjs";
+import { ShopModel } from "../logic/shop-model.mjs";
 import { ShopLibrary } from "../shop/library.mjs";
 import { Hours } from "../logic/hours.mjs";
 import { Restock } from "../logic/restock.mjs";
@@ -8,7 +8,8 @@ import { Regions } from "../logic/regions.mjs";
 import { PriceList } from "../logic/price-list.mjs";
 import { Person } from "../logic/person.mjs";
 import { CampaignBuilderBridge } from "../integration/campaign-builder-bridge.mjs";
-import { DaggerheartAdapter as system } from "../integration/daggerheart-adapter.mjs";
+import { system } from "../integration/system.mjs";
+import { MoneyField } from "./money-field.mjs";
 import { TrackerBridge } from "../integration/tracker-bridge.mjs";
 import { ShopStore } from "../shop/shop-store.mjs";
 import { TradeService } from "../trade/trade-service.mjs";
@@ -49,7 +50,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     nav: { template: `${TEMPLATE_ROOT}/shop-editor-nav.hbs` },
     body: {
       template: `${TEMPLATE_ROOT}/shop-editor.hbs`,
-      templates: [`${TEMPLATE_ROOT}/person.hbs`],
+      templates: [`${TEMPLATE_ROOT}/person.hbs`, MoneyField.TEMPLATE],
       scrollable: [""]
     },
     footer: { template: `${TEMPLATE_ROOT}/shop-editor-footer.hbs` }
@@ -106,6 +107,10 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     const auto = game.i18n.localize("BAZAAR.Editor.automatic");
     return {
       shop,
+      money: Object.fromEntries(["cash", "cashBase"].map(key => [key, MoneyField.context({
+        id: `${this.id}-${key}`, name: key, label: game.i18n.localize(`BAZAAR.Editor.${key}`),
+        value: shop[key], unlimited: "∞"
+      })])),
       owner: await person(shop.owner, "owner"),
       staff: await Promise.all(shop.staff.map((p, i) => person(p, `staff.${i}`))),
       ownerLinked: !!shop.owner.ref,
@@ -114,7 +119,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       rootId: this.id,
       listId: `${this.id}-regions`,
       regions: Regions.names(ShopStore.list().map(s => s.shop)),
-      types: ITEM_TYPES.map(key => ({ key, label: `TYPES.Item.${key}`, checked: shop.types[key] })),
+      types: system.itemTypes.map(key => ({ key, label: `TYPES.Item.${key}`, checked: shop.types[key] })),
       hasTrackers: TrackerBridge.available,
       npcs: npcs.map(n => ({ ...n, selected: n.key === shop.npcKey })),
       groupChoices: TradeService.levelChoices(shop.attitude.group, auto),
@@ -128,7 +133,11 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
         return {
           ...entry, index,
           baseText: base === null ? game.i18n.localize("BAZAAR.noPrice") : system.formatMoney(base),
-          placeholder: listed ?? "",
+          priceField: MoneyField.context({
+            id: `${this.id}-price-${entry.id}`, name: `stock.${index}.price`,
+            label: `${game.i18n.localize("BAZAAR.Editor.price")} ${entry.name}`,
+            value: entry.price, placeholder: listed ?? entry.itemPrice
+          }),
           wrongType: !ShopModel.trades(shop, entry.type),
           levelChoices: TradeService.levelChoices(entry.minLevel, game.i18n.localize("BAZAAR.Editor.everyone"))
         };
@@ -140,6 +149,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender(context, options);
     // The page may have changed while this render was still gathering its data.
     this.#syncPage();
+    MoneyField.bind(this.element);
     const zone = this.element.querySelector("[data-drop]");
     zone.addEventListener("dragover", event => event.preventDefault());
     zone.addEventListener("drop", event => this.#onDrop(event));

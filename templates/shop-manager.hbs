@@ -8,7 +8,7 @@
         {{#if haggle}}<i class="fa-solid fa-comments-dollar"></i> {{localize "BAZAAR.Manager.listPrice"}}: {{listText}} · {{localize "BAZAAR.Manager.offer"}}: <strong>{{text}}</strong>{{else}}<strong>{{text}}</strong>{{/if}}
         {{#if waiting}}<br><i class="fa-solid fa-hourglass-half"></i> {{localize "BAZAAR.Manager.counterSent"}}: {{counterText}}{{/if}}</span>
       {{#unless waiting}}
-      {{#if haggle}}<label data-tooltip="BAZAAR.Manager.counterHint">{{localize direction}} <input type="number" min="0" step="1" data-counter="{{id}}" value="{{amount}}"></label>{{/if}}
+      {{#if haggle}}<span data-tooltip="BAZAAR.Manager.counterHint">{{localize direction}} {{> "modules/bazaar-and-barter/templates/money.hbs" counterField}}</span>{{/if}}
       <button type="button" data-action="approve" data-id="{{id}}"><i class="fa-solid fa-check"></i> {{localize "BAZAAR.Manager.approve"}}</button>
       {{/unless}}
       <button type="button" data-action="reject" data-id="{{id}}"><i class="fa-solid fa-xmark"></i> {{localize "BAZAAR.Manager.reject"}}</button>

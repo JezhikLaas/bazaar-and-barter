@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 - 2026-12-28
+- Prices, tills, offers and counteroffers are typed as one number per coin, in both systems (Daggerheart: the
+  coins of your Campaign Currency).
+- D&D 5e (system 6.1 or newer): money is the system's coins, items bring their own prices, and the ready-made
+  shops and shop types use the 2024 or 2014 rules as set in the world.
+- Daggerheart: Campaign Currency is now only recommended by the manifest; Daggerheart worlds still need it.
+
 ## 0.10.0 - 2026-12-27
 - Instant shop: one click per trade on the Shops page gives an open shop with a random name, sign, owner and
   wares. Also `api.createQuick(kind, region)`.

@@ -2,15 +2,17 @@
   "id": "bazaar-and-barter",
   "title": "Bazaar & Barter",
   "description": "Shops with a face: the GM builds them, players browse, buy, sell, barter and haggle. The owner's attitude changes the prices. Includes AI-generated artwork (non-commercial).",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "compatibility": { "minimum": "14", "verified": "14.371", "maximum": "14" },
   "authors": [{ "name": "Jözhik" }],
   "license": "LICENSE",
   "socket": true,
   "relationships": {
-    "systems": [{ "id": "daggerheart", "type": "system", "compatibility": { "minimum": "2.11.0" } }],
-    "requires": [{ "id": "daggerheart-currency", "type": "module", "manifest": "https://github.com/JezhikLaas/daggerheart-currency/releases/latest/download/module.json" }],
-    "recommends": [{ "id": "campaign-builder", "type": "module", "reason": "Names and portraits of owners and staff." }, { "id": "fcb-npc-trackers", "type": "module", "reason": "Drives the shop owner's attitude.", "compatibility": { "minimum": "0.7.0" }, "manifest": "https://github.com/JezhikLaas/fcb-npc-trackers/releases/latest/download/module.json" }]
+    "systems": [
+      { "id": "daggerheart", "type": "system", "compatibility": { "minimum": "2.11.0" } },
+      { "id": "dnd5e", "type": "system", "compatibility": { "minimum": "6.1.0" } }
+    ],
+    "recommends": [{ "id": "daggerheart-currency", "type": "module", "reason": "Required in Daggerheart worlds: provides the money.", "manifest": "https://github.com/JezhikLaas/daggerheart-currency/releases/latest/download/module.json" }, { "id": "campaign-builder", "type": "module", "reason": "Names and portraits of owners and staff." }, { "id": "fcb-npc-trackers", "type": "module", "reason": "Drives the shop owner's attitude.", "compatibility": { "minimum": "0.7.0" }, "manifest": "https://github.com/JezhikLaas/fcb-npc-trackers/releases/latest/download/module.json" }]
   },
   "esmodules": ["scripts/main.mjs"],
   "styles": ["styles/domla.css", "styles/bazaar.css"],

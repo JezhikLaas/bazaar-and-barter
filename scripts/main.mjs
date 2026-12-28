@@ -6,7 +6,7 @@ import { MODULE_ID, SETTINGS } from "./constants.mjs";
 import { Logger } from "./logger.mjs";
 import { ModuleSettings } from "./settings.mjs";
 import { EntryPoints } from "./entry-points.mjs";
-import { DaggerheartAdapter } from "./integration/daggerheart-adapter.mjs";
+import { selectSystem, system } from "./integration/system.mjs";
 import { ShopStore } from "./shop/shop-store.mjs";
 import { ShopLibrary } from "./shop/library.mjs";
 import { ShopClock } from "./shop/shop-clock.mjs";
@@ -49,8 +49,8 @@ function refresh(...classes) {
 }
 
 Hooks.once("init", () => {
-  if (game.system.id !== "daggerheart") {
-    Logger.warn("Inactive: only the Daggerheart system is supported so far.");
+  if (!selectSystem(game.system.id)) {
+    Logger.warn("Inactive: only Daggerheart and D&D 5e are supported so far.");
     return;
   }
   ModuleSettings.register();
@@ -81,9 +81,9 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
-  if (game.system.id !== "daggerheart") return;
-  if (!DaggerheartAdapter.available) {
-    ui.notifications.error("BAZAAR.Error.noCurrencyModule", { localize: true });
+  if (!system) return;
+  if (!system.available) {
+    ui.notifications.error(system.unavailableError, { localize: true });
     return;
   }
   Net.register();
