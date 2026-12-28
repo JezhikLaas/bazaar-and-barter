@@ -3,6 +3,7 @@ import { Deal } from "../logic/deal.mjs";
 import { Regions } from "../logic/regions.mjs";
 import { system } from "../integration/system.mjs";
 import { MoneyField } from "./money-field.mjs";
+import { ImageZoom } from "./image-zoom.mjs";
 import { Net } from "../trade/net.mjs";
 import { RequestStore } from "../trade/request-store.mjs";
 
@@ -139,6 +140,7 @@ export class PlayerShop extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _onRender(context, options) {
     super._onRender(context, options);
+    if (options.isFirstRender) ImageZoom.bind(this.element);
     this.element.querySelector("select[data-actor]")?.addEventListener("change", event => {
       this.actorUuid = event.currentTarget.value;
       this.#clearBasket();

@@ -58,6 +58,8 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** Key of the open page, see PAGES. */
   page = "identity";
+  /** The save that is running, if any. */
+  #saving = null;
 
   constructor(shopId, options = {}) {
     super({ ...options, id: `bazaar-editor-${shopId}` });
@@ -155,8 +157,19 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     zone.addEventListener("drop", event => this.#onDrop(event));
     // Wares dragged over the stock button open that page, so they can be dropped there.
     if (options.isFirstRender) {
+      // A click must not end the typing before it has arrived: saving would redraw the button under the mouse.
+      this.element.addEventListener("mousedown", event => {
+        if (event.target.closest(".bazaar-body button[data-action]")) event.preventDefault();
+      });
       this.element.querySelector('[data-page="stock"]').addEventListener("dragenter", () => this.#showPage("stock"));
     }
+  }
+
+  /** Save what is being typed, while the fields still match what is stored. */
+  async #commit() {
+    const active = document.activeElement;
+    if (this.element.contains(active)) active.blur();
+    await this.#saving?.catch(() => {});
   }
 
   /** All pages stay in the form; switching only changes which one is visible, so no input is lost. */
@@ -182,12 +195,17 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     event.preventDefault();
     const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
     if (!["Item", "Folder"].includes(data?.type) || !data.uuid) return;
+    await this.#commit();
     const added = await ShopStore.addByUuid(this.shopId, data.uuid);
     if (!added) ui.notifications.warn("BAZAAR.Editor.nothingAdded", { localize: true });
     this.render();
   }
 
-  static async #save(event, form, formData) {
+  static #save(event, form, formData) {
+    return (this.#saving = ShopEditor.#write.call(this, formData));
+  }
+
+  static async #write(formData) {
     // Read the linked entries before queueing the write: the change function must stay synchronous.
     const draft = ShopModel.applyForm(ShopStore.get(this.shopId), formData.object);
     const refs = [draft.owner, ...draft.staff].map(p => p.ref).filter(Boolean);
@@ -210,6 +228,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #saveTemplate() {
+    await this.#commit();
     const name = await DialogV2.prompt({
       classes: ["domla"],
       window: { title: "BAZAAR.Library.saveTemplate" },
@@ -225,6 +244,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #restock() {
+    await this.#commit();
     await ShopStore.update(this.shopId, shop => {
       Restock.apply(shop);
       shop.lastRestock = game.time.worldTime;
@@ -234,6 +254,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #addStaff() {
+    await this.#commit();
     await ShopStore.update(this.shopId, shop => {
       shop.staff.push({ id: foundry.utils.randomID(), name: "", description: "", img: "", ref: "", refName: "", refImg: "" });
       return shop;
@@ -242,6 +263,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #removeStaff(event, target) {
+    await this.#commit();
     await ShopStore.update(this.shopId, shop => {
       shop.staff = shop.staff.filter(p => p.id !== target.dataset.id);
       return shop;
@@ -250,6 +272,7 @@ export class ShopEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #removeWare(event, target) {
+    await this.#commit();
     await ShopStore.update(this.shopId, shop => {
       shop.stock = shop.stock.filter(e => e.id !== target.dataset.id);
       return shop;

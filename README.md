@@ -110,6 +110,8 @@ The editor has one page per topic. Drag items or folders onto its **Stock** page
 Players open the same button and see the shops their character can reach. **Show to players** opens a
 shop on their screens.
 
+Players click a picture to see it large.
+
 ## Requests to the GM
 
 Requests are stored in the world, so a reload loses nothing, and players can send them **while no GM is

@@ -117,3 +117,5 @@
 .bazaar-money > input[hidden] { display: none; }
 .bazaar-coin { display: inline-flex; align-items: center; gap: 0.2rem; }
 .bazaar-money .bazaar-coin input[type="number"] { width: 4rem; flex: 0 0 auto; }
+.bazaar.bazaar-shop .bazaar-body img, .bazaar .bazaar-banner[data-has-image] { cursor: zoom-in; }
+.bazaar.bazaar-shop .bazaar-body button img { cursor: pointer; }

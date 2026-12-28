@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0 - 2026-12-28
+- Players click a picture in the shop to see it large.
+- Fixed: a button in the shop editor or the price list needed a second click after typing in a field.
+
 ## 0.11.0 - 2026-12-28
 - Prices, tills, offers and counteroffers are typed as one number per coin, in both systems (Daggerheart: the
   coins of your Campaign Currency).
