@@ -65,9 +65,8 @@ test("every ready-made shop has wares and texts for both eras and languages", ()
     }
     assert.ok(readFileSync(new URL(`../assets/signs/${preset.sign}.svg`, import.meta.url), "utf8").includes("<svg"));
   }
-  // Still without a portrait: the owner of the bookshop.
   for (const { sign } of Object.values(COC7_PRESETS)) {
-    for (const name of ["exterior", "interior", "staff-01", ...(sign === "coc-bookshop" ? [] : ["owner"])]) {
+    for (const name of ["exterior", "interior", "owner", "staff-01"]) {
       assert.ok(existsSync(new URL(`../assets/shops/${sign}/${name}.webp`, import.meta.url)), `${sign}/${name}`);
     }
   }

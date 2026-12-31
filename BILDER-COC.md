@@ -1,7 +1,7 @@
 # Bilder für die Call-of-Cthulhu-Läden
 
 Prompts für deinen Bilddienst. Formate, Größen und Regeln wie in `BILDER.md`. Originale nach `art-source/shops/coc-<id>/`.
-Stand 31.12.2026: alle Bilder liegen vor und sind eingebunden, außer dem Inhaber des Antiquariats (`coc-bookshop/owner`).
+Stand 31.12.2026: alle Bilder liegen vor und sind eingebunden.
 Die Bilder sind auf die 1920er ausgelegt.
 
 ## Thornes Gemischtwaren (`art-source/shops/coc-general/`)

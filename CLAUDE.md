@@ -78,5 +78,5 @@ Checked against the dnd5e 6.1.2 sources and unit tested; **not yet tried in a re
   Player sales always need the GM (`sellingNeedsGM`). Till still books `net`.
 - Weapons come from `CoC7.en-wiki-weapons`, found by CoC ID (the compendium source has no fixed document ids).
 - Pictures of the ready-made shops: `assets/shops/<sign>/`, signs in `assets/signs/`. A missing picture is left out
-  (`Presets.create` checks); `coc-bookshop/owner.webp` is still to come.
+  (`Presets.create` checks).
 - Checked against the CoC7 9.2 sources and unit tested; **not yet tried in a real world**.

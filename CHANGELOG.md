@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-31
+- Added the missing portrait of the bookshop owner (Call of Cthulhu). Bookshops created before keep the old state;
+  create the shop again or set the picture in the editor.
+
 ## 1.0.0 - 2026-12-31
 - Call of Cthulhu 7th edition (system `CoC7`): prices in dollars and cents, world setting for the era (1920s or
   modern day), purchases up to the spending level are free, six ready-made shops with pictures and people,
