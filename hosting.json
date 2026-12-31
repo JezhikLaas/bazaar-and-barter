@@ -1,0 +1,41 @@
+{
+  "id": "bazaar-and-barter",
+  "summary": {
+    "de": "Läden mit Gesicht: Deine Gruppe tritt ein, stöbert in der bebilderten Auslage, kauft, verkauft, tauscht und feilscht.",
+    "en": "Shops with a face: your group walks in, browses the illustrated wares, buys, sells, barters and haggles."
+  },
+  "requirements": {
+    "de": "Foundry 14; Daggerheart ab 2.11, D&D 5e ab 6.1 oder Call of Cthulhu 7e (CoC7) ab 9.2",
+    "en": "Foundry 14; Daggerheart 2.11 or later, D&D 5e 6.1 or later, or Call of Cthulhu 7e (CoC7) 9.2 or later"
+  },
+  "note": {
+    "de": "In Daggerheart brauchst du dazu unser Modul Daggerheart: Campaign Currency. In D&D 5e und Call of Cthulhu läuft es ohne Zusatzmodul.",
+    "en": "In Daggerheart you also need our module Daggerheart: Campaign Currency. In D&D 5e and Call of Cthulhu no extra module is needed."
+  },
+  "announcements": [
+    {
+      "id": "bazaar-and-barter-0.4.0",
+      "date": "2026-12-26",
+      "title": {
+        "de": "Neu: Bazaar & Barter",
+        "en": "New: Bazaar & Barter"
+      },
+      "text": {
+        "de": "Läden mit Schild, Personal und eigener Meinung über die Kundschaft. Sechs fertige Läden mit gemalten Bildern sind dabei.",
+        "en": "Shops with a sign, staff and an opinion of their customers. Six ready-made shops with painted pictures are included."
+      }
+    },
+    {
+      "id": "bazaar-and-barter-1.0.0",
+      "date": "2026-12-31",
+      "title": {
+        "de": "Bazaar & Barter 1.0: Call of Cthulhu",
+        "en": "Bazaar & Barter 1.0: Call of Cthulhu"
+      },
+      "text": {
+        "de": "Einkaufen in Call of Cthulhu 7e: Dollar und Cent, 1920er oder Gegenwart und sechs fertige Läden mit Bildern.",
+        "en": "Shopping in Call of Cthulhu 7e: dollars and cents, 1920s or modern day, and six ready-made shops with pictures."
+      }
+    }
+  ]
+}

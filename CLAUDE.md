@@ -80,3 +80,10 @@ Checked against the dnd5e 6.1.2 sources and unit tested; **not yet tried in a re
 - Pictures of the ready-made shops: `assets/shops/<sign>/`, signs in `assets/signs/`. A missing picture is left out
   (`Presets.create` checks).
 - Checked against the CoC7 9.2 sources and unit tested; **not yet tried in a real world**.
+
+## Modulseite (`hosting.json`)
+
+- `hosting.json` holds the module's card texts and announcements for the hosting website (German and English). The
+  release workflow checks it with `.github/hosting-check.jq` and attaches it to the release.
+- Update it when the description or the requirements change. Add an announcement only for larger versions, never for
+  bug fixes, and never change the id of a published one.
