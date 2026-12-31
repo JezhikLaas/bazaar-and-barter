@@ -17,6 +17,52 @@ export class BaseAdapter {
     return [];
   }
 
+  /** Prefix of the texts of ready-made and instant shops. */
+  static textRoot = "BAZAAR";
+
+  /** Whether a player's sale waits for the GM even in a shop that needs no confirmation. */
+  static sellingNeedsGM = false;
+
+  /** Error code if the money of a character cannot be handled, else null. */
+  static moneyProblem() {
+    return null;
+  }
+
+  /** The highest price the character can pay. */
+  static budget(actor) {
+    return this.wealth(actor);
+  }
+
+  /** How much of a price (negative: a payout) actually changes the purse. */
+  static due(actor, net) {
+    return net;
+  }
+
+  /** Last resort for buying an item back: what the shop itself knows about that ware. */
+  static shopReference() {
+    return null;
+  }
+
+  static wealthText(actor) {
+    return this.formatMoney(this.wealth(actor));
+  }
+
+  /** Ready-made shops of the system, if it brings its own. */
+  static get presets() {
+    return null;
+  }
+
+  /** Names of the people in instant shops, `{owners, staff}`; null for the module's own. */
+  static get quickPeople() {
+    return null;
+  }
+
+  /** The document behind a ready-made ware and its own price, if the system sets one. */
+  static async presetItem([pack, id]) {
+    const item = await fromUuid(`Compendium.${this.id}.${pack}.Item.${id}`);
+    return item ? { item, price: null } : null;
+  }
+
   static characters() {
     return game.actors.filter(a => a.type === "character");
   }

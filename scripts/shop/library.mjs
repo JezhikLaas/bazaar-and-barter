@@ -3,7 +3,8 @@ import { Hours } from "../logic/hours.mjs";
 import { ShopModel } from "../logic/shop-model.mjs";
 import { Transfer } from "../logic/transfer.mjs";
 import { ModuleSettings } from "../settings.mjs";
-import { Presets, PRESETS } from "./presets.mjs";
+import { system } from "../integration/system.mjs";
+import { Presets } from "./presets.mjs";
 import { ShopClock } from "./shop-clock.mjs";
 import { ShopStore } from "./shop-store.mjs";
 
@@ -21,19 +22,19 @@ export class ShopLibrary {
   }
 
   static #builtIn(prefix, labelKey) {
-    return Object.keys(PRESETS).map(key => ({ value: `${prefix}:${key}`, label: game.i18n.localize(labelKey(key)) }));
+    return Object.keys(Presets.all).map(key => ({ value: `${prefix}:${key}`, label: game.i18n.localize(labelKey(key)) }));
   }
 
   /** Complete shops with name, people and pictures; values are `preset:` keys. */
   static readyMade() {
-    return ShopLibrary.#builtIn("preset", key => `BAZAAR.Preset.${key}.name`);
+    return ShopLibrary.#builtIn("preset", key => `${system.textRoot}.Preset.${key}.name`);
   }
 
   /** Option groups of shops without an identity; values are `type:` or `own:` keys. */
   static types() {
     const own = ShopLibrary.templates.map(x => ({ value: `own:${x.id}`, label: x.name }));
     return [
-      { label: game.i18n.localize("BAZAAR.Library.types"), options: ShopLibrary.#builtIn("type", key => `BAZAAR.Type.${key}`) },
+      { label: game.i18n.localize("BAZAAR.Library.types"), options: ShopLibrary.#builtIn("type", key => `${system.textRoot}.Type.${key}`) },
       ...(own.length ? [{ label: game.i18n.localize("BAZAAR.Library.own"), options: own }] : [])
     ];
   }
@@ -42,7 +43,7 @@ export class ShopLibrary {
   static async create(value) {
     const [source, key] = String(value).split(":");
     if (source === "preset") return Presets.create(key);
-    if (source === "type") return ShopLibrary.#createShop(await Presets.template(key), game.i18n.localize(`BAZAAR.Type.${key}`));
+    if (source === "type") return ShopLibrary.#createShop(await Presets.template(key), game.i18n.localize(`${system.textRoot}.Type.${key}`));
     const template = ShopLibrary.templates.find(x => x.id === key);
     return template ? ShopLibrary.#createShop(template.data, template.name) : null;
   }

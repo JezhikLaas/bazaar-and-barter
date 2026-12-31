@@ -135,6 +135,10 @@
       "negativeBars": {
         "name": "Negative Tracker-Balken",
         "hint": "Balkennamen, die die Haltung verschlechtern (kommagetrennt)."
+      },
+      "cocEra": {
+        "name": "Epoche",
+        "hint": "Bestimmt, welche Preise der Gegenstände gelten und welche Waren fertige Läden bekommen. Bereits angelegte Läden behalten ihre Preise."
       }
     },
     "Manager": {
@@ -202,7 +206,7 @@
       "openFrom": "Öffnet um",
       "openTo": "Schließt um",
       "till": "Händlerkasse und Nachschub",
-      "cash": "Kasse jetzt (Münzen)",
+      "cash": "Kasse jetzt",
       "cashBase": "Kasse nach Nachschub",
       "restockDays": "Nachschub alle … Tage",
       "restockNow": "Jetzt nachliefern",
@@ -234,8 +238,8 @@
       "youPay": "du zahlst {price}",
       "youGet": "du bekommst {price}",
       "haggle": "Feilschen",
-      "offerPay": "Ich zahle (Münzen)",
-      "offerGet": "Ich will (Münzen)",
+      "offerPay": "Ich zahle",
+      "offerGet": "Ich will",
       "counter": "Gegenangebot",
       "accept": "Annehmen",
       "decline": "Ablehnen",
@@ -299,7 +303,9 @@
       "undoWareGone": "Die Ware ist nicht mehr im Laden.",
       "emptyDeal": "Es ist nichts ausgewählt.",
       "offerInvalid": "Das ist kein gültiger Betrag.",
-      "offerTooLow": "Darauf lässt sich der Laden nie ein."
+      "offerTooLow": "Darauf lässt sich der Laden nie ein.",
+      "moneyFormat": "Das Geldformat dieses Bogens (£sd oder römisch) wird nicht unterstützt.",
+      "cashUnreadable": "Das Bargeld auf dem Bogen ist keine reine Zahl. Bitte dort korrigieren."
     },
     "Region": {
       "everywhere": "Überall",
@@ -402,6 +408,265 @@
       "bowyer": "Bogner",
       "lantern": "Hehler",
       "raven": "Magierladen"
+    },
+    "CoC": {
+      "dollar": "Dollar",
+      "cent": "Cent",
+      "wealth": "{cash} · frei bis {spending}",
+      "Era": {
+        "standard": "1920er",
+        "modern": "Moderne"
+      },
+      "Ware": {
+        "cannedFood": "Konserven (Sortiment)",
+        "coffee": "Kaffee, ein Pfund",
+        "tobacco": "Tabak",
+        "cigarettes": "Zigaretten",
+        "matches": "Streichhölzer",
+        "candles": "Kerzen (Bündel)",
+        "soap": "Seife",
+        "blanket": "Wolldecke",
+        "flask": "Thermosflasche",
+        "notebook": "Notizbuch und Bleistift",
+        "umbrella": "Regenschirm",
+        "suitcase": "Koffer",
+        "camera": "Kamera",
+        "film": "Film für die Kamera",
+        "digitalCamera": "Digitalkamera",
+        "energyBar": "Energieriegel (Packung)",
+        "powerBank": "Powerbank",
+        "prepaidPhone": "Prepaid-Handy",
+        "batteries": "Batterien",
+        "ammoPistol": "Pistolenmunition (50 Schuss)",
+        "ammoRifle": "Gewehrmunition (20 Schuss)",
+        "ammoShells": "Schrotpatronen (25 Stück)",
+        "holster": "Holster",
+        "cleaningKit": "Waffenreinigungsset",
+        "rifleCase": "Gewehrfutteral",
+        "scope": "Zielfernrohr",
+        "bandages": "Verbandszeug",
+        "firstAidKit": "Erste-Hilfe-Kasten",
+        "aspirin": "Aspirin",
+        "iodine": "Jodtinktur",
+        "smellingSalts": "Riechsalz",
+        "sleepingDraught": "Schlafmittel",
+        "sleepingPills": "Schlaftabletten",
+        "thermometer": "Fieberthermometer",
+        "syringe": "Spritzenbesteck",
+        "antiseptic": "Desinfektionsmittel",
+        "painkillers": "Schmerztabletten",
+        "gloves": "Gummihandschuhe",
+        "doctorBag": "Arzttasche",
+        "morphine": "Morphium (auf Rezept)",
+        "strongPainkillers": "Starke Schmerzmittel (auf Rezept)",
+        "ether": "Flasche Äther",
+        "flashlight": "Taschenlampe",
+        "lantern": "Petroleumlampe",
+        "rope": "Seil, 15 Meter",
+        "crowbar": "Brecheisen",
+        "shovel": "Schaufel",
+        "saw": "Handsäge",
+        "hammer": "Hammer und Nägel",
+        "toolbox": "Werkzeugkasten",
+        "padlock": "Vorhängeschloss",
+        "chain": "Kette, 3 Meter",
+        "compass": "Kompass",
+        "tent": "Zelt",
+        "gasCan": "Benzinkanister",
+        "boltCutter": "Bolzenschneider",
+        "dynamite": "Sprengstange (mit Genehmigung)",
+        "lockpicks": "Dietrichsatz",
+        "localMap": "Stadt- und Umgebungskarte",
+        "dictionary": "Wörterbuch",
+        "atlas": "Atlas",
+        "latinGrammar": "Lateinische Grammatik",
+        "folkloreBook": "Band über örtliche Sagen",
+        "medicalBook": "Medizinisches Nachschlagewerk",
+        "lawBook": "Gesetzessammlung",
+        "magnifier": "Lupe",
+        "writingSet": "Schreibzeug",
+        "oldNewspapers": "Bündel alter Zeitungen",
+        "familyChronicle": "Handschriftliche Familienchronik",
+        "sealedLetters": "Konvolut versiegelter Briefe",
+        "pocketWatch": "Taschenuhr",
+        "wristWatch": "Armbanduhr",
+        "binoculars": "Fernglas",
+        "violin": "Geige",
+        "guitar": "Gitarre",
+        "typewriter": "Schreibmaschine",
+        "laptop": "Gebrauchter Laptop",
+        "jewelry": "Schmuckstück",
+        "radio": "Radioapparat",
+        "gameConsole": "Spielkonsole",
+        "strangeFigurine": "Fremdartige Figurine",
+        "sailorsChest": "Seekiste eines Matrosen"
+      },
+      "Type": {
+        "general": "Gemischtwarenladen",
+        "gunsmith": "Waffenhändler",
+        "pharmacy": "Apotheke",
+        "hardware": "Eisenwaren",
+        "bookshop": "Antiquariat",
+        "pawnshop": "Pfandleihe"
+      },
+      "Preset": {
+        "general": {
+          "name": "Thornes Gemischtwaren",
+          "location": "Ecke Main und Church Street",
+          "description": "Eine Glocke über der Tür, Regale bis zur Decke und ein Tresen, an dem alle Neuigkeiten der Stadt landen.",
+          "ownerDescription": "Abigail Thorne, Witwe, führt den Laden seit zwanzig Jahren und vergisst kein Gesicht.",
+          "staffDescription": "Eddie trägt Bestellungen aus und hört dabei mehr, als er sollte."
+        },
+        "gunsmith": {
+          "name": "Pruett: Waffen und Jagdbedarf",
+          "location": "Mill Road, hinter dem Sägewerk",
+          "description": "Gewehre in verschlossenen Ständern, Waffenöl in der Luft und ein Hirschkopf, der die Tür im Blick hat.",
+          "ownerDescription": "Silas Pruett, Kriegsveteran, spricht wenig und fragt, wofür man das braucht.",
+          "staffDescription": "Walt, der Neffe, verkauft gern und prüft ungern."
+        },
+        "pharmacy": {
+          "name": "Ames Apotheke",
+          "location": "Church Street",
+          "description": "Braune Flaschen in Reih und Glied, eine Messingwaage und ein Buch, in das manche Käufe eingetragen werden.",
+          "ownerDescription": "Dr. Howard Ames, früher Arzt, spricht nicht darüber, warum er jetzt Apotheker ist.",
+          "staffDescription": "June steht am Tresen und kennt jedes Leiden der Nachbarschaft."
+        },
+        "hardware": {
+          "name": "Kowalski Eisenwaren",
+          "location": "Dock Street",
+          "description": "Nagelkisten, Seilrollen und Werkzeug an jeder Wand. Wer etwas aufbrechen will, wird hier fündig.",
+          "ownerDescription": "Gus Kowalski, breit und gutmütig, erklärt ungefragt, wie man alles richtig benutzt.",
+          "staffDescription": "Pete schleppt Kisten und hat für Geschichten immer Zeit."
+        },
+        "bookshop": {
+          "name": "Whitlocks Antiquariat",
+          "location": "Eine Seitengasse der High Street",
+          "description": "Bücherstapel versperren die Fenster. Manche Regale sind mit Draht verschlossen.",
+          "ownerDescription": "Ezra Whitlock, hager und höflich, merkt sich genau, wer wonach fragt.",
+          "staffDescription": "Ada katalogisiert Nachlässe und liest dabei mehr, als ihr gut tut."
+        },
+        "pawnshop": {
+          "name": "Voss Pfandleihe",
+          "location": "Unten am Hafen",
+          "description": "Vergittertes Schaufenster, Uhren, die alle anders gehen, und Dinge, die niemand mehr abgeholt hat.",
+          "ownerDescription": "Mr. Voss fragt nie, woher etwas kommt, und erwartet dasselbe von seinen Kunden.",
+          "staffDescription": "Rico steht an der Tür und zählt, wer hineingeht."
+        }
+      },
+      "Quick": {
+        "name": {
+          "general": {
+            "n1": "Millers Gemischtwaren",
+            "n2": "Der Eckladen",
+            "n3": "Harpers Allerlei",
+            "n4": "Warenhaus Fuller",
+            "n5": "Das Kontor am Markt",
+            "n6": "Bishops Laden",
+            "n7": "Die volle Ecke",
+            "n8": "Cranes Kolonialwaren"
+          },
+          "gunsmith": {
+            "n1": "Holts Büchsenmacherei",
+            "n2": "Jagdbedarf Carver",
+            "n3": "Eisen & Schrot",
+            "n4": "Der Schützenladen",
+            "n5": "Waffen Mercer",
+            "n6": "Büchse und Köder",
+            "n7": "Nolans Sportgeschäft",
+            "n8": "Zum ruhigen Finger"
+          },
+          "pharmacy": {
+            "n1": "Apotheke am Platz",
+            "n2": "Webbers Drogerie",
+            "n3": "Die grüne Flasche",
+            "n4": "Apotheke Sinclair",
+            "n5": "Mörser & Stößel",
+            "n6": "Palmers Arzneien",
+            "n7": "Nachtapotheke Ellis",
+            "n8": "Die kleine Waage"
+          },
+          "hardware": {
+            "n1": "Werkzeug Brody",
+            "n2": "Nagel & Seil",
+            "n3": "Eisenhandel Stroud",
+            "n4": "Hafenbedarf Quinn",
+            "n5": "Der Amboss",
+            "n6": "Schrauben Albright",
+            "n7": "Alles aus Eisen",
+            "n8": "Gordons Gerätehaus"
+          },
+          "bookshop": {
+            "n1": "Bücher Marsh",
+            "n2": "Das staubige Regal",
+            "n3": "Antiquariat Pickman Lane",
+            "n4": "Der Bücherwurm",
+            "n5": "Papier & Leder",
+            "n6": "Gilmans Buchkeller",
+            "n7": "Die letzte Seite",
+            "n8": "Sawyers Nachlässe"
+          },
+          "pawnshop": {
+            "n1": "Leihhaus Sharpe",
+            "n2": "Die drei Kugeln",
+            "n3": "An & Verkauf Doyle",
+            "n4": "Pfandhaus Nickel",
+            "n5": "Zweite Hand",
+            "n6": "Krogers Leihkasse",
+            "n7": "Der offene Tresor",
+            "n8": "Hafenleihe"
+          }
+        },
+        "description": {
+          "general": {
+            "d1": "Enge Gänge, volle Regale und der Geruch nach Kaffee.",
+            "d2": "Ein schmaler Laden, in dem es fast alles gibt."
+          },
+          "gunsmith": {
+            "d1": "Hinter dem Tresen stehen die Gewehre, davor die Angelruten.",
+            "d2": "Eine kleine Werkstatt, in der es nach Waffenöl riecht."
+          },
+          "pharmacy": {
+            "d1": "Es riecht nach Kampfer und Bohnerwachs.",
+            "d2": "Ein heller Verkaufsraum, ein dunkles Hinterzimmer."
+          },
+          "hardware": {
+            "d1": "Sägemehl auf den Dielen und Ketten von der Decke.",
+            "d2": "Ein Lagerhaus voller Gerät, ordentlich nur für den Besitzer."
+          },
+          "bookshop": {
+            "d1": "Es riecht nach altem Papier und kaltem Pfeifenrauch.",
+            "d2": "Eine Leiter, eine Lampe und viel zu viele Bücher."
+          },
+          "pawnshop": {
+            "d1": "Gitter, Staub und eine sehr laute Türglocke.",
+            "d2": "Ein enger Raum voller Dinge mit Vorgeschichte."
+          }
+        },
+        "owner": {
+          "o1": "Die Inhaberin. Höflich und sehr aufmerksam.",
+          "o2": "Der Inhaber. Zählt jeden Cent zweimal.",
+          "o3": "Die Inhaberin. Redet gern über die Nachbarn.",
+          "o4": "Der Inhaber. Schlecht gelaunt, aber ehrlich.",
+          "o5": "Die Inhaberin. Wirkt, als schliefe sie schlecht.",
+          "o6": "Der Inhaber. Sieht Fremden lange nach.",
+          "o7": "Die Inhaberin. Freundlich, bis man nach gestern Nacht fragt.",
+          "o8": "Der Inhaber. Hat die Zeitung immer zur Hand.",
+          "o9": "Die Inhaberin. Kurz angebunden und genau.",
+          "o10": "Der Inhaber. Spricht leise und lächelt selten.",
+          "o11": "Die Inhaberin. Kennt jemanden, der jemanden kennt.",
+          "o12": "Der Inhaber. Schließt gern früher, wenn es neblig wird."
+        },
+        "staff": {
+          "s1": "Hilft aus und ist neugierig.",
+          "s2": "Arbeitet hier seit dem Frühjahr.",
+          "s3": "Fegt, schleppt und hört zu.",
+          "s4": "Rechnet schneller als der Chef.",
+          "s5": "Möchte eigentlich in die große Stadt.",
+          "s6": "Schaut oft zur Uhr.",
+          "s7": "Weiß, wo alles liegt.",
+          "s8": "Spricht nicht über den Keller."
+        }
+      }
     }
   }
 }

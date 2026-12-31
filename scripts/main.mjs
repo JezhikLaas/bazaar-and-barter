@@ -50,7 +50,7 @@ function refresh(...classes) {
 
 Hooks.once("init", () => {
   if (!selectSystem(game.system.id)) {
-    Logger.warn("Inactive: only Daggerheart and D&D 5e are supported so far.");
+    Logger.warn("Inactive: only Daggerheart, D&D 5e and Call of Cthulhu 7e are supported so far.");
     return;
   }
   ModuleSettings.register();

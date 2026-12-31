@@ -149,16 +149,23 @@ export const PRESETS = Object.freeze({
 
 /** Creates ready-made shops. */
 export class Presets {
+  /** The ready-made shops of the running system. */
+  static get all() {
+    return system.presets ?? PRESETS;
+  }
+
   /** Stock entries for preset wares; missing price list entries are filled in. */
   static async stock(wares) {
     const stock = [];
     let list = ModuleSettings.priceList;
-    for (const [pack, id, , , handfuls, qty, minLevel = ""] of wares) {
-      const uuid = `Compendium.${system.id}.${pack}.Item.${id}`;
-      const item = await fromUuid(uuid);
-      if (!item) continue;
-      const ware = ShopStore.stockEntry(item, { qty });
+    for (const row of wares) {
+      const [, , , , handfuls, qty, minLevel = ""] = row;
+      const found = await system.presetItem(row);
+      if (!found) continue;
+      const ware = ShopStore.stockEntry(found.item, { qty });
       ware.minLevel = minLevel;
+      // A price of the ware's own (Call of Cthulhu) ranks below the GM's price list.
+      if (found.price !== null) ware.itemPrice = found.price;
       stock.push(ware);
       // Existing prices of the GM stay untouched.
       const price = system.presetPrice(handfuls);
@@ -170,7 +177,7 @@ export class Presets {
 
   /** The preset as a shop type: rules and wares without identity, people and pictures. */
   static async template(key) {
-    const preset = PRESETS[key];
+    const preset = Presets.all[key];
     const stock = await Presets.stock(system.presetWares(key, preset));
     const cash = preset.cash * system.handful;
     return {
@@ -182,11 +189,23 @@ export class Presets {
     };
   }
 
+  /** A picture that is not there is left out instead of showing as broken. */
+  static async #existing(path) {
+    try {
+      return (await fetch(foundry.utils.getRoute(path), { method: "HEAD" })).ok ? path : "";
+    } catch {
+      return "";
+    }
+  }
+
   /** Create the shop and fill missing price list entries. Returns the new shop id. */
   static async create(key) {
-    const preset = PRESETS[key];
-    const t = field => game.i18n.localize(`BAZAAR.Preset.${key}.${field}`);
-    const art = `modules/${MODULE_ID}/assets/shops/${preset.dir}`;
+    const preset = Presets.all[key];
+    const t = field => game.i18n.localize(`${system.textRoot}.Preset.${key}.${field}`);
+    const art = `modules/${MODULE_ID}/assets/shops/${preset.dir ?? preset.sign}`;
+    const [exterior, interior, ownerImg, staffImg] = await Promise.all(
+      ["exterior", "interior", "owner", "staff-01"].map(name => Presets.#existing(`${art}/${name}.webp`))
+    );
     const stock = await Presets.stock(system.presetWares(key, preset));
     const hours = { auto: true, from: preset.hours[0], to: preset.hours[1] };
     const cash = preset.cash * system.handful;
@@ -202,11 +221,13 @@ export class Presets {
       restockDays: preset.restockDays,
       lastRestock: game.time.worldTime,
       types: Object.fromEntries(system.presetTypes(key, preset).map(type => [type, true])),
-      images: { exterior: `${art}/exterior.webp`, interior: `${art}/interior.webp`, sign: `${art}/sign.svg` },
-      owner: { name: preset.owner, description: t("ownerDescription"), img: `${art}/owner.webp` },
-      staff: preset.staff.map(([id, name]) => ({
-        id, name, description: t("staffDescription"), img: `${art}/staff-01.webp`
-      })),
+      // Call of Cthulhu shops share the sign with the instant shops.
+      images: {
+        exterior, interior,
+        sign: preset.dir ? `${art}/sign.svg` : `modules/${MODULE_ID}/assets/signs/${preset.sign}.svg`
+      },
+      owner: { name: preset.owner, description: t("ownerDescription"), img: ownerImg },
+      staff: preset.staff.map(([id, name]) => ({ id, name, description: t("staffDescription"), img: staffImg })),
       stock
     });
   }

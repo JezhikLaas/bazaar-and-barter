@@ -1,6 +1,6 @@
 # CLAUDE.md – bazaar-and-barter
 
-Shop module for Foundry v14 / Daggerheart and D&D 5e. Concept: project doc `bazaar-and-barter/KONZEPT.md`.
+Shop module for Foundry v14 / Daggerheart, D&D 5e and Call of Cthulhu 7e (system id `CoC7`). Concept: project doc `bazaar-and-barter/KONZEPT.md`.
 Conventions as in `daggerheart-currency` (vanilla ES modules, ApplicationV2, i18n en+de under `BAZAAR.*`,
 code and comments in English, discussion in German).
 
@@ -69,3 +69,14 @@ Checked against the dnd5e 6.1.2 sources and unit tested; **not yet tried in a re
 ## Instant shop (soft requirement: the GM must be able to improvise quickly)
 `logic/quick.mjs` rolls, `shop/quick-shop.mjs` creates from the wares of `PRESETS`. Signs without lettering are
 `assets/signs/<kind>.svg`. Keep it at one click, no dialog.
+
+## Call of Cthulhu 7e
+- `integration/coc7-adapter.mjs` + `coc7-presets.mjs`; pure rules in `logic/coc-money.mjs`. Amounts in cents.
+- `system.monetary.cash` is free text and only used when `system.flags.manualCredit` is true, else derived from
+  Credit Rating. `setWealth` switches to manual and freezes spending level and assets.
+- Spending level: a deal with `net <= spending level` changes no cash (`system.due`); ledger entries keep `paid`.
+  Player sales always need the GM (`sellingNeedsGM`). Till still books `net`.
+- Weapons come from `CoC7.en-wiki-weapons`, found by CoC ID (the compendium source has no fixed document ids).
+- Pictures of the ready-made shops: `assets/shops/<sign>/`, signs in `assets/signs/`. A missing picture is left out
+  (`Presets.create` checks); `coc-bookshop/owner.webp` is still to come.
+- Checked against the CoC7 9.2 sources and unit tested; **not yet tried in a real world**.

@@ -111,7 +111,8 @@ export class TradeService {
     if (!actor) return { shop: base, stock: [], sell: [] };
     const level = await TradeService.level(shop, actor);
     const list = ModuleSettings.priceList;
-    const wealth = system.wealth(actor);
+    const problem = system.moneyProblem(actor);
+    const wealth = system.budget(actor);
     const money = value => (value === null ? null : system.formatMoney(value));
 
     // Wares under the counter do not exist for customers who are not trusted enough.
@@ -129,13 +130,14 @@ export class TradeService {
         secret: !!entry.minLevel,
         price,
         priceText: money(price),
-        reason: data ? TradeRules.buy({ shop, entry, price, wealth }) : "gone"
+        reason: data ? problem ?? TradeRules.buy({ shop, entry, price, wealth }) : "gone"
       };
     }));
 
     const sell = await Promise.all(system.inventory(actor).map(async item => {
       const facts = await TradeService.#facts(item);
-      const price = Pricing.sellPrice(PriceList.sellBase(list, shop.stock, facts), shop.levels, level);
+      const base = PriceList.sellBase(list, shop.stock, facts) ?? system.shopReference(shop.stock, facts);
+      const price = Pricing.sellPrice(base, shop.levels, level);
       const offer = { item: facts, price, level, levels: shop.levels, locked: ModuleSettings.isLocked(item.uuid) };
       return {
         id: item.id,
@@ -145,14 +147,14 @@ export class TradeService {
         qty: facts.quantity,
         price,
         priceText: money(price),
-        reason: TradeRules.sell({ ...offer, shop }),
-        barterReason: TradeRules.sell({ ...offer, shop: { ...shop, cash: null } })
+        reason: problem ?? TradeRules.sell({ ...offer, shop }),
+        barterReason: problem ?? TradeRules.sell({ ...offer, shop: { ...shop, cash: null } })
       };
     }));
 
     const pending = TradeService.#waiting(userId, shopId, actorUuid);
 
-    return { shop: base, level, wealth, wealthText: money(wealth), stock, sell, pending };
+    return { shop: base, level, wealth, wealthText: system.wealthText(actor), stock, sell, pending };
   }
 
   /** What the character is still waiting for in this shop. */
@@ -222,7 +224,7 @@ export class TradeService {
     const gives = await Promise.all(offered.map(async ({ id, qty }) => {
       const item = system.inventory(actor).find(i => i.id === id);
       const facts = item ? await TradeService.#facts(item) : null;
-      const base = facts ? PriceList.sellBase(list, shop.stock, facts) : null;
+      const base = facts ? PriceList.sellBase(list, shop.stock, facts) ?? system.shopReference(shop.stock, facts) : null;
       const unit = facts ? Pricing.sellPrice(base, shop.levels, level) : null;
       // The till is checked for the whole deal, not per item.
       const reason = TradeRules.sell({
@@ -247,7 +249,9 @@ export class TradeService {
 
   /** Whether character and till can pay what the deal costs. */
   static #assertFunds({ shop, actor }, net) {
-    if (net > system.wealth(actor)) throw new TradeError("tooExpensive");
+    const problem = system.moneyProblem(actor);
+    if (problem) throw new TradeError(problem);
+    if (system.due(actor, net) > system.wealth(actor)) throw new TradeError("tooExpensive");
     if (shop.cash !== null && -net > shop.cash) throw new TradeError("noCash");
   }
 
@@ -283,7 +287,9 @@ export class TradeService {
     const asked = { ...request, id: request.id ?? foundry.utils.randomID() };
     const checked = await TradeService.#check(userId, asked);
     const isGM = game.users.get(userId)?.isGM;
-    if (isGM || (!checked.haggle && !checked.deal.shop.confirm)) {
+    const unchecked = !checked.haggle && !checked.deal.shop.confirm
+      && !(system.sellingNeedsGM && checked.deal.gives.length);
+    if (isGM || unchecked) {
       await TradeService.#execute(userId, asked, checked.net, asked.id);
       return { status: "done" };
     }
@@ -390,6 +396,7 @@ export class TradeService {
       TradeService.#assertFunds(deal, net);
       const { shop, actor, takes, gives, kind, label } = deal;
       const wealth = system.wealth(actor);
+      const paid = system.due(actor, net);
       // Everything needed to take the deal back later.
       const took = [];
       const gave = [];
@@ -407,13 +414,13 @@ export class TradeService {
         took.push(line);
       }
 
-      await system.setWealth(actor, wealth - net);
+      await system.setWealth(actor, wealth - paid);
       if (shop.cash !== null) shop.cash += net;
       await ShopStore.write(request.shopId, shop);
       await ModuleSettings.addLedgerEntry({
         id: foundry.utils.randomID(), at: Date.now(), worldTime: game.time.worldTime,
         shopId: request.shopId, shopName: shop.name, actorUuid: actor.uuid, actorName: actor.name,
-        kind, itemName: label, net, price: Math.abs(net), took, gave, requestId
+        kind, itemName: label, net, paid, price: Math.abs(net), took, gave, requestId
       });
       TradeService.emit("shopChanged", { shopId: request.shopId });
     });
@@ -440,8 +447,12 @@ export class TradeService {
       const entry = id => shop?.stock.find(e => e.id === id);
       const wealth = system.wealth(actor);
 
+      // What the character really paid; older entries know the price only.
+      const paid = record.paid ?? record.net;
       // Check everything before changing anything.
-      if (wealth + record.net < 0) throw new TradeError("undoNoMoney");
+      const problem = system.moneyProblem(actor);
+      if (problem) throw new TradeError(problem);
+      if (wealth + paid < 0) throw new TradeError("undoNoMoney");
       const needed = new Map();
       const back = [];
       for (const line of record.took) {
@@ -476,7 +487,7 @@ export class TradeService {
         shop.stock = shop.stock.filter(e => !(sold.has(e.id) && e.qty === 0));
         if (shop.cash !== null) shop.cash = Math.max(0, shop.cash - record.net);
       }
-      await system.setWealth(actor, wealth + record.net);
+      await system.setWealth(actor, wealth + paid);
       if (shop) await ShopStore.write(record.shopId, shop);
       await ModuleSettings.markUndone(record.id);
       TradeService.emit("shopChanged", { shopId: record.shopId });

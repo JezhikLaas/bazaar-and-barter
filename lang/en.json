@@ -135,6 +135,10 @@
       "negativeBars": {
         "name": "Negative tracker bars",
         "hint": "Bar labels that worsen the attitude (comma separated)."
+      },
+      "cocEra": {
+        "name": "Era",
+        "hint": "Decides which item prices count and which wares ready-made shops get. Shops created earlier keep their prices."
       }
     },
     "Manager": {
@@ -202,7 +206,7 @@
       "openFrom": "Opens at",
       "openTo": "Closes at",
       "till": "Till and restock",
-      "cash": "Money in the till (coins)",
+      "cash": "Money in the till",
       "cashBase": "Till after restock",
       "restockDays": "Restock every … days",
       "restockNow": "Restock now",
@@ -234,8 +238,8 @@
       "youPay": "you pay {price}",
       "youGet": "you receive {price}",
       "haggle": "Haggle",
-      "offerPay": "I offer to pay (coins)",
-      "offerGet": "I want (coins)",
+      "offerPay": "I offer to pay",
+      "offerGet": "I want",
       "counter": "Counteroffer",
       "accept": "Accept",
       "decline": "Decline",
@@ -299,7 +303,9 @@
       "undoWareGone": "The ware is no longer in the shop.",
       "emptyDeal": "Nothing is selected.",
       "offerInvalid": "That is not a valid amount.",
-      "offerTooLow": "The shop would never agree to that."
+      "offerTooLow": "The shop would never agree to that.",
+      "moneyFormat": "The money format of this sheet (£sd or Roman) is not supported.",
+      "cashUnreadable": "The cash on the sheet is not a plain number. Please correct it there."
     },
     "Region": {
       "everywhere": "Everywhere",
@@ -402,6 +408,265 @@
       "bowyer": "Bowyer",
       "lantern": "Fence",
       "raven": "Magic shop"
+    },
+    "CoC": {
+      "dollar": "Dollars",
+      "cent": "Cents",
+      "wealth": "{cash} · free up to {spending}",
+      "Era": {
+        "standard": "1920s",
+        "modern": "Modern day"
+      },
+      "Ware": {
+        "cannedFood": "Canned food (assorted)",
+        "coffee": "Coffee, one pound",
+        "tobacco": "Tobacco",
+        "cigarettes": "Cigarettes",
+        "matches": "Matches",
+        "candles": "Candles (bundle)",
+        "soap": "Soap",
+        "blanket": "Wool blanket",
+        "flask": "Vacuum flask",
+        "notebook": "Notebook and pencil",
+        "umbrella": "Umbrella",
+        "suitcase": "Suitcase",
+        "camera": "Camera",
+        "film": "Camera film",
+        "digitalCamera": "Digital camera",
+        "energyBar": "Energy bars (box)",
+        "powerBank": "Power bank",
+        "prepaidPhone": "Prepaid phone",
+        "batteries": "Batteries",
+        "ammoPistol": "Pistol ammunition (50 rounds)",
+        "ammoRifle": "Rifle ammunition (20 rounds)",
+        "ammoShells": "Shotgun shells (25)",
+        "holster": "Holster",
+        "cleaningKit": "Gun cleaning kit",
+        "rifleCase": "Rifle case",
+        "scope": "Telescopic sight",
+        "bandages": "Bandages",
+        "firstAidKit": "First aid kit",
+        "aspirin": "Aspirin",
+        "iodine": "Tincture of iodine",
+        "smellingSalts": "Smelling salts",
+        "sleepingDraught": "Sleeping draught",
+        "sleepingPills": "Sleeping pills",
+        "thermometer": "Clinical thermometer",
+        "syringe": "Syringe set",
+        "antiseptic": "Antiseptic",
+        "painkillers": "Painkillers",
+        "gloves": "Rubber gloves",
+        "doctorBag": "Doctor's bag",
+        "morphine": "Morphine (prescription)",
+        "strongPainkillers": "Strong painkillers (prescription)",
+        "ether": "Bottle of ether",
+        "flashlight": "Flashlight",
+        "lantern": "Kerosene lantern",
+        "rope": "Rope, 50 feet",
+        "crowbar": "Crowbar",
+        "shovel": "Shovel",
+        "saw": "Hand saw",
+        "hammer": "Hammer and nails",
+        "toolbox": "Tool box",
+        "padlock": "Padlock",
+        "chain": "Chain, 10 feet",
+        "compass": "Compass",
+        "tent": "Tent",
+        "gasCan": "Gasoline can",
+        "boltCutter": "Bolt cutters",
+        "dynamite": "Stick of dynamite (with permit)",
+        "lockpicks": "Lockpick set",
+        "localMap": "Map of town and county",
+        "dictionary": "Dictionary",
+        "atlas": "Atlas",
+        "latinGrammar": "Latin grammar",
+        "folkloreBook": "Book of local legends",
+        "medicalBook": "Medical reference",
+        "lawBook": "Law compendium",
+        "magnifier": "Magnifying glass",
+        "writingSet": "Writing set",
+        "oldNewspapers": "Bundle of old newspapers",
+        "familyChronicle": "Handwritten family chronicle",
+        "sealedLetters": "Bundle of sealed letters",
+        "pocketWatch": "Pocket watch",
+        "wristWatch": "Wristwatch",
+        "binoculars": "Binoculars",
+        "violin": "Violin",
+        "guitar": "Guitar",
+        "typewriter": "Typewriter",
+        "laptop": "Used laptop",
+        "jewelry": "Piece of jewelry",
+        "radio": "Radio set",
+        "gameConsole": "Game console",
+        "strangeFigurine": "Strange figurine",
+        "sailorsChest": "A sailor's chest"
+      },
+      "Type": {
+        "general": "General store",
+        "gunsmith": "Gun shop",
+        "pharmacy": "Pharmacy",
+        "hardware": "Hardware store",
+        "bookshop": "Antiquarian bookshop",
+        "pawnshop": "Pawnshop"
+      },
+      "Preset": {
+        "general": {
+          "name": "Thorne's General Store",
+          "location": "Corner of Main and Church Street",
+          "description": "A bell over the door, shelves up to the ceiling and a counter where all the town's news ends up.",
+          "ownerDescription": "Abigail Thorne, a widow, has run the store for twenty years and never forgets a face.",
+          "staffDescription": "Eddie delivers orders and hears more on the way than he should."
+        },
+        "gunsmith": {
+          "name": "Pruett Arms and Sporting Goods",
+          "location": "Mill Road, behind the sawmill",
+          "description": "Rifles in locked racks, gun oil in the air and a stag's head watching the door.",
+          "ownerDescription": "Silas Pruett, a war veteran, says little and asks what you need it for.",
+          "staffDescription": "Walt, the nephew, likes to sell and hates to check."
+        },
+        "pharmacy": {
+          "name": "Ames Pharmacy",
+          "location": "Church Street",
+          "description": "Brown bottles in rows, brass scales and a register in which some purchases are written down.",
+          "ownerDescription": "Dr. Howard Ames, once a physician, does not say why he is a pharmacist now.",
+          "staffDescription": "June serves at the counter and knows every ailment in the neighbourhood."
+        },
+        "hardware": {
+          "name": "Kowalski Hardware",
+          "location": "Dock Street",
+          "description": "Nail bins, coils of rope and tools on every wall. Whoever wants to pry something open will find the means.",
+          "ownerDescription": "Gus Kowalski, broad and good-natured, explains unasked how to use everything properly.",
+          "staffDescription": "Pete hauls crates and always has time for a story."
+        },
+        "bookshop": {
+          "name": "Whitlock Rare Books",
+          "location": "A lane off High Street",
+          "description": "Stacks of books block the windows. Some shelves are shut with wire.",
+          "ownerDescription": "Ezra Whitlock, gaunt and polite, remembers exactly who asks for what.",
+          "staffDescription": "Ada catalogues estates and reads more of them than is good for her."
+        },
+        "pawnshop": {
+          "name": "Voss Loan and Pawn",
+          "location": "Down by the harbour",
+          "description": "A barred window, clocks that all disagree and things nobody came back for.",
+          "ownerDescription": "Mr. Voss never asks where things come from and expects the same of his customers.",
+          "staffDescription": "Rico stands by the door and counts who goes in."
+        }
+      },
+      "Quick": {
+        "name": {
+          "general": {
+            "n1": "Miller's General Store",
+            "n2": "The Corner Shop",
+            "n3": "Harper's Sundries",
+            "n4": "Fuller's Mercantile",
+            "n5": "Market Street Supply",
+            "n6": "Bishop's Store",
+            "n7": "The Crowded Corner",
+            "n8": "Crane's Provisions"
+          },
+          "gunsmith": {
+            "n1": "Holt's Gunsmithing",
+            "n2": "Carver Hunting Supply",
+            "n3": "Iron and Shot",
+            "n4": "The Marksman",
+            "n5": "Mercer Firearms",
+            "n6": "Bait and Barrel",
+            "n7": "Nolan's Sporting Goods",
+            "n8": "The Steady Hand"
+          },
+          "pharmacy": {
+            "n1": "Square Pharmacy",
+            "n2": "Webber's Drugstore",
+            "n3": "The Green Bottle",
+            "n4": "Sinclair Pharmacy",
+            "n5": "Mortar and Pestle",
+            "n6": "Palmer's Remedies",
+            "n7": "Ellis Night Pharmacy",
+            "n8": "The Little Scales"
+          },
+          "hardware": {
+            "n1": "Brody Tools",
+            "n2": "Nail and Rope",
+            "n3": "Stroud Ironmongers",
+            "n4": "Quinn Ship Supply",
+            "n5": "The Anvil",
+            "n6": "Albright Screws",
+            "n7": "All Things Iron",
+            "n8": "Gordon's Tool Shed"
+          },
+          "bookshop": {
+            "n1": "Marsh Books",
+            "n2": "The Dusty Shelf",
+            "n3": "Lane End Antiquarian",
+            "n4": "The Bookworm",
+            "n5": "Paper and Leather",
+            "n6": "Gilman's Book Cellar",
+            "n7": "The Last Page",
+            "n8": "Sawyer Estates"
+          },
+          "pawnshop": {
+            "n1": "Sharpe Loans",
+            "n2": "The Three Balls",
+            "n3": "Doyle Buy and Sell",
+            "n4": "Nickel Pawn",
+            "n5": "Second Hand",
+            "n6": "Kroger's Loan Office",
+            "n7": "The Open Safe",
+            "n8": "Harbour Pawn"
+          }
+        },
+        "description": {
+          "general": {
+            "d1": "Narrow aisles, full shelves and the smell of coffee.",
+            "d2": "A narrow shop that stocks nearly everything."
+          },
+          "gunsmith": {
+            "d1": "Rifles behind the counter, fishing rods in front of it.",
+            "d2": "A small workshop smelling of gun oil."
+          },
+          "pharmacy": {
+            "d1": "It smells of camphor and floor polish.",
+            "d2": "A bright shop front and a dim back room."
+          },
+          "hardware": {
+            "d1": "Sawdust on the boards and chains from the ceiling.",
+            "d2": "A warehouse of gear, tidy to its owner alone."
+          },
+          "bookshop": {
+            "d1": "It smells of old paper and stale pipe smoke.",
+            "d2": "One ladder, one lamp and far too many books."
+          },
+          "pawnshop": {
+            "d1": "Bars, dust and a very loud door bell.",
+            "d2": "A cramped room full of things with a past."
+          }
+        },
+        "owner": {
+          "o1": "The owner. Polite and very observant.",
+          "o2": "The owner. Counts every cent twice.",
+          "o3": "The owner. Likes to talk about the neighbours.",
+          "o4": "The owner. Bad-tempered but honest.",
+          "o5": "The owner. Looks as if she sleeps badly.",
+          "o6": "The owner. Watches strangers for a long time.",
+          "o7": "The owner. Friendly until you ask about last night.",
+          "o8": "The owner. Always has the newspaper at hand.",
+          "o9": "The owner. Curt and exact.",
+          "o10": "The owner. Speaks softly and rarely smiles.",
+          "o11": "The owner. Knows someone who knows someone.",
+          "o12": "The owner. Likes to close early when the fog rolls in."
+        },
+        "staff": {
+          "s1": "Helps out and is curious.",
+          "s2": "Has worked here since spring.",
+          "s3": "Sweeps, hauls and listens.",
+          "s4": "Adds up faster than the boss.",
+          "s5": "Would rather be in the big city.",
+          "s6": "Keeps looking at the clock.",
+          "s7": "Knows where everything is.",
+          "s8": "Does not talk about the cellar."
+        }
+      }
     }
   }
 }

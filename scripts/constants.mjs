@@ -13,6 +13,7 @@ export const SETTINGS = Object.freeze({
   HIDDEN_REGIONS: "hiddenRegions",
   TEMPLATES: "templates",
   REQUESTS: "requests",
+  COC_ERA: "cocEra",
   POSITIVE_BARS: "positiveBars",
   NEGATIVE_BARS: "negativeBars"
 });

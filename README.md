@@ -7,7 +7,8 @@ hours and its opinion of each customer.
 > **Status:** pre-release (0.11). Requires Foundry VTT v14 and one of these systems:
 > [Daggerheart by Foundryborne](https://github.com/Foundryborne/daggerheart) 2.11 or newer, together with
 > [Daggerheart: Campaign Currency](https://github.com/JezhikLaas/daggerheart-currency), or
-> [D&D 5e](https://github.com/foundryvtt/dnd5e) 6.1 or newer.
+> [D&D 5e](https://github.com/foundryvtt/dnd5e) 6.1 or newer, or
+> [Call of Cthulhu 7th edition](https://github.com/Miskatonic-Investigative-Society/CoC7-FoundryVTT) 9.2 or newer.
 
 ## Instant shop
 When the group walks into a shop nobody prepared: on the **Shops** page, one click on a trade makes an open shop
@@ -65,6 +66,19 @@ AI image service. The shop signs (SVG) and the descriptions of the ready-made sh
   gives an empty one.
 - Ready-made shops use the 2024 or 2014 compendium, following the world's *Rules Version* setting. Their
   descriptions and pictures are the same as in Daggerheart.
+
+## Call of Cthulhu 7th edition
+
+- Money is in dollars and cents. Cash and spending level come from the investigator sheet, whether typed in or
+  derived from Credit Rating.
+- A deal whose price is at or below the spending level is free. Anything above is taken from cash in full.
+- The first time the module changes cash, it switches the sheet to manual values and keeps the derived spending
+  level and assets as text.
+- Sheets using £sd or Roman money, or with notes in the cash field, cannot trade until that is changed.
+- Because small purchases are free, a player's sale always waits for the GM, also in shops without confirmation.
+- The world setting *Era* picks the item prices (1920s or modern day) and the wares of ready-made shops.
+- Ready-made shops: general store, gun shop, pharmacy, hardware store, antiquarian bookshop, pawnshop. API keys:
+  `general`, `gunsmith`, `pharmacy`, `hardware`, `bookshop`, `pawnshop`. Their prices are rough guide values.
 
 ## Campaign Currency and NPC Trackers
 
@@ -181,7 +195,7 @@ Keys: `anvil`, `phial`, `sundries`, `bowyer`, `lantern`, `raven`.
 
 ## Known limitations
 
-- Daggerheart and D&D 5e so far.
+- Daggerheart, D&D 5e and Call of Cthulhu 7th edition so far.
 - Without a GM, shop times and restock stand still.
 - Goods keep their compendium names.
 
@@ -218,5 +232,5 @@ Code and shop signs: [MIT](LICENSE) © 2026 Jözhik
 
 The Cinzel font in `assets/fonts/` is under the [SIL Open Font License](assets/fonts/OFL.txt).
 
-The pictures in `assets/shops/` (`*.webp`) are AI-generated and **not** covered by the MIT license. They may
-only be shared non-commercially, see [assets/NOTICE.md](assets/NOTICE.md).
+The pictures in `assets/shops/` (`*.webp`) are AI-generated and **not** covered by the MIT license. You may
+use and share them, also commercially, see [assets/NOTICE.md](assets/NOTICE.md).

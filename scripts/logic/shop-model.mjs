@@ -1,7 +1,7 @@
 import { DEFAULT_LEVELS, LEVELS } from "../constants.mjs";
 
 /** Item types of all supported systems; each system adapter names the ones it uses. */
-export const ITEM_TYPES = Object.freeze(["weapon", "armor", "equipment", "consumable", "tool", "loot", "container"]);
+export const ITEM_TYPES = Object.freeze(["weapon", "armor", "equipment", "consumable", "tool", "loot", "container", "item", "book"]);
 
 /** Pure shop data: defaults, normalization and form updates. */
 export class ShopModel {

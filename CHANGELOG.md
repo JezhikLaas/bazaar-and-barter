@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 - 2026-12-31
+- Call of Cthulhu 7th edition (system `CoC7`): prices in dollars and cents, world setting for the era (1920s or
+  modern day), purchases up to the spending level are free, six ready-made shops with pictures and people,
+  and instant shops.
+- Corrected notice: the AI-generated pictures may also be used and shared commercially.
+
 ## 0.12.0 - 2026-12-28
 - Players click a picture in the shop to see it large.
 - Fixed: a button in the shop editor or the price list needed a second click after typing in a field.

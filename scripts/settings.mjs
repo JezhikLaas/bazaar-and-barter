@@ -12,6 +12,13 @@ export class ModuleSettings {
     hidden(SETTINGS.HIDDEN_REGIONS, []);
     hidden(SETTINGS.TEMPLATES, []);
     game.settings.register(MODULE_ID, SETTINGS.REQUESTS, { scope: "world", config: false, type: Object, default: {} });
+    if (game.system.id === "CoC7") {
+      game.settings.register(MODULE_ID, SETTINGS.COC_ERA, {
+        scope: "world", config: true, type: String, default: "standard",
+        choices: { standard: "BAZAAR.CoC.Era.standard", modern: "BAZAAR.CoC.Era.modern" },
+        name: "BAZAAR.Settings.cocEra.name", hint: "BAZAAR.Settings.cocEra.hint"
+      });
+    }
     const bars = (key, initial) => game.settings.register(MODULE_ID, key, {
       scope: "world", config: true, type: String, default: initial,
       name: `BAZAAR.Settings.${key}.name`, hint: `BAZAAR.Settings.${key}.hint`
